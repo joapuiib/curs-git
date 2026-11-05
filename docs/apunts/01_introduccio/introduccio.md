@@ -385,6 +385,58 @@ index 0000000..6d747b3
 +Estem aprenent a utilitzar Git!
 ```
 
+### Missatges de _commit_ significatius
+
+El missatge d'un _commit_ és la forma que té l'equip de saber, mesos després, __què__ es va canviar i
+__per què__. Un missatge com `canvis` o `arreglat` no aporta cap informació en revisar l'històric
+(`git log`), mentre que un de descriptiu permet entendre l'evolució del projecte sense obrir cada diferència.
+
+Per això, convé seguir unes pautes bàsiques:
+
+- __Una línia de resum breu__: de menys de 50-70 caràcters, que descriga el canvi en imperatiu
+    (_Add_, _Fix_, _Remove_...).
+- __Un únic propòsit__: si el missatge necessita una «i» per explicar-ho tot,
+    probablement calia fer dos _commits_.
+- __Explicar el perquè__: si el motiu del canvi no és evident, s'afig un cos del missatge
+    separat del resum per una línia en blanc.
+
+#### Convenció _Conventional Commits_
+
+Molts projectes estandarditzen els missatges amb la convenció __Conventional Commits__, que
+estructura el resum de manera que siga fàcil de llegir i d'automatitzar (per exemple, per generar
+un registre de canvis):
+
+```text
+<tipus>(<àmbit>): <descripció>
+```
+
+- `<tipus>`: categoria del canvi.
+- `(<àmbit>)`: (opcional) part del projecte que s'ha modificat.
+- `<descripció>`: resum breu del canvi.
+
+??? info "Tipus més habituals"
+
+    | Tipus      | Significat                                              |
+    |------------|---------------------------------------------------------|
+    | `feat`     | Una __funcionalitat__ nova                              |
+    | `fix`      | La correcció d'un __error__                             |
+    | `docs`     | Canvis només en la __documentació__                     |
+    | `style`    | Format del codi, sense canvis de comportament           |
+    | `refactor` | Reestructuració del codi sense afegir ni corregir res   |
+    | `test`     | Afegir o modificar __proves__                           |
+    | `chore`    | Tasques de manteniment (dependències, configuració...)  |
+
+Un signe d'exclamació després del tipus (`feat!:`) o una línia `BREAKING CHANGE:` en el cos
+indiquen un canvi que trenca la compatibilitat.
+
+```text
+feat(login): add password recovery by email
+fix(cart): avoid negative quantities
+docs(toc): avoid duplicated headings
+```
+
+!!! docs "Documentació oficial: [:octicons-link-external-16: Conventional Commits](https://www.conventionalcommits.org/es/v1.0.0/) – Conventional Commits"
+
 ## Diferències entre versions (`git diff`)
 L'ordre `git diff` permet comparar els canvis del __Directori de treball__ o de l'__Àrea de preparació__
 respecte del __Repositori local__. És molt útil per revisar què s'ha modificat abans de confirmar-ho.
