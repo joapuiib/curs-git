@@ -20,6 +20,8 @@ En aquest bloc es treballen operacions més avançades de [__:simple-git: Git__]
 [[reset]]: eliminar _commits_ de la història.
 
 [[amend]]: modificar l'últim _commit_.
+
+[[reflog]]: recuperar _commits_ perduts.
 ///
 
 /// html | div.timeline
