@@ -7,6 +7,7 @@ import { ConfigFile } from './git/config.js';
 import { ansiToHtml, ansi } from './util/ansi.js';
 import { buildHelpers, parseRepos, evaluate } from './checks.js';
 import { GraphView } from './graph-view.js';
+import { Pager } from './pager.js';
 import { GITHUB_ROOT } from './git/remote.js';
 import { tgz } from './util/tar.js';
 import { Checkpoints } from './checkpoints.js';
@@ -160,7 +161,9 @@ class Terminal {
       autocapitalize: 'off', autocorrect: 'off', 'aria-label': 'Ordre',
     });
     this.line.append(this.prompt, this.input);
-    this.root.append(this.output, this.line);
+    // Espai buit baix del prompt després de Ctrl+L (vegeu clearScreen).
+    this.filler = el('div', { class: 'gs-term__filler', 'aria-hidden': 'true' });
+    this.root.append(this.output, this.line, this.filler);
     container.append(this.root);
     this.history = [];
     this.historyIndex = 0;
@@ -193,7 +196,7 @@ class Terminal {
       }
       this.autosize();
     });
-    new ResizeObserver(() => this.autosize()).observe(this.root);
+    new ResizeObserver(() => { this.autosize(); this.fitScreen(); }).observe(this.root);
   }
 
   // El prompt va davant de la primera línia i el text continua davall, com en una terminal.
@@ -210,6 +213,50 @@ class Terminal {
 
   clear() {
     this.output.innerHTML = '';
+    this.mark = null;
+    this.filler.style.height = '';
+  }
+
+  // Mostra una eixida llarga amb el paginador (vegeu pager.js).
+  // Per defecte com LESS=FRX: si cap s'escriu directament i en eixir es queda l'última pàgina.
+  // Amb `always` (l'ordre less) s'obri sempre i, en eixir, no es deixa res escrit.
+  async page(text, { always = false, keep = true } = {}) {
+    if (!this.pager || (!always && this.pager.fits(text))) {
+      this.write(text);
+      return;
+    }
+    const shown = await this.pager.open(text);
+    if (keep && shown.length) this.write(shown.join('\n') + '\n');
+    this.focus();
+  }
+
+  // Ctrl+L: com en una terminal real, el contingut puja fins que el prompt queda dalt de tot,
+  // però continua en l'historial de desplaçament i s'hi pot tornar amb la roda del ratolí.
+  // Es marca on comença la «pantalla» nova i, baix del prompt, s'afig l'espai que falta
+  // per omplir-la: en baixar fins al final, el prompt queda dalt. L'espai es redueix a
+  // mesura que s'escriu eixida nova, fins que la pantalla s'omple.
+  clearScreen() {
+    // La marca ocupa el mateix espai que el marge superior de la terminal: la pantalla
+    // comença just en la marca i el prompt queda a la mateixa altura que en una terminal buida.
+    const top = parseFloat(getComputedStyle(this.root).paddingTop) || 0;
+    this.mark = el('span', { class: 'gs-term__mark', 'aria-hidden': 'true', style: `height: ${top}px` });
+    this.output.append(this.mark);
+    this.scroll();
+  }
+
+  fitScreen() {
+    if (!this.mark) return;
+    // Des de la marca fins al final hi ha d'haver exactament una pantalla: la marca, l'eixida
+    // nova, el prompt, l'espai buit i el marge inferior.
+    const bottom = parseFloat(getComputedStyle(this.root).paddingBottom) || 0;
+    const used = this.line.offsetTop + this.line.offsetHeight - this.mark.offsetTop;
+    const free = this.root.clientHeight - bottom - used;
+    if (free > 0) this.filler.style.height = `${free}px`;
+    else {
+      // La pantalla ja és plena: la terminal torna a funcionar com sempre.
+      this.filler.style.height = '';
+      this.mark = null;
+    }
   }
 
   hasSelection() {
@@ -218,6 +265,7 @@ class Terminal {
   }
 
   scroll() {
+    this.fitScreen();
     this.root.scrollTop = this.root.scrollHeight;
   }
 
@@ -287,7 +335,7 @@ class Terminal {
       }
     } else if (e.key === 'l' && e.ctrlKey) {
       e.preventDefault();
-      this.clear();
+      this.clearScreen();
     } else if (e.key === 'c' && e.ctrlKey && !this.input.value.slice(this.input.selectionStart, this.input.selectionEnd)) {
       e.preventDefault();
       this.write(this.getPrompt() + this.input.value + '^C\n');
@@ -471,6 +519,7 @@ export class Simulator {
         return this.editor.open(path, content, opts);
       },
       download: saveFile,
+      pager: (text, opts) => this.term.page(text, opts),
     };
     this.shell = new Shell({ fs: this.fs, io, history: load('history', []) });
     const cwd = load('cwd', HOME);
@@ -595,6 +644,7 @@ export class Simulator {
     this.term.history = [...this.shell.history];
     this.term.historyIndex = this.term.history.length;
     this.editor = new Editor(body);
+    this.term.pager = new Pager(body, this.term.root);
     this.graph = new GraphView(body, {
       fs: this.fs,
       home: HOME,

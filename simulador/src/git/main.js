@@ -94,6 +94,7 @@ function version(ctx) {
 export async function gitMain(shell, args, io, depth = 0) {
   const globalConfig = new ConfigFile(shell.fs, `${shell.env.HOME}/.gitconfig`);
   let cwd = shell.cwd;
+  let paginate = null;
   args = [...args];
 
   // Opcions globals
@@ -102,7 +103,8 @@ export async function gitMain(shell, args, io, depth = 0) {
     if (a === '--version' || a === '-v') return version({ out: io.write });
     if (a === '--help' || a === '-h') return help({ out: io.write });
     if (a === '-C') cwd = shell.resolve(args.shift() || '.');
-    else if (a === '--no-pager' || a === '-P' || a === '--paginate' || a === '-p') continue;
+    else if (a === '--no-pager' || a === '-P') paginate = false;
+    else if (a === '--paginate' || a === '-p') paginate = true;
     else {
       io.error(`unknown option: ${a}\nusage: git [--version] [--help] [-C <path>] <command> [<args>]\n`);
       return 129;
@@ -183,6 +185,13 @@ export async function gitMain(shell, args, io, depth = 0) {
     },
   };
 
+  // Paginació: com Git, l'eixida de log, show, diff... passa per less si no cap.
+  let paged = null;
+  if (usePager(shell, io, name, paginate, repo, globalConfig)) {
+    paged = '';
+    ctx.out = (t) => { paged += t; };
+    ctx.io = { ...io, write: ctx.out };
+  }
   try {
     return (await def.fn(ctx, rest)) ?? 0;
   } catch (e) {
@@ -193,7 +202,24 @@ export async function gitMain(shell, args, io, depth = 0) {
     console.error(e);
     io.error(`fatal: ${e.message}\n`);
     return 128;
+  } finally {
+    if (paged) await io.pager(paged);
   }
+}
+
+const PAGED = ['log', 'show', 'diff', 'help', 'branch', 'tag'];
+
+// Git pagina si l'eixida és una terminal, no s'ha desactivat (--no-pager, pager.<ordre>,
+// core.pager, GIT_PAGER o PAGER iguals a cat) i l'ordre ho fa per defecte o s'ha demanat amb -p.
+function usePager(shell, io, name, paginate, repo, globalConfig) {
+  if (paginate === false || !io.pager || io.tty === false) return false;
+  const config = (k) => (repo ? repo.config(k) : globalConfig.get(k));
+  const per = config(`pager.${name}`);
+  if (per !== undefined && /^(false|no|off|0)$/i.test(String(per))) return false;
+  const program = shell.env.GIT_PAGER ?? config('core.pager') ?? shell.env.PAGER ?? 'less';
+  if (!String(program).trim() || String(program).trim() === 'cat') return false;
+  if (paginate || (per !== undefined && /^(true|yes|on|1)$/i.test(String(per)))) return true;
+  return PAGED.includes(name);
 }
 
 function quoteArg(a) {

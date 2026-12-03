@@ -16,7 +16,7 @@ const HELP = `Ordres disponibles en el simulador:
   ${ansi.bold('Fitxers i directoris')}
     pwd, cd, ls [-a] [-l], tree, mkdir [-p], touch, rm [-r] [-f], rmdir, mv, cp [-r]
   ${ansi.bold('Contingut')}
-    cat, echo [-n] [-e], head [-n N], tail [-n N], sed [-i] 's/a/b/' | '/re/d'
+    cat, less, more, echo [-n] [-e], head [-n N], tail [-n N], sed [-i] 's/a/b/' | '/re/d'
     nano, code, edit  ${ansi.dim('(obrin un editor senzill)')}
     vi, vim  ${ansi.dim("(obrin un editor a l'estil de Vim: i per escriure, Esc i :wq per desar i eixir)")}
   ${ansi.bold('Altres')}
@@ -25,7 +25,8 @@ const HELP = `Ordres disponibles en el simulador:
     clear, history, whoami, hostname, date [+%Y%m%d], export VAR=valor, help
   ${ansi.bold('Dreceres de teclat')}
     Tab completa, ↑/↓ recorren l'historial, Ctrl+R busca en l'historial,
-    Ctrl+L neteja la pantalla, Ctrl+U esborra la línia, Alt+Retrocés esborra una paraula
+    Ctrl+L neteja la pantalla (l'eixida anterior continua amunt; clear l'esborra),
+    Ctrl+U esborra la línia, Alt+Retrocés esborra una paraula
   ${ansi.bold('Git')}
     git help  ${ansi.dim("(mostra les ordres de Git que admet el simulador)")}
   ${ansi.bold('GitHub (simulat)')}
@@ -145,7 +146,7 @@ export class Shell {
   async capture(line) {
     const real = this.io;
     let text = '';
-    this.io = { ...real, write: (t) => { text += t; } };
+    this.io = { ...real, tty: false, write: (t) => { text += t; } };
     try {
       await this.execLine(line);
     } finally {
@@ -264,6 +265,8 @@ export class Shell {
     const realIo = this.io;
     const io = {
       ...realIo,
+      // Una eixida redirigida no és una terminal: no es pagina.
+      tty: !outRedirect && realIo.tty !== false,
       write: outRedirect ? (t) => { captured += t; } : realIo.write,
       error: errRedirect ? (t) => { capturedErr += t; } : realIo.write,
     };
@@ -306,6 +309,13 @@ export class Shell {
 
   // ---- Ajudes per a les ordres ----
 
+  // Escriu `text` amb el paginador si l'eixida és una terminal (com fa Git amb LESS=FRX).
+  async page(text, io, opts = {}) {
+    if (io.pager && io.tty !== false) await io.pager(text, opts);
+    else io.write(text);
+    return 0;
+  }
+
   pathError(io, cmd, path, err) {
     const msg = {
       ENOENT: 'No such file or directory',
@@ -343,6 +353,23 @@ function splitFlags(args, known) {
     } else rest.push(a);
   }
   return { flags, rest };
+}
+
+async function pagerCmd(name, args, io) {
+  const files = args.filter((a) => !a.startsWith('-'));
+  if (!files.length) {
+    io.error(name === 'less' ? 'Missing filename ("less --help" for help)\n' : 'more: bad usage\n');
+    return 1;
+  }
+  let text = '';
+  for (const f of files) {
+    const abs = this.resolve(f);
+    if (this.fs.isDir(abs)) { io.error(`${f} is a directory\n`); return 1; }
+    if (!this.fs.isFile(abs)) { io.error(`${f}: No such file or directory\n`); return 1; }
+    if (files.length > 1) text += `::::::::::::::\n${f}\n::::::::::::::\n`;
+    text += this.fs.readFileSync(abs, 'utf8');
+  }
+  return this.page(text, io, name === 'less' ? { always: true, keep: false } : {});
 }
 
 // Expressions de test/[: -d -f -e -s -z -n, = != i -eq -ne -lt -le -gt -ge, i ! davant.
@@ -444,7 +471,12 @@ const EDITORS = ['nano', 'vim', 'vi', 'nvim', 'code', 'edit', 'gedit', 'notepad'
 const VIM_EDITORS = ['vi', 'vim', 'nvim'];
 
 const BUILTINS = {
-  help(_args, io) { io.write(HELP); return 0; },
+  help(_args, io) { return this.page(HELP, io); },
+
+  // less i more: mostren fitxers amb el paginador. less sempre l'obri i, en eixir,
+  // la terminal queda com estava; more només pagina si no cap i deixa el text escrit.
+  async less(args, io) { return pagerCmd.call(this, 'less', args, io); },
+  async more(args, io) { return pagerCmd.call(this, 'more', args, io); },
   clear(_args, io) { io.clear(); return 0; },
   whoami(_args, io) { io.write(USER + '\n'); return 0; },
   hostname(_args, io) { io.write(HOST + '\n'); return 0; },

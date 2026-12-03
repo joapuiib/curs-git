@@ -296,6 +296,8 @@ body.gs-hide-toc .md-sidebar--secondary {
 
 /* El prompt se superposa a l'inici de la primera línia; el text de l'ordre té un sagnat
    igual que l'amplària del prompt i les línies següents comencen a l'esquerra. */
+.gs-term__mark { display: block; }
+
 .gs-term__prompt--search { color: var(--gs-magenta); }
 
 .gs-term__prompt {
@@ -447,6 +449,68 @@ body.gs-hide-toc .md-sidebar--secondary {
 @media screen and (max-width: 44.9375em) {
   .gs-panel__progress { display: none; }
   .gs-term { font-size: 0.7rem; padding: 0.5rem 0.6rem; }
+}
+
+/* ---------------------------------------------------------------- paginador (less) */
+
+.gs-pager {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0.6rem 1rem 0.4rem;
+  background: var(--md-code-bg-color);
+  color: var(--md-code-fg-color);
+  font-family: var(--md-code-font-family);
+  font-size: 0.75rem;
+  line-height: 1.45;
+  outline: none;
+}
+
+.gs-pager[hidden] { display: none; }
+
+.gs-pager__text {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  font: inherit;
+  line-height: inherit;
+  white-space: pre;
+  background: none;
+}
+
+.gs-pager__probe {
+  position: absolute;
+  visibility: hidden;
+  font-family: var(--md-code-font-family);
+  font-size: 0.75rem;
+  line-height: 1.45;
+  white-space: pre;
+  margin: 0;
+  padding: 0;
+}
+
+.gs-pager__tilde { color: var(--gs-blue); }
+
+.gs-pager__match { background: var(--md-code-fg-color); color: var(--md-code-bg-color); }
+
+.gs-pager__status {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  white-space: pre;
+}
+
+.gs-pager__prompt--end { background: var(--md-code-fg-color); color: var(--md-code-bg-color); }
+
+.gs-pager__hint { color: var(--md-default-fg-color--light); overflow: hidden; text-overflow: ellipsis; }
+
+.gs-pager:not(:focus) .gs-pager__hint::after { content: ' · fes clic ací per continuar'; }
+
+@media screen and (max-width: 44.9375em) {
+  .gs-pager { font-size: 0.7rem; padding: 0.5rem 0.6rem 0.3rem; }
+  .gs-pager__probe { font-size: 0.7rem; }
 }
 
 /* ---------------------------------------------------------------- pestanyes */
