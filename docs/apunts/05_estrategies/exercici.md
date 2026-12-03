@@ -61,7 +61,10 @@ Pots fer aquest exercici en el teu ordinador o en el __simulador de Git__ d'aque
 una terminal que s'executa en el navegador. Després de cada ordre, el simulador comprova
 l'estat del repositori `~/bloc5_exercici` i marca els passos que ja has completat.
 
-<div class="gitsim" data-id="estrategies" data-repo="~/bloc5_exercici" data-title="Exercici: Estratègies de ramificació"></div>
+/// git-terminal | Exercici: Estratègies de ramificació
+    id: estrategies
+    repo: ~/bloc5_exercici
+///
 
 !!! warning "El simulador només admet les ordres de Git més habituals i guarda els fitxers en el navegador. Per lliurar el repositori, descarrega'l amb el botó :material-download: de la terminal."
 

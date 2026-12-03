@@ -36,7 +36,11 @@ Pots fer aquest exercici en el teu ordinador o en el __simulador de Git__ d'aque
 una terminal que s'executa en el navegador. Després de cada ordre, el simulador comprova
 l'estat del repositori `~/git_avancat_exericici` i marca els passos que ja has completat.
 
-<div class="gitsim" data-id="avancat" data-repo="~/git_avancat_exericici" data-files="~/setup_exercici_avancat.sh=../../../files/avancat/stdout/exercici/setup_exercici_avancat.sh" data-title="Exercici: Git avançat"></div>
+/// git-terminal | Exercici: Git avançat
+    id: avancat
+    repo: ~/git_avancat_exericici
+    files: ~/setup_exercici_avancat.sh=../../../files/avancat/stdout/exercici/setup_exercici_avancat.sh
+///
 
 !!! tip "En el simulador, l'_script_ de preparació ja és en la carpeta personal: executa'l amb `bash setup_exercici_avancat.sh`."
 

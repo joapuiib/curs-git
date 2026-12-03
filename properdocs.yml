@@ -17,10 +17,6 @@ extra:
 
 extra_css:
   - stylesheets/extra.css
-  - stylesheets/gitsim.css
-
-extra_javascript:
-  - javascripts/gitsim-loader.js
 
 draft_docs: |
   *_unpublished.md
@@ -132,7 +128,9 @@ markdown_extensions:
   - attr_list
   - def_list
   - footnotes
-  - inline_blocks
+  - inline_blocks:
+      exclude_blocks: [html, git-terminal]
+  - material_joapuiib.extensions.git_terminal
   - markdown_grid_tables
   - md_in_html
   - sane_lists

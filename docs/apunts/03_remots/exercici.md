@@ -53,7 +53,11 @@ una terminal que s'executa en el navegador. El simulador inclou un GitHub simula
 cada ordre, comprova els repositoris `~/bloc3_exercici` i `~/bloc3_exercici_clone` i el
 repositori remot, i marca els passos que ja has completat.
 
-<div class="gitsim" data-id="remots" data-repo="~/bloc3_exercici" data-repos="clone=~/bloc3_exercici_clone;github=/srv/github.com/alumne/bloc3_exercici.git" data-title="Exercici: Remots"></div>
+/// git-terminal | Exercici: Remots
+    id: remots
+    repo: ~/bloc3_exercici
+    repos: clone=~/bloc3_exercici_clone;github=/srv/github.com/alumne/bloc3_exercici.git
+///
 
 !!! warning "El simulador només admet les ordres de Git més habituals i guarda els fitxers en el navegador. Per lliurar el repositori, descarrega'l amb el botó :material-download: de la terminal."
 
