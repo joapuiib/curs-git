@@ -473,6 +473,12 @@ export async function merge(ctx, args, internal = {}) {
     alias: { message: 'm', quiet: 'q', e: 'edit' },
   });
   const { repo } = ctx;
+  // Sense --ff, --no-ff ni --ff-only, s'aplica merge.ff (false o only), com en Git.
+  if (!opts.ff && !opts['no-ff'] && !opts['ff-only'] && !internal.ignoreConfig) {
+    const cfg = String(repo.config('merge.ff') ?? '').toLowerCase();
+    if (cfg === 'false') opts['no-ff'] = true;
+    else if (cfg === 'only') opts['ff-only'] = true;
+  }
   if (opts['no-ff']) opts.ff = false;
 
   if (opts.abort) {

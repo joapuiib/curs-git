@@ -6,12 +6,15 @@ import { GIT_COMMANDS } from './git/main.js';
 import { ConfigFile } from './git/config.js';
 import { ansiToHtml, ansi } from './util/ansi.js';
 import { buildHelpers, parseRepos, evaluate } from './checks.js';
+import { GraphView } from './graph-view.js';
 import { GITHUB_ROOT } from './git/remote.js';
 import { tgz } from './util/tar.js';
 import { Checkpoints } from './checkpoints.js';
 
 const STORE = 'gitsim:v1';
 const ICONS = {
+  graph: '<svg viewBox="0 0 24 24"><path d="M7 3a3 3 0 0 0-1 5.83v6.34A3 3 0 1 0 8 18.17V17a3 3 0 0 1 3-3h2a5 5 0 0 0 5-5v-.17A3 3 0 1 0 16 8.83V9a3 3 0 0 1-3 3h-2c-1.1 0-2.14.3-3 .82V8.83A3 3 0 0 0 7 3m0 2a1 1 0 1 1 0 2 1 1 0 0 1 0-2m10 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2M7 19a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z"/></svg>',
+  split: '<svg viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5m2 0v14h6V5H5m8 0v14h6V5h-6Z"/></svg>',
   terminal: '<svg viewBox="0 0 24 24"><path d="M20 19V7H4v12h16m0-16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16m-7 14v-2h5v2h-5m-3.42-4L5.57 9H8.4l3.3 3.3c.39.39.39 1.03 0 1.42L8.42 17H5.59l3.99-4Z"/></svg>',
   minimize: '<svg viewBox="0 0 24 24"><path d="M7.41 8.58 12 13.17l4.59-4.59L18 10l-6 6-6-6 1.41-1.42Z"/></svg>',
   reset: '<svg viewBox="0 0 24 24"><path d="M12 4C14.1 4 16.1 4.8 17.6 6.3C20.7 9.4 20.7 14.5 17.6 17.6C15.8 19.5 13.3 20.2 10.9 19.9L11.4 17.9C13.1 18.1 14.9 17.5 16.2 16.2C18.5 13.9 18.5 10.1 16.2 7.7C15.1 6.6 13.5 6 12 6V10.6L7 5.6L12 .6V4M6.3 17.6C3.7 15 3.3 11 5.1 7.9L6.6 9.4C5.5 11.6 5.9 14.4 7.8 16.2C8.3 16.7 8.9 17.1 9.6 17.4L9 19.4C8 19 7.1 18.4 6.3 17.6Z"/></svg>',
@@ -173,7 +176,14 @@ class Terminal {
       this.autosize();
       Promise.resolve(done).finally(() => this.autosize());
     });
-    this.input.addEventListener('paste', () => this.scroll());
+    this.input.addEventListener('paste', (e) => {
+      this.scroll();
+      // Durant la cerca, el text enganxat s'afig a la cerca.
+      if (this.search) {
+        e.preventDefault();
+        this.searchFor(this.search.query + (e.clipboardData?.getData('text') || '').replace(/\r?\n/g, ' '));
+      }
+    });
     this.input.addEventListener('input', () => {
       // Una ordre és una sola línia: els salts de línia enganxats passen a ser espais.
       if (this.input.value.includes('\n')) {
@@ -231,6 +241,12 @@ class Terminal {
 
   async onKey(e) {
     if (this.busy) { e.preventDefault(); return; }
+    if (this.search && this.onSearchKey(e)) return;
+    if (e.key === 'r' && e.ctrlKey && !e.altKey && !e.metaKey) {
+      e.preventDefault();
+      this.startSearch();
+      return;
+    }
     if (e.key === 'Enter') {
       e.preventDefault();
       const cmd = this.input.value;
@@ -290,6 +306,121 @@ class Terminal {
     }
   }
 
+  // ---- Cerca en l'historial (Ctrl+R), com en bash ----
+
+  startSearch() {
+    this.search = { query: '', index: this.history.length, saved: this.input.value, failed: false };
+    this.renderSearch();
+  }
+
+  // Busca `query` cap arrere des de `from` (inclòs). Torna l'índex o -1.
+  findBack(query, from, skip = null) {
+    for (let i = Math.min(from, this.history.length - 1); i >= 0; i--) {
+      const h = this.history[i];
+      if (h.includes(query) && h !== skip) return i;
+    }
+    return -1;
+  }
+
+  findForward(query, from, skip = null) {
+    for (let i = Math.max(from, 0); i < this.history.length; i++) {
+      const h = this.history[i];
+      if (h.includes(query) && h !== skip) return i;
+    }
+    return -1;
+  }
+
+  // Canvia el text buscat: es busca des de la coincidència actual cap arrere.
+  searchFor(query) {
+    const s = this.search;
+    s.query = query;
+    if (!query) {
+      s.failed = false;
+      s.index = this.history.length;
+      this.input.value = s.saved;
+    } else {
+      const i = this.findBack(query, s.index < this.history.length ? s.index : this.history.length - 1);
+      s.failed = i < 0;
+      if (i >= 0) s.index = i;
+    }
+    this.renderSearch();
+  }
+
+  renderSearch() {
+    const s = this.search;
+    const label = `(${s.failed ? 'failed ' : ''}${s.dir === 'forward' ? 'i-search' : 'reverse-i-search'})\`${s.query}': `;
+    this.prompt.textContent = label;
+    this.prompt.classList.add('gs-term__prompt--search');
+    if (s.query && s.index < this.history.length) {
+      const text = this.history[s.index];
+      this.input.value = text;
+      const at = text.indexOf(s.query);
+      this.input.selectionStart = this.input.selectionEnd = at >= 0 ? at : text.length;
+    }
+    this.autosize();
+  }
+
+  // Ix de la cerca. `keep`: es queda l'ordre trobada; si no, es recupera el que hi havia.
+  endSearch(keep) {
+    const s = this.search;
+    this.search = null;
+    this.prompt.classList.remove('gs-term__prompt--search');
+    if (!keep) this.input.value = s.saved;
+    this.historyIndex = keep && s.query && s.index < this.history.length ? s.index : this.history.length;
+    this.refreshPrompt();
+  }
+
+  // Tecles durant la cerca. Torna true si la tecla ja s'ha gestionat.
+  onSearchKey(e) {
+    const s = this.search;
+    if (e.ctrlKey && (e.key === 'r' || e.key === 's')) {
+      e.preventDefault();
+      s.dir = e.key === 'r' ? 'back' : 'forward';
+      if (!s.query) {
+        // Ctrl+R dues vegades seguides repeteix l'última cerca, com en bash.
+        if (this.lastSearch) this.searchFor(this.lastSearch);
+        else this.renderSearch();
+        return true;
+      }
+      const cur = this.history[s.index];
+      const i = e.key === 'r' ? this.findBack(s.query, s.index - 1, cur) : this.findForward(s.query, s.index + 1, cur);
+      s.failed = i < 0;
+      if (i >= 0) s.index = i;
+      this.renderSearch();
+      return true;
+    }
+    if ((e.ctrlKey && (e.key === 'g' || e.key === 'c')) || e.key === 'Escape') {
+      e.preventDefault();
+      if (s.query) this.lastSearch = s.query;
+      this.endSearch(e.key === 'Escape');
+      return true;
+    }
+    if (e.key === 'Backspace' && !e.ctrlKey && !e.altKey) {
+      e.preventDefault();
+      s.index = this.history.length;
+      this.searchFor(s.query.slice(0, -1));
+      return true;
+    }
+    if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      e.preventDefault();
+      this.searchFor(s.query + e.key);
+      return true;
+    }
+    if (['Shift', 'Control', 'Alt', 'Meta', 'CapsLock'].includes(e.key)) return true;
+    // Qualsevol altra tecla accepta l'ordre trobada: Enter l'executa i les fletxes
+    // (o Tab, Ctrl+E...) la deixen en la línia per editar-la.
+    if (s.query) this.lastSearch = s.query;
+    this.endSearch(true);
+    if (e.key === 'Enter') return false;
+    if (['ArrowLeft', 'ArrowRight', 'Home', 'End', 'Tab'].includes(e.key) || e.ctrlKey) {
+      e.preventDefault();
+      if (e.key === 'Home' || (e.ctrlKey && e.key === 'a')) this.input.selectionStart = this.input.selectionEnd = 0;
+      else this.moveEnd();
+      return true;
+    }
+    return false;
+  }
+
   moveEnd() {
     requestAnimationFrame(() => {
       this.input.selectionStart = this.input.selectionEnd = this.input.value.length;
@@ -334,7 +465,11 @@ export class Simulator {
       write: (t) => this.term.write(t),
       error: (t) => this.term.write(t),
       clear: () => this.term.clear(),
-      editor: (path, content, opts) => this.editor.open(path, content, opts),
+      editor: (path, content, opts) => {
+        // L'editor s'obri sobre la terminal: si es veia el graf, es torna a la terminal.
+        if (this.tab === 'graph') this.setTab('terminal');
+        return this.editor.open(path, content, opts);
+      },
       download: saveFile,
     };
     this.shell = new Shell({ fs: this.fs, io, history: load('history', []) });
@@ -424,7 +559,29 @@ export class Simulator {
     this.dockButton = button('', '', () => this.setDock(this.dock === 'right' ? 'bottom' : 'right'));
     this.dockButton.classList.add('gs-panel__dock');
     actions.append(this.dockButton, button(ICONS.minimize, 'Amaga la terminal', () => this.close()));
-    head.append(title, this.panelProgress, actions);
+    // Pestanyes: terminal i graf de commits
+    const tabs = el('div', { class: 'gs-tabs', role: 'tablist', 'aria-label': 'Vista' });
+    const tab = (name, icon, label) => {
+      const b = el('button', { class: 'gs-tab', type: 'button', role: 'tab', 'data-tab': name, 'aria-selected': 'false' }, `${icon}<span>${label}</span>`);
+      b.addEventListener('click', () => this.setTab(name));
+      return b;
+    };
+    this.tabButtons = [
+      tab('terminal', ICONS.terminal, 'Terminal'),
+      tab('graph', ICONS.graph, 'Graf'),
+      tab('split', ICONS.split, 'Tots dos'),
+    ];
+    this.tabButtons[2].title = 'Terminal i graf alhora';
+    tabs.append(...this.tabButtons);
+    tabs.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      const names = this.tabButtons.map((b) => b.dataset.tab);
+      const i = names.indexOf(this.tab) + (e.key === 'ArrowRight' ? 1 : -1);
+      this.setTab(names[(i + names.length) % names.length], false);
+      this.tabButtons.find((b) => b.dataset.tab === this.tab).focus();
+    });
+    head.append(title, tabs, this.panelProgress, actions);
     const body = el('div', { class: 'gs-panel__body' });
     panel.append(resizer, head, body);
     document.body.append(panel);
@@ -438,6 +595,44 @@ export class Simulator {
     this.term.history = [...this.shell.history];
     this.term.historyIndex = this.term.history.length;
     this.editor = new Editor(body);
+    this.graph = new GraphView(body, {
+      fs: this.fs,
+      home: HOME,
+      dirs: this.repoPath ? this.allDirs().map((path, i) => ({ path, label: this.dirLabels()[i] })) : [],
+      getCwd: () => this.shell.cwd,
+    });
+    // Si s'escriu mentre es veu el graf, es torna a la terminal amb el que s'ha escrit.
+    this.graph.root.addEventListener('keydown', (e) => {
+      if (e.key.length !== 1 || e.ctrlKey || e.metaKey || e.altKey || e.target.tagName === 'SELECT' || e.key === ' ') return;
+      e.preventDefault();
+      if (this.tab === 'graph') this.setTab('terminal');
+      else this.term.focus();
+      this.term.input.value += e.key;
+      this.term.autosize();
+    });
+    // Separador de la vista dividida: es pot arrossegar.
+    this.body = body;
+    this.splitRatio = load('split', 0.5);
+    this.splitter = el('div', { class: 'gs-split', role: 'separator', title: 'Arrossega per repartir l\'espai' });
+    body.insertBefore(this.splitter, this.graph.root);
+    this.splitter.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      this.splitter.setPointerCapture(e.pointerId);
+      const move = (ev) => {
+        const r = body.getBoundingClientRect();
+        const ratio = this.splitRow() ? (ev.clientX - r.left) / r.width : (ev.clientY - r.top) / r.height;
+        this.splitRatio = Math.max(0.2, Math.min(0.8, ratio));
+        this.applySplit();
+      };
+      const up = () => {
+        this.splitter.removeEventListener('pointermove', move);
+        this.splitter.removeEventListener('pointerup', up);
+        save('split', this.splitRatio);
+        this.term.scroll();
+      };
+      this.splitter.addEventListener('pointermove', move);
+      this.splitter.addEventListener('pointerup', up);
+    });
 
     this.fab = el('button', { class: 'gs-fab gs-button gs-button--primary', type: 'button', hidden: '', title: 'Obri la terminal' }, `${ICONS.terminal}<span>Terminal</span>`);
     this.fab.addEventListener('click', () => this.open());
@@ -467,6 +662,48 @@ export class Simulator {
     this.cleanup = new AbortController();
     window.addEventListener('resize', () => this.layout(), { signal: this.cleanup.signal });
     this.layout();
+    this.setTab(load('view', 'terminal'), false);
+  }
+
+  // Vista dividida: costat a costat amb el panell avall, una damunt de l'altra a la dreta
+  // o quan el panell és estret.
+  splitRow() {
+    return this.side() === 'bottom' && this.panel.getBoundingClientRect().width >= 720;
+  }
+
+  applySplit() {
+    const split = this.tab === 'split';
+    const row = split && this.splitRow();
+    this.body.classList.toggle('gs-panel__body--split', split);
+    this.body.classList.toggle('gs-panel__body--row', row);
+    this.splitter.hidden = !split;
+    this.splitter.setAttribute('aria-orientation', row ? 'vertical' : 'horizontal');
+    this.body.style.setProperty('--gs-split', `${Math.round(this.splitRatio * 1000) / 10}%`);
+  }
+
+  setTab(name, focus = true) {
+    this.tab = name;
+    for (const b of this.tabButtons) {
+      const on = b.dataset.tab === name;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    }
+    save('view', name);
+    this.term.root.hidden = name === 'graph';
+    this.graph.root.hidden = name === 'terminal';
+    this.applySplit();
+    if (name !== 'terminal') this.graph.refresh();
+    if (name === 'graph') {
+      if (focus) this.graph.scroll.querySelector('.gs-graph__commit')?.focus({ preventScroll: true });
+    } else if (focus) {
+      this.term.scroll();
+      this.term.focus();
+    }
+  }
+
+  // Torna a dibuixar el graf si es veu (després d'una ordre, de tornar a un pas...).
+  refreshGraph() {
+    if (this.graph && this.graph.visible) this.graph.refresh();
   }
 
   // En pantalles estretes el panell sempre va avall.
@@ -478,8 +715,10 @@ export class Simulator {
     this.dock = dock;
     save('dock', dock);
     this.layout();
-    this.term.scroll();
-    this.term.focus();
+    if (this.tab !== 'graph') {
+      this.term.scroll();
+      this.term.focus();
+    }
   }
 
   // Col·loca el panell i deixa espai a la pàgina perquè no tape el contingut.
@@ -488,6 +727,7 @@ export class Simulator {
     this.height = Math.max(160, Math.min(window.innerHeight - 80, this.height));
     this.width = Math.max(320, Math.min(window.innerWidth - 320, this.width));
     this.panel.classList.toggle('gs-panel--right', right);
+    if (this.splitter) this.applySplit();
     this.panel.style.height = right ? '' : `${this.height}px`;
     this.panel.style.width = right ? `${this.width}px` : '';
     this.panel.querySelector('.gs-panel__resizer').title = right ? "Arrossega per canviar l'amplària" : "Arrossega per canviar l'alçària";
@@ -518,12 +758,17 @@ export class Simulator {
       this.term.write(
         ansi.bold('Simulador de Git') + ' — tot s\'executa en el teu navegador.\n' +
         `Escriu ${ansi.bold('help')} per vore les ordres disponibles i ${ansi.bold('git help')} per a les de Git.\n` +
+        `La pestanya ${ansi.bold('Graf')} mostra els commits i les branques del repositori.\n` +
         (this.repoPath ? `Aquest exercici es comprova en ${this.dirLabels().map((l) => ansi.bold(l)).join(', ').replace(/, ([^,]*)$/, ' i $1')}.\n` : '') + '\n',
       );
       this.term.refreshPrompt();
     }
-    this.term.focus();
-    this.term.scroll();
+    if (this.tab !== 'terminal') this.graph.refresh();
+    if (this.tab === 'graph') this.applySplit();
+    else {
+      this.term.focus();
+      this.term.scroll();
+    }
   }
 
   close() {
@@ -543,6 +788,7 @@ export class Simulator {
       }
       this.persist();
       await this.check();
+      this.refreshGraph();
     });
     return this.queue;
   }
@@ -752,6 +998,7 @@ export class Simulator {
       this.renderSteps();
       const many = this.extraRepos.length > 0;
       this.term.write(ansi.yellow(`\nHas tornat al pas ${n}: ${this.labelList()} ${many ? 'estan' : 'està'} com quan el vas completar.\n\n`));
+      this.refreshGraph();
       this.term.refreshPrompt();
       const current = this.steps.find((s) => !this.progress.has(s.key));
       if (current) this.scrollIntoView(current.li);
@@ -775,6 +1022,7 @@ export class Simulator {
     this.persist();
     this.renderSteps();
     this.seedFiles();
+    this.refreshGraph();
     this.term.write(ansi.yellow(`\nS'ha esborrat ${this.labelList()} i s'ha reiniciat el progrés.\n\n`));
     this.term.refreshPrompt();
   }

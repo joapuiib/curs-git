@@ -689,10 +689,10 @@ export async function reset(ctx, args) {
   }
   if (targetOid) await repo.updateHead(targetOid);
   repo.setConflicts([]);
-  repo.removeGitFile('MERGE_HEAD');
-  repo.removeGitFile('MERGE_MSG');
+  // Com Git, reset descarta l'estat d'una fusió, un squash o un cherry-pick a mitges.
+  for (const f of ['MERGE_HEAD', 'MERGE_MSG', 'MERGE_MODE', 'SQUASH_MSG', 'CHERRY_PICK_HEAD']) repo.removeGitFile(f);
 
-  if (opts.hard && targetOid) {
+  if (opts.hard && targetOid && !opts.q) {
     const c = await repo.readCommit(targetOid);
     ctx.out(`HEAD is now at ${targetOid.slice(0, 7)} ${subjectOf(c.message)}\n`);
   } else if (!opts.soft && !opts.q) {

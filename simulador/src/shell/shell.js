@@ -23,6 +23,9 @@ const HELP = `Ordres disponibles en el simulador:
     download ruta  ${ansi.dim('(descarrega un fitxer, o un directori comprimit en .tgz)')}
     bash script.sh, source script.sh  ${ansi.dim('(executen un script: ordres, if [ ... ]; then ... fi)')}
     clear, history, whoami, hostname, date [+%Y%m%d], export VAR=valor, help
+  ${ansi.bold('Dreceres de teclat')}
+    Tab completa, ↑/↓ recorren l'historial, Ctrl+R busca en l'historial,
+    Ctrl+L neteja la pantalla, Ctrl+U esborra la línia, Alt+Retrocés esborra una paraula
   ${ansi.bold('Git')}
     git help  ${ansi.dim("(mostra les ordres de Git que admet el simulador)")}
   ${ansi.bold('GitHub (simulat)')}

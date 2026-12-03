@@ -140,6 +140,12 @@ comodins, redireccions i operadors.
 
 ### Prioritat mitjana
 
+- [x] **Visor del graf** (pestanya «Graf» del panell): SVG + llista de commits amb HEAD, branques,
+  remotes i etiquetes; ressalta commits nous i referències mogudes, avisa dels commits que deixen
+  de ser accessibles, detall en clicar (pares, fitxers) i selector de repositori (clon i GitHub).
+- [ ] Visor: Àrea de Preparació i directori de treball (per a `add`, `restore` i `reset --soft/--mixed/--hard`).
+- [ ] Visor: mostrar els commits inaccessibles en gris (via `ORIG_HEAD`/reflog) després d'un `reset` o `--amend`.
+
 - [x] **03 Remots**: simulador i comprovacions en l'exercici. `data-repos="clone=~/...;github=/srv/..."`
   afig repositoris amb nom a les comprovacions (`clone.onBranch('main')`, `github.branch('musica')`),
   i els punts de control i el reinici els inclouen. Funcions noves: `remoteUrl`, `remoteIs`,

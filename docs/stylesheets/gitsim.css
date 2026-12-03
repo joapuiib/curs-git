@@ -296,6 +296,8 @@ body.gs-hide-toc .md-sidebar--secondary {
 
 /* El prompt se superposa a l'inici de la primera línia; el text de l'ordre té un sagnat
    igual que l'amplària del prompt i les línies següents comencen a l'esquerra. */
+.gs-term__prompt--search { color: var(--gs-magenta); }
+
 .gs-term__prompt {
   position: absolute;
   top: 0;
@@ -445,6 +447,320 @@ body.gs-hide-toc .md-sidebar--secondary {
 @media screen and (max-width: 44.9375em) {
   .gs-panel__progress { display: none; }
   .gs-term { font-size: 0.7rem; padding: 0.5rem 0.6rem; }
+}
+
+/* ---------------------------------------------------------------- pestanyes */
+
+.gs-tabs {
+  display: flex;
+  gap: 0.15rem;
+  padding: 0.15rem;
+  border-radius: 0.3rem;
+  background: color-mix(in srgb, var(--md-primary-bg-color) 12%, transparent);
+}
+
+.gs-tab {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.15rem 0.55rem;
+  border: 0;
+  border-radius: 0.2rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  opacity: 0.75;
+}
+
+.gs-tab svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  fill: currentColor;
+}
+
+.gs-tab:hover { opacity: 1; }
+
+.gs-tab[aria-selected="true"] {
+  background: var(--md-primary-bg-color);
+  color: var(--md-primary-fg-color);
+  opacity: 1;
+}
+
+.gs-tab:focus-visible { outline: 2px solid var(--md-accent-fg-color); outline-offset: 1px; }
+
+.gs-term[hidden], .gs-graph[hidden] { display: none; }
+
+/* Vista dividida: terminal i graf alhora. Sense --row, un damunt de l'altre. */
+.gs-panel__body--split {
+  display: flex;
+  flex-direction: column;
+}
+
+.gs-panel__body--row { flex-direction: row; }
+
+.gs-panel__body--split > .gs-term,
+.gs-panel__body--split > .gs-graph {
+  position: relative;
+  inset: auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+.gs-panel__body--split > .gs-term { flex: 0 0 var(--gs-split, 50%); }
+.gs-panel__body--split > .gs-graph { flex: 1 1 0; }
+
+.gs-split {
+  flex: 0 0 auto;
+  height: 0.3rem;
+  cursor: row-resize;
+  background: var(--md-default-fg-color--lightest);
+  touch-action: none;
+}
+
+.gs-panel__body--row > .gs-split {
+  width: 0.3rem;
+  height: auto;
+  cursor: col-resize;
+}
+
+.gs-split:hover { background: var(--md-accent-fg-color); }
+.gs-split[hidden] { display: none; }
+
+/* En la vista dividida el detall del commit va baix de la llista si l'espai és estret. */
+.gs-panel__body--split .gs-graph__meta { display: none; }
+
+/* ---------------------------------------------------------------- graf */
+
+.gs-graph {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--md-code-bg-color);
+  color: var(--md-code-fg-color);
+  font-size: 0.7rem;
+}
+
+.gs-graph__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 1rem;
+  padding: 0.35rem 1rem;
+  border-bottom: 0.05rem solid var(--md-default-fg-color--lightest);
+  font-family: var(--md-text-font-family);
+}
+
+.gs-graph__repo { display: flex; align-items: center; gap: 0.35rem; }
+
+.gs-graph__select {
+  font: inherit;
+  color: inherit;
+  background: var(--md-default-bg-color);
+  border: 0.05rem solid var(--md-default-fg-color--lighter);
+  border-radius: 0.2rem;
+  padding: 0.05rem 0.3rem;
+}
+
+.gs-graph__select[hidden] { display: none; }
+
+.gs-graph__where { font-weight: 600; }
+
+.gs-graph__summary { color: var(--gs-magenta); }
+
+.gs-graph__main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.gs-graph__scroll {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  padding: 0.3rem 0;
+}
+
+.gs-graph__canvas { position: relative; min-width: max-content; }
+
+.gs-graph__svg {
+  position: absolute;
+  top: 0;
+  left: 0.4rem;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.gs-graph__edge { fill: none; stroke-width: 2; }
+
+.gs-graph__node { stroke-width: 2; stroke: var(--md-code-bg-color); }
+.gs-graph__node--merge { fill: var(--md-code-bg-color) !important; stroke-width: 2.5; }
+.gs-graph__node--head { stroke: var(--md-code-fg-color); stroke-width: 2.5; }
+.gs-graph__node--new { animation: gs-graph-pop 0.8s ease-out; transform-box: fill-box; transform-origin: center; }
+
+.gs-lane-0 { --gs-lane: var(--gs-blue); }
+.gs-lane-1 { --gs-lane: var(--gs-green); }
+.gs-lane-2 { --gs-lane: var(--gs-magenta); }
+.gs-lane-3 { --gs-lane: var(--gs-yellow); }
+.gs-lane-4 { --gs-lane: var(--gs-cyan); }
+.gs-lane-5 { --gs-lane: var(--gs-red); }
+.gs-graph__edge[class*="gs-lane-"] { stroke: var(--gs-lane); }
+.gs-graph__node[class*="gs-lane-"] { fill: var(--gs-lane); }
+.gs-graph__node--merge[class*="gs-lane-"] { stroke: var(--gs-lane); }
+
+.gs-graph__rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.gs-graph__row { height: 28px; margin: 0; }
+
+.gs-graph__commit {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  height: 100%;
+  padding: 0 1rem 0 calc(var(--gs-graph-indent) + 0.8rem);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-family: var(--md-code-font-family);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.gs-graph__commit:hover { background: color-mix(in srgb, var(--md-default-fg-color) 6%, transparent); }
+.gs-graph__commit[aria-pressed="true"] { background: color-mix(in srgb, var(--md-accent-fg-color) 18%, transparent); }
+.gs-graph__commit:focus-visible { outline: 2px solid var(--md-accent-fg-color); outline-offset: -2px; }
+
+.gs-graph__row--new .gs-graph__commit { animation: gs-graph-flash 1.6s ease-out; }
+
+.gs-graph__oid { color: var(--gs-yellow); }
+.gs-graph__subject { overflow: hidden; text-overflow: ellipsis; }
+.gs-graph__meta { color: var(--md-default-fg-color--light); }
+
+.gs-graph__refs { display: inline-flex; gap: 0.25rem; }
+
+.gs-ref {
+  padding: 0 0.35rem;
+  border: 0.05rem solid currentColor;
+  border-radius: 0.6rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.gs-ref--head { color: var(--gs-cyan); }
+.gs-ref--detached { color: var(--md-code-bg-color); background: var(--gs-cyan); border-color: var(--gs-cyan); }
+.gs-ref--branch { color: var(--gs-green); }
+.gs-ref--remote { color: var(--gs-red); }
+.gs-ref--tag { color: var(--gs-yellow); }
+.gs-ref--moved { animation: gs-graph-ref 1.6s ease-out; }
+
+.gs-graph__empty {
+  margin: 1rem;
+  color: var(--md-default-fg-color--light);
+  font-family: var(--md-text-font-family);
+}
+
+.gs-graph__hint {
+  margin: 0;
+  padding: 0.25rem 1rem;
+  color: var(--md-default-fg-color--light);
+  font-family: var(--md-text-font-family);
+  font-size: 0.62rem;
+}
+
+.gs-graph__main + .gs-graph__hint { border-top: 0.05rem solid var(--md-default-fg-color--lightest); }
+
+.gs-graph__detail {
+  width: min(22rem, 45%);
+  overflow: auto;
+  padding: 0.5rem 0.8rem;
+  border-left: 0.05rem solid var(--md-default-fg-color--lightest);
+  font-family: var(--md-text-font-family);
+}
+
+.gs-graph__detail[hidden] { display: none; }
+
+.gs-graph__detail-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.gs-graph__detail-head code { word-break: break-all; color: var(--gs-yellow); background: none; padding: 0; }
+
+.gs-graph__close {
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.gs-graph__message {
+  margin: 0.5rem 0;
+  white-space: pre-wrap;
+  font-family: var(--md-code-font-family);
+  font-weight: 700;
+}
+
+.gs-graph__detail dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.15rem 0.6rem;
+  margin: 0 0 0.5rem;
+}
+
+.gs-graph__detail dt { color: var(--md-default-fg-color--light); }
+.gs-graph__detail dd { margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+.gs-graph__link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--md-typeset-a-color);
+  font-family: var(--md-code-font-family);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.gs-graph__files-title { margin: 0.4rem 0 0.2rem; font-weight: 700; }
+
+.gs-graph__files {
+  list-style: none;
+  margin: 0 0 0.5rem;
+  padding: 0;
+  font-family: var(--md-code-font-family);
+}
+
+.gs-graph__file span { display: inline-block; width: 1.1em; font-weight: 700; }
+.gs-graph__file--A span { color: var(--gs-green); }
+.gs-graph__file--M span { color: var(--gs-yellow); }
+.gs-graph__file--D span { color: var(--gs-red); }
+
+@keyframes gs-graph-pop { from { transform: scale(2); } to { transform: scale(1); } }
+@keyframes gs-graph-flash { from { background: color-mix(in srgb, var(--gs-green) 30%, transparent); } to { background: transparent; } }
+@keyframes gs-graph-ref { from { box-shadow: 0 0 0 0.3rem color-mix(in srgb, currentColor 40%, transparent); } to { box-shadow: 0 0 0 0 transparent; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .gs-graph__node--new, .gs-graph__row--new .gs-graph__commit, .gs-ref--moved { animation: none; }
+}
+
+@media screen and (max-width: 44.9375em) {
+  .gs-tab span { display: none; }
+  .gs-graph__meta { display: none; }
+  .gs-graph__main { flex-direction: column; }
+  .gs-graph__detail { width: auto; max-height: 45%; border-left: 0; border-top: 0.05rem solid var(--md-default-fg-color--lightest); }
 }
 
 @media print {
