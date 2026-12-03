@@ -18,6 +18,10 @@ const io = {
     return next.replace(/\\n/g, '\n');
   },
 };
+// Un error intern del simulador (no un error de Git) fa fallar l'escenari.
+let internalErrors = 0;
+const logError = console.error;
+console.error = (...a) => { internalErrors++; logError(...a); };
 const shell = new Shell({ fs, io });
 for (const line of script.split('\n')) {
   if (!line.trim()) continue;
@@ -26,3 +30,4 @@ for (const line of script.split('\n')) {
   process.stdout.write(stripAnsi(shell.prompt()) + line + '\n');
   await shell.run(line);
 }
+if (internalErrors) { logError(`\n${internalErrors} errors interns del simulador`); process.exit(1); }

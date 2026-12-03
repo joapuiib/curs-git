@@ -7,6 +7,7 @@ import { mergeTrees, applyMerge } from '../merge.js';
 import { treeDiffStat } from '../diff.js';
 import { createCommit, askMessage, cleanMessage, restore } from './basic.js';
 import { ansi } from '../../util/ansi.js';
+import { upstreamOf, setUpstream, remoteNames, trackingInfo, allRemoteRefs } from '../remote.js';
 
 // ---------------------------------------------------------------- utilitats
 
@@ -25,6 +26,23 @@ function validBranchName(name) {
 
 function assertBranchName(name) {
   if (!validBranchName(name)) throw new GitError(`fatal: '${name}' is not a valid branch name`);
+}
+
+// Si `start` és una branca remota (origin/main), la nova branca la segueix (branch.autoSetupMerge).
+async function autoTrack(ctx, name, start, { track } = {}) {
+  const { repo } = ctx;
+  if (!start || track === false || repo.config('branch.autosetupmerge') === 'false') return;
+  const r = (await allRemoteRefs(repo)).find((x) => x.name === start.replace(/^(refs\/)?remotes\//, '') && x.branch !== 'HEAD');
+  if (!r) return;
+  setUpstream(repo, name, r.remote, r.branch);
+  ctx.out(`branch '${name}' set up to track '${r.name}'.\n`);
+}
+
+// `git switch x` quan només existeix origin/x: crea la branca local que la segueix.
+async function remoteGuess(repo, name) {
+  if (repo.config('checkout.guess') === 'false') return null;
+  const matches = (await allRemoteRefs(repo)).filter((r) => r.branch === name);
+  return matches.length === 1 ? matches[0] : null;
 }
 
 function inProgress(repo) {
@@ -96,16 +114,66 @@ Turn off this advice by setting config variable advice.detachedHead to false
 
 export async function branch(ctx, args) {
   const { opts, rest } = parseOpts(args, {
-    bool: ['d', 'D', 'delete', 'm', 'M', 'move', 'f', 'force', 'a', 'all', 'r', 'remotes', 'v', 'verbose', 'l', 'list', 'show-current', 'c', 'C', 'copy', 'merged', 'no-merged', 'q'],
-    alias: { delete: 'd', move: 'm', force: 'f', all: 'a', remotes: 'r', verbose: 'v', list: 'l', copy: 'c' },
+    bool: ['d', 'D', 'delete', 'm', 'M', 'move', 'f', 'force', 'a', 'all', 'r', 'remotes', 'v', 'verbose', 'l', 'list', 'show-current', 'c', 'C', 'copy', 'merged', 'no-merged', 'q', 'unset-upstream', 't', 'track'],
+    value: ['u', 'set-upstream-to'],
+    alias: { delete: 'd', move: 'm', force: 'f', all: 'a', remotes: 'r', verbose: 'v', list: 'l', copy: 'c', 'set-upstream-to': 'u', track: 't' },
   });
   const { repo } = ctx;
   const head = repo.head();
   const headOid = await repo.headOid();
+  const vv = args.includes('-vv') || args.filter((a) => a === '-v' || a === '--verbose').length > 1;
+
+  if (opts.u) {
+    const target = opts.u[0];
+    const name = rest[0] || head.branch;
+    if (!name) throw new GitError('fatal: could not set upstream of HEAD to ' + target + ' when it does not point to any branch.');
+    if (!(await repo.branchOid(name))) throw new GitError(`fatal: branch '${name}' does not exist`);
+    const r = (await allRemoteRefs(repo)).find((x) => x.name === target && x.branch !== 'HEAD');
+    if (r) {
+      setUpstream(repo, name, r.remote, r.branch);
+      ctx.out(`branch '${name}' set up to track '${r.name}'.\n`);
+    } else if (await repo.branchOid(target)) {
+      setUpstream(repo, name, '.', target);
+      ctx.out(`branch '${name}' set up to track local branch '${target}'.\n`);
+    } else {
+      throw new GitError(`error: the requested upstream branch '${target}' does not exist
+hint:
+hint: If you are planning on basing your work on an upstream
+hint: branch that already exists at the remote, you may need to
+hint: run "git fetch" to retrieve it.
+hint:
+hint: If you are planning to push out a new local branch that
+hint: will track its remote counterpart, you may want to use
+hint: "git push -u" to set the upstream config as you push.
+hint: Disable this message with "git config set advice.setUpstreamFailure false"`);
+    }
+    return 0;
+  }
+
+  if (opts['unset-upstream']) {
+    const name = rest[0] || head.branch;
+    if (!upstreamOf(repo, name)) throw new GitError(`fatal: branch '${name}' has no upstream information`);
+    repo.localConfig.unset(`branch.${name}.remote`);
+    repo.localConfig.unset(`branch.${name}.merge`);
+    return 0;
+  }
 
   if (opts['show-current']) {
     if (head.branch) ctx.out(head.branch + '\n');
     return 0;
+  }
+
+  if ((opts.d || opts.D) && opts.r) {
+    if (!rest.length) throw new GitError('fatal: branch name required');
+    let status = 0;
+    const remotes = await allRemoteRefs(repo);
+    for (const name of rest) {
+      const r = remotes.find((x) => x.name === name && x.branch !== 'HEAD');
+      if (!r) { ctx.err(`error: remote-tracking branch '${name}' not found\n`); status = 1; continue; }
+      await git.deleteRef({ ...repo.opts, ref: `refs/remotes/${name}` });
+      ctx.out(`Deleted remote-tracking branch ${name} (was ${r.oid.slice(0, 7)}).\n`);
+    }
+    return status;
   }
 
   if (opts.d || opts.D) {
@@ -120,7 +188,11 @@ export async function branch(ctx, args) {
         status = 1;
         continue;
       }
-      if (!force && headOid && !(await repo.isAncestor(oid, headOid))) {
+      // Una branca està fusionada si ho està en HEAD o en la seua branca remota.
+      const up = upstreamOf(repo, name);
+      const upOid = up ? await repo.resolve(up.ref) : null;
+      const mergedUp = upOid && (await repo.isAncestor(oid, upOid));
+      if (!force && headOid && !mergedUp && !(await repo.isAncestor(oid, headOid))) {
         ctx.err(`error: the branch '${name}' is not fully merged\n` +
           ansi.yellow(`hint: If you are sure you want to delete it, run 'git branch -D ${name}'\nhint: Disable this message with "git config set advice.forceDeleteBranch false"`) + '\n');
         status = 1;
@@ -171,6 +243,7 @@ export async function branch(ctx, args) {
     const oid = start ? await repo.resolve(start) : headOid;
     if (!oid) throw new GitError(`fatal: not a valid object name: '${start || head.branch || 'HEAD'}'`);
     await repo.writeRef(`refs/heads/${name}`, oid);
+    await autoTrack(ctx, name, start, { track: opts.t });
     return 0;
   }
 
@@ -185,8 +258,10 @@ export async function branch(ctx, args) {
     branches = filtered;
   }
   if (opts.r) branches = [];
+  const remotes = opts.r || opts.a ? await allRemoteRefs(repo) : [];
+  const remoteLabel = (r) => (opts.a ? `remotes/${r.name}` : r.name);
   const lines = [];
-  const width = Math.max(0, ...branches.map((b) => b.length));
+  const width = Math.max(0, ...branches.map((b) => b.length), ...remotes.filter((r) => r.branch !== 'HEAD').map((r) => remoteLabel(r).length));
   const describe = async (oid) => {
     const c = await repo.readCommit(oid);
     return `${oid.slice(0, 7)} ${subjectOf(c.message)}`;
@@ -200,7 +275,40 @@ export async function branch(ctx, args) {
     const current = b === head.branch && !rebasing;
     const name = current ? ansi.green(b) : b;
     let line = `${current ? '*' : ' '} ${name}`;
-    if (opts.v) line += ' '.repeat(width - b.length) + ' ' + (await describe(await repo.branchOid(b)));
+    if (opts.v) {
+      const oid = await repo.branchOid(b);
+      const c = await repo.readCommit(oid);
+      line += ' '.repeat(width - b.length) + ' ' + oid.slice(0, 7) + ' ';
+      if (vv) {
+        const t = await trackingInfo(repo, b);
+        if (t) {
+          const parts = [];
+          if (t.gone) parts.push('gone');
+          if (t.ahead) parts.push(`ahead ${t.ahead}`);
+          if (t.behind) parts.push(`behind ${t.behind}`);
+          line += `[${ansi.blue(t.name)}${parts.length ? ': ' + parts.join(', ') : ''}] `;
+        }
+      } else {
+        const t = await trackingInfo(repo, b);
+        if (t && (t.gone || t.ahead || t.behind)) {
+          const parts = [];
+          if (t.gone) parts.push('gone');
+          if (t.ahead) parts.push(`ahead ${t.ahead}`);
+          if (t.behind) parts.push(`behind ${t.behind}`);
+          line += `[${parts.join(', ')}] `;
+        }
+      }
+      line += subjectOf(c.message);
+    }
+    lines.push(line);
+  }
+  for (const r of remotes) {
+    if (r.branch === 'HEAD') {
+      lines.push(`  ${ansi.red(remoteLabel(r))} -> ${r.symref}`);
+      continue;
+    }
+    let line = `  ${ansi.red(remoteLabel(r))}`;
+    if (opts.v) line += ' '.repeat(width - remoteLabel(r).length) + ' ' + (await describe(r.oid));
     lines.push(line);
   }
   if (rebasing) {
@@ -215,9 +323,9 @@ export async function branch(ctx, args) {
 
 export async function switchCmd(ctx, args) {
   const { opts, rest } = parseOpts(args, {
-    bool: ['d', 'detach', 'f', 'force', 'discard-changes', 'q'],
+    bool: ['d', 'detach', 'f', 'force', 'discard-changes', 'q', 't', 'track', 'guess'],
     value: ['c', 'create', 'C', 'force-create'],
-    alias: { create: 'c', 'force-create': 'C', detach: 'd', 'discard-changes': 'f', force: 'f' },
+    alias: { create: 'c', 'force-create': 'C', detach: 'd', 'discard-changes': 'f', force: 'f', t: 'track' },
   });
   const { repo } = ctx;
   const headOid = await repo.headOid();
@@ -236,6 +344,7 @@ export async function switchCmd(ctx, args) {
       return 0;
     }
     await moveTo(ctx, { branch: name, oid, create: true });
+    await autoTrack(ctx, name, start, { track: opts.track });
     ctx.err(`Switched to a new branch '${name}'\n`);
     return 0;
   }
@@ -256,8 +365,21 @@ export async function switchCmd(ctx, args) {
     ctx.err(`HEAD is now at ${oid.slice(0, 7)} ${subjectOf(c.message)}\n`);
     return 0;
   }
+  if (!branchOid && !opts.d) {
+    const guess = await remoteGuess(repo, target);
+    if (guess) {
+      await moveTo(ctx, { branch: target, oid: guess.oid, create: true });
+      setUpstream(repo, target, guess.remote, guess.branch);
+      ctx.out(`branch '${target}' set up to track '${guess.name}'.\n`);
+      ctx.err(`Switched to a new branch '${target}'\n`);
+      return 0;
+    }
+  }
   if (!branchOid) {
     const oid = await repo.resolve(target);
+    if (oid && (await allRemoteRefs(repo)).some((r) => r.name === target)) {
+      throw new GitError(`fatal: a branch is expected, got remote branch '${target}'`);
+    }
     if (oid) throw new GitError(`fatal: a branch is expected, got commit '${target}'\nhint: If you want to detach HEAD at the commit, try again with the --detach option.`);
     throw new GitError(`fatal: invalid reference: ${target}`);
   }
@@ -309,6 +431,16 @@ export async function checkout(ctx, args) {
     target = (repo.readGitFile('gitsim/prev-branch') || '').trim();
     if (!target) throw new GitError("error: pathspec '-' did not match any file(s) known to git", 1);
   }
+  if (!opts.detach && !(await repo.branchOid(target)) && !(await repo.resolve(target))) {
+    const guess = await remoteGuess(repo, target);
+    if (guess) {
+      await moveTo(ctx, { branch: target, oid: guess.oid, create: true });
+      setUpstream(repo, target, guess.remote, guess.branch);
+      ctx.out(`branch '${target}' set up to track '${guess.name}'.\n`);
+      ctx.err(`Switched to a new branch '${target}'\n`);
+      return 0;
+    }
+  }
   const branchOid = await repo.branchOid(target);
   if (branchOid && !opts.detach) {
     if (repo.head().branch === target) { ctx.err(`Already on '${target}'\n`); return 0; }
@@ -326,13 +458,15 @@ export async function checkout(ctx, args) {
 
 // ---------------------------------------------------------------- merge
 
-function defaultMergeMessage(repo, name) {
+async function defaultMergeMessage(repo, name) {
   const head = repo.head();
   const into = head.branch && !['main', 'master'].includes(head.branch) ? ` into ${head.branch}` : '';
-  return `Merge branch '${name}'${into}`;
+  const isRemote = !(await repo.branchOid(name)) && (await allRemoteRefs(repo)).some((r) => r.name === name);
+  return `Merge ${isRemote ? 'remote-tracking branch' : 'branch'} '${name}'${into}`;
 }
 
-export async function merge(ctx, args) {
+// `internal.message`: missatge per defecte (el posa git pull).
+export async function merge(ctx, args, internal = {}) {
   const { opts, rest } = parseOpts(args, {
     bool: ['no-ff', 'ff', 'ff-only', 'abort', 'continue', 'quit', 'squash', 'no-edit', 'edit', 'no-commit', 'commit', 'q', 'quiet', 'stat', 'no-stat', 'e'],
     value: ['m', 'message'],
@@ -374,7 +508,13 @@ hint: as appropriate to mark resolution and make a commit.
 fatal: Exiting because of an unresolved conflict.`);
   }
   if (repo.hasGitFile('rebase-merge')) throw new GitError('fatal: cannot merge while rebasing');
-  if (!rest.length) throw new GitError('fatal: No remote for the current branch.');
+  if (!rest.length) {
+    // Sense arguments es fusiona la branca remota associada.
+    const up = upstreamOf(repo, repo.head().branch);
+    if (!up) throw new GitError('fatal: No remote for the current branch.');
+    if (!(await repo.resolve(up.ref))) throw new GitError(`fatal: No remote-tracking branch for ${up.branch} from ${up.remote}`);
+    rest.push(up.name);
+  }
   if (rest.length > 1) throw new GitError("error: el simulador només admet fusionar una branca cada vegada");
 
   const name = rest[0];
@@ -432,7 +572,7 @@ fatal: Exiting because of an unresolved conflict.`);
   await applyMerge(repo, oursMap, m);
   repo.writeGitFile('ORIG_HEAD', ours + '\n');
 
-  const message = opts.m ? opts.m.join('\n\n') : defaultMergeMessage(repo, name);
+  const message = opts.m ? opts.m.join('\n\n') : internal.message || (await defaultMergeMessage(repo, name));
   if (m.messages.length) ctx.out(m.messages.join('\n') + '\n');
 
   if (m.conflicts.length) {
@@ -631,8 +771,23 @@ valuable there.`);
   }
   if (repo.hasGitFile('MERGE_HEAD')) throw new GitError('error: cannot rebase: You have unmerged files.', 1);
 
-  const upstreamName = rest[0];
-  if (!upstreamName) throw new GitError('fatal: no upstream configured for the current branch.\nhint: Indica la branca sobre la qual vols canviar la base: git rebase <branca>', 1);
+  let upstreamName = rest[0];
+  if (!upstreamName) {
+    const up = upstreamOf(repo, repo.head().branch);
+    if (!up) {
+      throw new GitError(`There is no tracking information for the current branch.
+Please specify which branch you want to rebase against.
+See git-rebase(1) for details.
+
+    git rebase '<branch>'
+
+If you wish to set tracking information for this branch you can do so with:
+
+    git branch --set-upstream-to=${remoteNames(repo).includes('origin') ? 'origin' : '<remote>'}/<branch> ${repo.head().branch || '<branch>'}
+`, 1);
+    }
+    upstreamName = up.name;
+  }
   const upstream = await repo.resolve(upstreamName);
   if (!upstream) throw new GitError(`fatal: invalid upstream '${upstreamName}'`);
   if (rest[1]) {

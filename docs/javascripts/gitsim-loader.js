@@ -4,8 +4,10 @@
   var src = script ? script.src.replace(/gitsim-loader\.js(\?.*)?$/, 'gitsim.js') : null;
 
   function boot() {
-    if (!document.querySelector('.gitsim')) return;
+    // Si el simulador ja està carregat, init() també desmunta el de la pàgina anterior
+    // (la navegació instantània de Material canvia de pàgina sense recarregar).
     if (window.GitSim) { window.GitSim.init(); return; }
+    if (!document.querySelector('.gitsim')) return;
     if (!src || document.querySelector('script[data-gitsim]')) return;
     var s = document.createElement('script');
     s.src = src;

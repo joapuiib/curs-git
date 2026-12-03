@@ -80,6 +80,27 @@
   mask: var(--gs-icon-todo) center / contain no-repeat;
   --gs-icon-todo: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20a8 8 0 0 1-8-8 8 8 0 0 1 8-8 8 8 0 0 1 8 8 8 8 0 0 1-8 8m0-18A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2Z"/></svg>');
   --gs-icon-done: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2m-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9Z"/></svg>');
+  --gs-icon-rewind: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.5 8H12v5l4.28 2.54.72-1.21-3.5-2.08V8M13 3a9 9 0 0 0-9 9H1l3.96 4.03L9 12H6a7 7 0 0 1 7-7 7 7 0 0 1 7 7 7 7 0 0 1-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.896 8.896 0 0 0 13 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9"/></svg>');
+}
+
+/* La icona és un botó: en els passos completats permet tornar al punt de control. */
+.md-typeset button.gs-step__icon {
+  padding: 0;
+  border: 0;
+  font: inherit;
+  cursor: default;
+}
+
+.md-typeset button.gs-step__icon:not(:disabled) {
+  cursor: pointer;
+}
+
+.md-typeset li.gs-step--done .gs-step__icon:not(:disabled):hover,
+.md-typeset li.gs-step--done .gs-step__icon:not(:disabled):focus-visible {
+  background-color: var(--md-accent-fg-color);
+  -webkit-mask-image: var(--gs-icon-rewind);
+  mask-image: var(--gs-icon-rewind);
+  outline: none;
 }
 
 .md-typeset li.gs-step--done > .gs-step__icon,
@@ -91,7 +112,8 @@
 
 .md-typeset li.gs-step--current {
   background-color: var(--md-accent-fg-color--transparent);
-  box-shadow: -0.4rem 0 0 var(--md-accent-fg-color--transparent), 0.4rem 0 0 var(--md-accent-fg-color--transparent);
+  /* L'ombra esquerra cobreix també el número de la llista (el marcador queda fora del <li>). */
+  box-shadow: -1.75em 0 0 var(--md-accent-fg-color--transparent), 0.4rem 0 0 var(--md-accent-fg-color--transparent);
 }
 
 .md-typeset li.gs-step--current > .gs-step__icon,
@@ -104,8 +126,14 @@
 }
 
 @keyframes gs-flash {
-  0% { background-color: color-mix(in srgb, var(--gs-done) 30%, transparent); }
-  100% { background-color: transparent; }
+  0% {
+    background-color: color-mix(in srgb, var(--gs-done) 30%, transparent);
+    box-shadow: -1.75em 0 0 color-mix(in srgb, var(--gs-done) 30%, transparent), 0.4rem 0 0 color-mix(in srgb, var(--gs-done) 30%, transparent);
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: -1.75em 0 0 transparent, 0.4rem 0 0 transparent;
+  }
 }
 
 .md-typeset li.gs-group--done::marker {
@@ -130,6 +158,26 @@
 }
 
 .gs-panel[hidden] { display: none; }
+
+/* Panell a la dreta, a tota l'alçària de la finestra */
+.gs-panel--right {
+  top: 0;
+  left: auto;
+  height: auto;
+  border-top: 0;
+  border-left: 0.1rem solid var(--md-primary-fg-color);
+  box-shadow: -0.2rem 0 1rem rgba(0, 0, 0, 0.2);
+}
+
+.gs-panel--right .gs-panel__resizer {
+  top: 0;
+  bottom: 0;
+  left: -0.35rem;
+  right: auto;
+  width: 0.7rem;
+  height: auto;
+  cursor: ew-resize;
+}
 
 .gs-panel__resizer {
   position: absolute;
@@ -197,6 +245,8 @@
 .gs-icon-button:hover,
 .gs-icon-button:focus-visible { background: rgba(255, 255, 255, 0.18); }
 
+.gs-icon-button[hidden] { display: none; }
+
 .gs-icon-button svg {
   width: 1.1rem;
   height: 1.1rem;
@@ -207,6 +257,13 @@
   position: relative;
   flex: 1;
   min-height: 0;
+}
+
+/* Amb la terminal a la dreta, la pàgina té menys espai que la finestra: s'amaguen
+   les barres laterals que Material amagaria amb aquesta amplària (vegeu layout() en ui.js). */
+body.gs-hide-nav .md-sidebar--primary,
+body.gs-hide-toc .md-sidebar--secondary {
+  display: none;
 }
 
 /* ---------------------------------------------------------------- terminal */
@@ -234,22 +291,34 @@
 }
 
 .gs-term__line {
-  display: flex;
-  align-items: baseline;
-  white-space: pre;
+  position: relative;
 }
 
-.gs-term__prompt { white-space: pre; }
+/* El prompt se superposa a l'inici de la primera línia; el text de l'ordre té un sagnat
+   igual que l'amplària del prompt i les línies següents comencen a l'esquerra. */
+.gs-term__prompt {
+  position: absolute;
+  top: 0;
+  left: 0;
+  white-space: pre;
+  pointer-events: none;
+}
 
 .gs-term__input {
-  flex: 1;
-  min-width: 4rem;
+  display: block;
+  width: 100%;
+  min-height: 1.45em;
   padding: 0;
   border: 0;
   outline: none;
+  resize: none;
+  overflow: hidden;
   background: transparent;
   color: inherit;
   font: inherit;
+  line-height: inherit;
+  white-space: pre-wrap;
+  word-break: break-all;
   caret-color: var(--md-primary-fg-color);
 }
 
@@ -381,3 +450,16 @@
 @media print {
   .gs-panel, .gs-fab, .gitsim { display: none !important; }
 }
+
+/* ---------------------------------------------------------------- editor Vim */
+
+/* CodeMirror amb @replit/codemirror-vim (paquet gitsim-vim.js). */
+.gs-editor__vim {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.gs-editor__vim[hidden],
+.gs-editor__area[hidden],
+.gs-editor__foot[hidden] { display: none; }

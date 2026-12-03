@@ -26,7 +26,7 @@ La web continua sent estàtica: tot s'executa en el client i el progrés es guar
 
 ```text
 simulador/                 Codi font (no es publica)
-├── build.mjs              Genera docs/javascripts/gitsim.js amb esbuild
+├── build.mjs              Genera docs/javascripts/gitsim.js i gitsim-vim.js amb esbuild
 ├── src/
 │   ├── memfs.js           Sistema de fitxers en memòria (API de fs.promises) serialitzable
 │   ├── shell/             Shell mínima: cometes, variables, comodins, >, >>, &&, ||, ;
@@ -38,10 +38,13 @@ simulador/                 Codi font (no es publica)
 │   │   ├── diff.js        Diff unificat i diffstat
 │   │   └── commands/      basic.js, history.js, branch.js
 │   ├── checks.js          Captura de l'estat i funcions per a les comprovacions
+│   ├── checkpoints.js     Punts de control per pas (contingut deduplicat)
+│   ├── vim-editor.js      Editor Vim (CodeMirror), paquet a part: vim-browser.js
 │   ├── ui.js              Terminal, editor, panell, passos i progrés
 │   └── util/              Colors ANSI i generació de .tgz
 └── test/                  Escenaris d'ordres que s'executen amb Node
 docs/javascripts/gitsim.js         Paquet generat (cal tornar-lo a generar en canviar el codi)
+docs/javascripts/gitsim-vim.js     Editor Vim, carregat sota demanda
 docs/javascripts/gitsim-loader.js  Carregador
 docs/stylesheets/gitsim.css        Estils amb les variables del tema (mode clar i fosc)
 ```
@@ -51,7 +54,7 @@ Per desenvolupar:
 ```bash
 cd simulador
 npm install
-npm test          # escenari complet de l'exercici de Branques
+npm test          # escenari complet de Branques i punts de control
 npm run build     # regenera docs/javascripts/gitsim.js
 npm run watch     # regenera en cada canvi
 ```
@@ -65,16 +68,26 @@ npm run watch     # regenera en cada canvi
 - Colors del tema (primari, codi, mode clar/fosc) i colors ANSI per als dos modes.
 - Passos marcats en el mateix enunciat: pendent, actual (ressaltat) i completat.
 - Historial (↑/↓), autocompletat amb Tab (ordres, subordres, àlies, branques i fitxers),
-  `Ctrl+L`, `Ctrl+C`, `Ctrl+U`.
-- Editor senzill per a `nano`/`vim`/`code` i per als missatges de `commit`, `merge` i `rebase --continue`.
+  `Ctrl+L`, `Ctrl+C`, `Ctrl+U`, `Alt+Retrocés`.
+- Editor senzill per a `nano`/`code` i per als missatges de `commit`, `merge` i `rebase --continue`.
+- Editor Vim per a `vi`/`vim`/`nvim`, i per a Git si `core.editor` (o `GIT_EDITOR`, `VISUAL`,
+  `EDITOR`) és `vim`, o si no se n'ha configurat cap (Git usa `vi` per defecte): CodeMirror 6 amb `@replit/codemirror-vim` (mode visual, `.`, registres,
+  objectes de text...). `:w`, `:q`, `:wq`, `:x`, `:q!`, `ZZ` i `ZQ` es connecten amb el simulador.
+  És un paquet a part (`gitsim-vim.js`, ≈ 140 KB comprimit) que només es baixa la primera vegada
+  que s'obri; si no es pot baixar, s'obri l'editor senzill.
 - Persistència del sistema de fitxers, historial i directori actual en `localStorage`.
 - Botons per reiniciar l'exercici i descarregar el repositori en `.tgz` (per al lliurament).
+- Punts de control: en completar un pas es guarda una còpia del directori de l'exercici; fent clic
+  en la icona d'un pas completat es torna a aquell estat i es desmarquen els passos següents.
+  Els fitxers es guarden una sola vegada, indexats pel contingut (≈ 150 KB per a tot l'exercici
+  de Branques).
 - Configuració inicial amb els àlies `lg1`, `lg` i `lga` dels apunts.
 
 ### Shell
 
 `pwd`, `cd`, `ls`, `tree`, `cat`, `echo` (`-n`, `-e`), `head`, `tail`, `touch`, `mkdir -p`, `rm -rf`,
-`rmdir`, `mv`, `cp -r`, `clear`, `history`, `export`, `help`, comodins, redireccions i operadors.
+`rmdir`, `mv`, `cp -r`, `download` (fitxer o directori en `.tgz`), `clear`, `history`, `export`, `help`,
+comodins, redireccions i operadors.
 
 ### Git
 
@@ -92,6 +105,20 @@ npm run watch     # regenera en cada canvi
 | `merge` | Avanç ràpid, `--no-ff`, `--ff-only`, `--squash`, conflictes, `--abort`, `--continue` |
 | `rebase` | Conflictes, `--continue`, `--skip`, `--abort`, `--onto`, commits buits |
 | `tag` | Lleugeres, anotades, `-d` |
+| `remote` | `-v`, `add`, `remove`, `rename`, `set-url`, `get-url`, `show`, `prune` |
+| `fetch`, `pull` | `--all`, `--prune`; `pull` amb `--rebase`, `--no-rebase`, `--ff-only`, `pull.rebase`, `pull.ff` i l'error de branques divergents |
+| `push` | `-u`, `--delete`, `--force`, `--all`, `--tags`, `src:dst`, rebutjos (`fetch first`, `non-fast-forward`) |
+| `clone`, `ls-remote` | Repositoris buits, `-b`, `-o`, remots locals; `origin/HEAD` |
+| Seguiment | `status` (ahead/behind/diverged/gone), `branch -r`/`-a`/`-vv`, `--set-upstream-to`, `--unset-upstream`, `-dr`; `switch x` crea la branca a partir d'`origin/x`; `merge` i `rebase` sense arguments |
+
+### GitHub simulat
+
+- Repositoris `--bare` en `/srv/github.com/<usuari>/<repo>.git`, en el mateix sistema de fitxers
+  (es guarden amb la resta i entren en els punts de control). URL `https://github.com/<usuari>/<repo>.git`
+  i `git@github.com:<usuari>/<repo>.git`; l'usuari és `alumne`.
+- `gh repo create|list|view|delete`: crea el repositori buit (branca per defecte `main`) i mostra'n
+  els fitxers i les branques. La primera branca publicada en un repositori buit passa a ser la per defecte.
+- Sense autenticació: tot `push` s'accepta. La simulació d'HTTPS amb token i d'SSH queda pendent.
 
 ### Exercicis
 
@@ -112,8 +139,12 @@ npm run watch     # regenera en cada canvi
 
 ### Prioritat mitjana
 
-- [ ] **03 Remots**: simular un «GitHub» local amb repositoris `--bare` dins del mateix sistema de
-  fitxers (`clone`, `remote`, `fetch`, `pull`, `push`, `--set-upstream`, `upstream` d'un fork).
+- [x] **03 Remots**: simulador i comprovacions en l'exercici. `data-repos="clone=~/...;github=/srv/..."`
+  afig repositoris amb nom a les comprovacions (`clone.onBranch('main')`, `github.branch('musica')`),
+  i els punts de control i el reinici els inclouen. Funcions noves: `remoteUrl`, `remoteIs`,
+  `upstream`, `remoteBranch`; les referències `origin/x` es resolen i els repositoris `--bare` es lligen.
+- [ ] Simular l'autenticació: `Username:`/`Password:` amb l'error de contrasenya de GitHub, token
+  fictici, `credential.helper store`, `ssh-keygen`, `ssh -T git@github.com` i `Permission denied (publickey)`.
 - [ ] Generar `gitsim.js` en el _workflow_ de desplegament (ara es puja el fitxer generat).
 - [ ] Proves automàtiques en CI dels escenaris de `simulador/test/`.
 - [ ] Mostrar una pista quan l'alumnat porta temps en un pas (p. ex. `data-hint` en el marcador).

@@ -252,7 +252,9 @@ export class MemFS {
 
   // ---- Serialització ----
 
-  toJSON() {
+  // Serialitza el subarbre de `path` (null si no existeix). `encode` transforma
+  // el contingut de cada fitxer (per defecte, base64).
+  exportTree(path = '/', encode = bytesToBase64) {
     const ser = (node) => {
       if (node.type === 'dir') {
         const c = {};
@@ -260,24 +262,44 @@ export class MemFS {
         return { t: 'd', c };
       }
       if (node.type === 'symlink') return { t: 'l', l: node.target };
-      return { t: 'f', m: node.mode, d: bytesToBase64(node.data) };
+      return { t: 'f', m: node.mode, d: encode(node.data) };
     };
-    return ser(this.root);
+    const node = this._lookup(path);
+    return node ? ser(node) : null;
   }
 
-  static fromJSON(json) {
-    const fs = new MemFS();
+  // Substitueix el subarbre de `path` pel serialitzat (o l'esborra si és null).
+  importTree(path, json, decode = base64ToBytes) {
     const des = (j) => {
       const t = tick();
       if (j.t === 'd') {
-        const d = fs._dir();
+        const d = this._dir();
         for (const [k, v] of Object.entries(j.c)) d.children.set(k, des(v));
         return d;
       }
       if (j.t === 'l') return { type: 'symlink', mode: 0o120000, target: j.l, data: enc.encode(j.l), ino: inoCounter++, mtimeMs: t, ctimeMs: t };
-      return { type: 'file', mode: j.m, data: base64ToBytes(j.d), ino: inoCounter++, mtimeMs: t, ctimeMs: t };
+      return { type: 'file', mode: j.m, data: decode(j.d), ino: inoCounter++, mtimeMs: t, ctimeMs: t };
     };
-    fs.root = des(json);
+    const n = normalize(path);
+    if (n === '/') {
+      this.root = json ? des(json) : this._dir();
+      return;
+    }
+    if (!json) {
+      if (this.exists(n)) this.rmRecursive(n);
+      return;
+    }
+    this.mkdirSync(dirname(n), true);
+    this._parent(n, 'import').children.set(basename(n), des(json));
+  }
+
+  toJSON() {
+    return this.exportTree('/');
+  }
+
+  static fromJSON(json) {
+    const fs = new MemFS();
+    fs.importTree('/', json);
     return fs;
   }
 }

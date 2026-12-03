@@ -5,6 +5,7 @@ import { parseOpts } from '../args.js';
 import { topoOrder, renderGraph } from '../graph.js';
 import { formatFileDiff, countChanges, formatDiffStat } from '../diff.js';
 import { ansi, gitColor } from '../../util/ansi.js';
+import { allRemoteRefs } from '../remote.js';
 
 const RESET = '\x1b[0m';
 
@@ -70,12 +71,15 @@ export async function decorations(repo) {
   const headOid = await repo.headOid();
   for (const b of await repo.listBranches()) {
     const oid = await repo.branchOid(b);
-    if (oid) addTo(oid, { type: 'branch', name: b });
+    if (oid) addTo(oid, { type: 'branch', name: b, ref: `refs/heads/${b}` });
   }
+  for (const r of await allRemoteRefs(repo)) addTo(r.oid, { type: 'remote', name: r.name, ref: `refs/remotes/${r.name}` });
   for (const t of await repo.listTags()) {
     const oid = await repo.resolve(`refs/tags/${t}`);
-    if (oid) addTo(oid, { type: 'tag', name: t });
+    if (oid) addTo(oid, { type: 'tag', name: t, ref: `refs/tags/${t}` });
   }
+  // Git mostra les referències en ordre invers del nom complet (tags, remotes, branques).
+  for (const list of map.values()) list.sort((a, b) => (a.ref < b.ref ? 1 : -1));
   return {
     format(oid, { parens = true, baseColor = '' } = {}) {
       const items = map.get(oid) || [];
@@ -89,6 +93,7 @@ export async function decorations(repo) {
       for (const i of items) {
         if (i.type === 'branch' && headOid === oid && i.name === head.branch) continue;
         if (i.type === 'branch') parts.push(color('\x1b[1;32m', i.name));
+        else if (i.type === 'remote') parts.push(color('\x1b[1;31m', i.name));
         else parts.push(color('\x1b[1;33m', `tag: ${i.name}`));
       }
       if (!parts.length) return '';
@@ -160,6 +165,7 @@ async function revisionWalk(repo, revs, { all = false } = {}) {
   }
   if (all) {
     for (const b of await repo.listBranches()) include.push(await repo.branchOid(b));
+    for (const r of await allRemoteRefs(repo)) include.push(r.oid);
     for (const t of await repo.listTags()) { const o = await repo.resolve(`refs/tags/${t}`); if (o) include.push(o); }
     const h = await repo.headOid();
     if (h) include.push(h);

@@ -6,6 +6,7 @@ import { ansi } from '../util/ansi.js';
 import * as basic from './commands/basic.js';
 import * as branch from './commands/branch.js';
 import * as history from './commands/history.js';
+import * as remote from './remote.js';
 
 const COMMANDS = {
   init: { fn: basic.init, repo: false },
@@ -26,6 +27,12 @@ const COMMANDS = {
   merge: { fn: branch.merge },
   rebase: { fn: branch.rebase },
   tag: { fn: branch.tag },
+  remote: { fn: remote.remote },
+  fetch: { fn: remote.fetch },
+  push: { fn: remote.push },
+  pull: { fn: remote.pull },
+  clone: { fn: remote.clone, repo: false },
+  'ls-remote': { fn: remote.lsRemote, repo: 'optional' },
   help: { fn: help, repo: false },
   version: { fn: version, repo: false },
 };
@@ -53,6 +60,14 @@ const SUMMARY = [
     ['switch', 'Canvia de branca'],
     ['checkout', 'Canvia de branca o restaura fitxers'],
     ['tag', 'Crea, llista o elimina etiquetes'],
+  ]],
+  ['Col·laborar', [
+    ['clone', 'Clona un repositori en un directori nou'],
+    ['remote', 'Gestiona els repositoris remots'],
+    ['fetch', "Descarrega objectes i referències d'un remot"],
+    ['pull', "Descarrega i incorpora els canvis d'un remot"],
+    ['push', 'Publica les referències locals en un remot'],
+    ['ls-remote', "Llista les referències d'un remot"],
   ]],
 ];
 
@@ -140,7 +155,14 @@ export async function gitMain(shell, args, io, depth = 0) {
     globalConfig,
     out: io.write,
     err: io.error,
-    editor: io.editor,
+    // L'editor de Git segueix l'ordre de Git real: GIT_EDITOR, core.editor, VISUAL, EDITOR.
+    // Si no se n'ha configurat cap, s'obri vi, com en Git real.
+    editor: (path, content) => {
+      const configured = shell.env.GIT_EDITOR || (repo ? repo.config('core.editor') : globalConfig.get('core.editor'))
+        || shell.env.VISUAL || shell.env.EDITOR || 'vi';
+      const program = String(configured).trim().split(/\s+/)[0].split('/').pop();
+      return io.editor(path, content, { mode: ['vi', 'vim', 'nvim'].includes(program) ? 'vim' : 'simple' });
+    },
     // Ruta relativa al repositori a partir d'una ruta escrita per l'usuari.
     repoPath(p) {
       const abs = shell.resolve(p.startsWith('/') || p.startsWith('~') ? p : `${cwd}/${p}`);

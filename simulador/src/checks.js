@@ -2,14 +2,22 @@
 //
 // Cada pas porta una expressió JavaScript que s'avalua amb les funcions de `helpers`.
 // Exemple: <i data-check="onBranch('musica') && ahead('musica', 'main') >= 1"></i>
+//
+// Un exercici pot comprovar més repositoris (data-repos="clone=~/b3_clone;github=/srv/..."):
+// les seues funcions s'usen amb el nom davant, per exemple clone.onBranch('main').
 
 import { Repo } from './git/repo.js';
+import { allRemoteRefs, upstreamOf } from './git/remote.js';
+import { normalize } from './memfs.js';
 
 // Captura l'estat del repositori de `dir` (ruta absoluta) per avaluar les comprovacions.
+// Un directori sense .git però amb HEAD i objects és un repositori --bare (un remot).
 export async function snapshot(fs, dir, home) {
-  const snap = { dir, exists: fs.isDir(dir), isRepo: fs.isDir(`${dir}/.git`), fs };
+  const bare = !fs.isDir(`${dir}/.git`) && fs.isFile(`${dir}/HEAD`) && fs.isDir(`${dir}/objects`);
+  const snap = { dir, exists: fs.isDir(dir), isRepo: fs.isDir(`${dir}/.git`) || bare, bare, fs };
   if (!snap.isRepo) return snap;
   const repo = new Repo(fs, dir, home);
+  if (bare) repo.gitdir = dir;
   snap.repo = repo;
   snap.head = repo.head();
   snap.headOid = await repo.headOid();
@@ -17,18 +25,44 @@ export async function snapshot(fs, dir, home) {
   for (const b of await repo.listBranches()) snap.branches.set(b, await repo.branchOid(b));
   snap.tags = new Map();
   for (const t of await repo.listTags()) snap.tags.set(t, await repo.resolve(`refs/tags/${t}`));
-  const tips = [...snap.branches.values(), ...snap.tags.values(), snap.headOid].filter(Boolean);
+  snap.remoteRefs = new Map();
+  if (!bare) for (const r of await allRemoteRefs(repo)) snap.remoteRefs.set(r.name, r.oid);
+  const tips = [...snap.branches.values(), ...snap.tags.values(), ...snap.remoteRefs.values(), snap.headOid].filter(Boolean);
   snap.commits = await repo.collect(tips);
   snap.trees = new Map();
   for (const [oid, c] of snap.commits) snap.trees.set(oid, await repo.treeMap(c.tree));
-  snap.status = await repo.status();
-  snap.ignored = new Set();
-  for (const p of repo.workdirFiles()) if (await repo.isIgnored(p)) snap.ignored.add(p);
+  if (!bare) {
+    snap.status = await repo.status();
+    snap.ignored = new Set();
+    for (const p of repo.workdirFiles()) if (await repo.isIgnored(p)) snap.ignored.add(p);
+    snap.conflicts = repo.conflicts();
+  } else {
+    snap.status = { staged: [], unstaged: [], untracked: [], index: new Map() };
+    snap.ignored = new Set();
+    snap.conflicts = [];
+  }
   snap.merging = repo.hasGitFile('MERGE_HEAD');
   snap.rebasing = repo.hasGitFile('rebase-merge');
-  snap.conflicts = repo.conflicts();
   snap.config = (k) => repo.config(k);
+  snap.upstream = (b) => upstreamOf(repo, b);
   return snap;
+}
+
+// Interpreta data-repos: "clone=~/b3_clone;github=/srv/..." → [[nom, ruta absoluta], ...]
+export function parseRepos(spec, home) {
+  if (!spec) return [];
+  return spec.split(';').map((p) => p.trim()).filter(Boolean).map((p) => {
+    const [name, path] = p.split('=').map((x) => x.trim());
+    return [name, normalize(path.replace(/^~/, home))];
+  });
+}
+
+// Funcions per avaluar les comprovacions: les del repositori principal i, amb el seu nom,
+// les dels altres repositoris de l'exercici.
+export async function buildHelpers(fs, home, dir, extra = []) {
+  const helpers = makeHelpers(await snapshot(fs, dir, home));
+  for (const [name, path] of extra) helpers[name] = makeHelpers(await snapshot(fs, path, home));
+  return helpers;
 }
 
 const dec = new TextDecoder();
@@ -41,6 +75,7 @@ export function makeHelpers(snap) {
     if (ref === 'HEAD') return snap.headOid;
     if (snap.branches.has(ref)) return snap.branches.get(ref);
     if (snap.tags.has(ref)) return snap.tags.get(ref);
+    if (snap.remoteRefs.has(ref)) return snap.remoteRefs.get(ref);
     const m = ref.match(/^(.*)~(\d+)$/);
     if (m) {
       let oid = resolve(m[1]);
@@ -97,6 +132,18 @@ export function makeHelpers(snap) {
     merging: () => snap.isRepo && snap.merging,
     rebasing: () => snap.isRepo && snap.rebasing,
     config: (k) => (snap.isRepo ? snap.config(k) : undefined),
+
+    // Remots
+    remoteUrl: (name) => (snap.isRepo ? snap.config(`remote.${name}.url`) : undefined),
+    // El remot `name` apunta al repositori de GitHub `owner/repo` (amb https o ssh)
+    remoteIs: (name, full) => {
+      const url = h.remoteUrl(name) || '';
+      const m = url.match(/github\.com[:/]([^/]+)\/([^/]+?)(?:\.git)?\/?$/);
+      return !!m && `${m[1]}/${m[2]}` === full;
+    },
+    // Branca remota associada: upstream('main') === 'origin/main'
+    upstream: (b) => (snap.isRepo && !snap.bare ? snap.upstream(b)?.name || null : null),
+    remoteBranch: (name) => snap.isRepo && snap.remoteRefs.has(name),
 
     // Branques i referències
     head: () => (snap.isRepo ? snap.head.branch : null),

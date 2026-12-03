@@ -62,9 +62,9 @@ l'estat del repositori `~/bloc2_exercici` i marca els passos que ja has completa
 
 1. Crea un directori anomenat `bloc2_exercici` en la teua carpeta de treball. <i data-check="exists()"></i>
 1. Inicialitza un repositori de Git en aquest directori. <i data-check="repo()"></i>
+1. Reanomena la branca principal a `main`. <i data-check="onBranch('main') && !branch('master')"></i>
 1. Crea un fitxer anomenat `llibres.txt` i afig tres llibres que t'agraden. <i data-check="lines('llibres.txt') >= 3"></i>
 1. Fes un primer _commit_. Tria un missatge significatiu. <i data-check="inTree('HEAD', 'llibres.txt')"></i>
-1. Reanomena la branca principal a `main`. <i data-check="onBranch('main') && !branch('master')"></i>
 
 
 ### Fusió directa

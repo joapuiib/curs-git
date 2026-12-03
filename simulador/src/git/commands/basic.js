@@ -6,6 +6,7 @@ import { ConfigFile, formatKey } from '../config.js';
 import { parseOpts } from '../args.js';
 import { treeDiffStat } from '../diff.js';
 import { ansi } from '../../util/ansi.js';
+import { trackingInfo, trackingStatus } from '../remote.js';
 
 // ---------------------------------------------------------------- init
 
@@ -150,7 +151,17 @@ export async function status(ctx, args) {
   if (opts.s || opts.porcelain) {
     if (opts.b) {
       const label = info.head.branch || 'HEAD (no branch)';
-      ctx.out(`## ${st.headOid ? '' : 'No commits yet on '}${ansi.green(label)}\n`);
+      const t = info.head.branch && st.headOid ? await trackingInfo(repo, info.head.branch) : null;
+      let track = '';
+      if (t) {
+        track = `...${ansi.red(t.name)}`;
+        const parts = [];
+        if (t.gone) parts.push('gone');
+        if (t.ahead) parts.push(`ahead ${ansi.green(String(t.ahead))}`);
+        if (t.behind) parts.push(`behind ${ansi.red(String(t.behind))}`);
+        if (parts.length) track += ` [${parts.join(', ')}]`;
+      }
+      ctx.out(`## ${st.headOid ? '' : 'No commits yet on '}${ansi.green(label)}${track}\n`);
     }
     const codes = new Map();
     const code = (p) => codes.get(p) || [' ', ' '];
@@ -182,6 +193,8 @@ export async function status(ctx, args) {
     }
   } else if (info.head.branch) {
     out.push(`On branch ${info.head.branch}`);
+    const t = st.headOid ? await trackingInfo(repo, info.head.branch) : null;
+    if (t) out.push(...trackingStatus(t));
   } else {
     out.push(ansi.red(`HEAD detached at ${(st.headOid || '').slice(0, 7)}`));
   }

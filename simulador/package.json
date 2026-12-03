@@ -3,13 +3,17 @@
   "version": "1.0.0",
   "description": "Simulador de Git per als exercicis del curs",
   "scripts": {
-    "test": "node test/run.mjs test/branques.sh > /dev/null && node test/checks.mjs test/branques.sh ../docs/apunts/02_branques/exercici.md bloc2_exercici",
+    "test": "node test/run.mjs test/branques.sh > /dev/null && node test/run.mjs test/remots.sh > /dev/null && node test/run.mjs test/remots-extra.sh > /dev/null && node test/checks.mjs test/branques.sh ../docs/apunts/02_branques/exercici.md bloc2_exercici && node test/checkpoints.mjs test/branques.sh ../docs/apunts/02_branques/exercici.md bloc2_exercici && node test/checks.mjs test/remots.sh ../docs/apunts/03_remots/exercici.md && node test/checkpoints.mjs test/remots.sh ../docs/apunts/03_remots/exercici.md",
     "build": "node build.mjs",
     "watch": "node build.mjs --watch"
   },
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.2",
+    "@replit/codemirror-vim": "^6.4.0",
     "buffer": "^6.0.3",
     "isomorphic-git": "^1.45.0",
     "node-diff3": "^4.0.0"

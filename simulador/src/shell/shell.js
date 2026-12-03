@@ -3,7 +3,9 @@
 import { parse, globToRegExp } from './parse.js';
 import { normalize, dirname, basename } from '../memfs.js';
 import { gitMain } from '../git/main.js';
+import { gh } from './gh.js';
 import { ansi } from '../util/ansi.js';
+import { tgz } from '../util/tar.js';
 
 export const USER = 'alumne';
 export const HOST = 'fp';
@@ -15,11 +17,16 @@ const HELP = `Ordres disponibles en el simulador:
     pwd, cd, ls [-a] [-l], tree, mkdir [-p], touch, rm [-r] [-f], rmdir, mv, cp [-r]
   ${ansi.bold('Contingut')}
     cat, echo [-n] [-e], head [-n N], tail [-n N]
-    nano, vim, code, edit  ${ansi.dim('(obrin un editor senzill)')}
+    nano, code, edit  ${ansi.dim('(obrin un editor senzill)')}
+    vi, vim  ${ansi.dim("(obrin un editor a l'estil de Vim: i per escriure, Esc i :wq per desar i eixir)")}
   ${ansi.bold('Altres')}
+    download ruta  ${ansi.dim('(descarrega un fitxer, o un directori comprimit en .tgz)')}
     clear, history, whoami, hostname, date, export VAR=valor, help
   ${ansi.bold('Git')}
     git help  ${ansi.dim("(mostra les ordres de Git que admet el simulador)")}
+  ${ansi.bold('GitHub (simulat)')}
+    gh repo create <nom>, gh repo list, gh repo view <nom>, gh repo delete <nom> --yes
+    ${ansi.dim('URL: https://github.com/alumne/<nom>.git o git@github.com:alumne/<nom>.git')}
 
 Es poden encadenar ordres amb ${ansi.bold('&&')}, ${ansi.bold('||')} i ${ansi.bold(';')}, i redirigir l'eixida amb ${ansi.bold('>')} i ${ansi.bold('>>')}.
 `;
@@ -195,6 +202,7 @@ export class Shell {
     const builtin = BUILTINS[name];
     if (builtin) return builtin.call(this, args, io);
     if (name === 'git') return gitMain(this, args, io);
+    if (name === 'gh') return gh(this, args, io);
     io.error(`bash: ${name}: command not found\n`);
     return 127;
   }
@@ -213,12 +221,12 @@ export class Shell {
     return 1;
   }
 
-  async edit(path, io) {
+  async edit(path, io, mode = 'simple') {
     const abs = this.resolve(path);
     if (this.fs.isDir(abs)) { io.error(`${path} és un directori\n`); return 1; }
     if (!this.fs.isDir(dirname(abs))) { io.error(`${path}: No such file or directory\n`); return 1; }
     const content = this.fs.isFile(abs) ? this.fs.readFileSync(abs, 'utf8') : '';
-    const result = await io.editor(this.displayPath(abs), content);
+    const result = await io.editor(this.displayPath(abs), content, { mode });
     if (result !== null && result !== undefined) this.fs.writeFileSync(abs, result);
     return 0;
   }
@@ -244,7 +252,8 @@ export function stripAnsi(text) {
   return text.replace(/\x1b\[[0-9;]*m/g, '');
 }
 
-const EDITORS = ['nano', 'vim', 'vi', 'code', 'edit', 'gedit', 'notepad'];
+const EDITORS = ['nano', 'vim', 'vi', 'nvim', 'code', 'edit', 'gedit', 'notepad'];
+const VIM_EDITORS = ['vi', 'vim', 'nvim'];
 
 const BUILTINS = {
   help(_args, io) { io.write(HELP); return 0; },
@@ -367,6 +376,36 @@ const BUILTINS = {
     return status;
   },
 
+  // Descarrega un fitxer tal com és, o un directori comprimit en .tgz.
+  download(args, io) {
+    const paths = args.filter((a) => a !== '--');
+    if (!paths.length) {
+      io.error('download: cal indicar un fitxer o un directori. Exemple: download bloc2_exercici\n');
+      return 1;
+    }
+    if (!io.download) {
+      io.error('download: no es pot descarregar en aquest entorn\n');
+      return 1;
+    }
+    let status = 0;
+    for (const p of paths) {
+      const abs = this.resolve(p);
+      try {
+        const name = basename(abs) || 'arrel';
+        if (this.fs.isDir(abs)) {
+          io.download(`${name}.tgz`, tgz(this.fs, abs, name), 'application/gzip');
+          io.write(`S'ha descarregat el directori ${p} com a ${name}.tgz\n`);
+        } else {
+          io.download(name, this.fs.readFileSync(abs), 'application/octet-stream');
+          io.write(`S'ha descarregat el fitxer ${name}\n`);
+        }
+      } catch (e) {
+        status = this.pathError(io, 'download', p, e);
+      }
+    }
+    return status;
+  },
+
   head(args, io) { return headTail.call(this, 'head', args, io); },
   tail(args, io) { return headTail.call(this, 'tail', args, io); },
 
@@ -466,7 +505,7 @@ for (const e of EDITORS) {
   BUILTINS[e] = async function (args, io) {
     const files = args.filter((a) => !a.startsWith('-'));
     if (!files.length) { io.error(`${e}: cal indicar el fitxer que vols editar. Exemple: ${e} fitxer.txt\n`); return 1; }
-    return this.edit(files[0], io);
+    return this.edit(files[0], io, VIM_EDITORS.includes(e) ? 'vim' : 'simple');
   };
 }
 
@@ -492,4 +531,4 @@ function headTail(cmd, args, io) {
   return status;
 }
 
-export const COMMAND_NAMES = [...Object.keys(BUILTINS), 'git'];
+export const COMMAND_NAMES = [...Object.keys(BUILTINS), 'git', 'gh'];
