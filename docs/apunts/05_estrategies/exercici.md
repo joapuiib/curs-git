@@ -91,7 +91,7 @@ l'estat del repositori `~/bloc5_exercici` i marca els passos que ja has completa
     !!! docs "Mostra l'estat del repositori amb `git lga` amb totes les branques de funcionalitat."
 
 7. Integra les branques de funcionalitat en la branca `develop` amb la tècnica
-    [__`merge --squash --ff-only`__][merge-squash]. <i data-check="merges('develop') === 0 && commits('develop') >= 5 && inTree('develop', 'pelicules.txt') && inTree('develop', 'series.txt')"></i>
+    [__`merge --squash --ff-only`__][merge-squash]. <i data-check="merges('develop') === 0 && commits('develop') >= 5 && inTree('develop', 'pelicules.txt') && inTree('develop', 'series.txt')" data-error="merges('develop') > 0" data-error-msg="La branca develop té un commit de fusió: integra les branques amb git merge --squash, no amb git merge. Fes clic en la icona del pas 6 per tornar-hi i repeteix la integració."></i>
 
     !!! notice "Recorda actualitzar les branques de funcionalitat amb la branca de desenvolupament amb `git merge --no-ff` abans d'integrar-les."
 

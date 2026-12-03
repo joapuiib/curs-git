@@ -2,8 +2,8 @@
 
 import { MemFS, normalize, dirname, basename } from './memfs.js';
 import { Shell, COMMAND_NAMES, HOME } from './shell/shell.js';
-import { GIT_COMMANDS } from './git/main.js';
-import { ConfigFile } from './git/config.js';
+import { GIT_COMMANDS, gitCommandOptions } from './git/main.js';
+import { ConfigFile, formatKey } from './git/config.js';
 import { ansiToHtml, ansi } from './util/ansi.js';
 import { buildHelpers, parseRepos, evaluate } from './checks.js';
 import { GraphView } from './graph-view.js';
@@ -13,6 +13,12 @@ import { tgz } from './util/tar.js';
 import { Checkpoints } from './checkpoints.js';
 
 const STORE = 'gitsim:v1';
+// Autocompletat de git config: claus que llig el simulador.
+const CONFIG_KEYS = [
+  'user.name', 'user.email', 'init.defaultBranch', 'core.editor', 'core.pager',
+  'pull.rebase', 'pull.ff', 'merge.ff', 'push.default', 'push.autoSetupRemote',
+  'fetch.prune', 'branch.autoSetupMerge', 'checkout.guess', 'alias.',
+];
 const ICONS = {
   graph: '<svg viewBox="0 0 24 24"><path d="M7 3a3 3 0 0 0-1 5.83v6.34A3 3 0 1 0 8 18.17V17a3 3 0 0 1 3-3h2a5 5 0 0 0 5-5v-.17A3 3 0 1 0 16 8.83V9a3 3 0 0 1-3 3h-2c-1.1 0-2.14.3-3 .82V8.83A3 3 0 0 0 7 3m0 2a1 1 0 1 1 0 2 1 1 0 0 1 0-2m10 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2M7 19a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z"/></svg>',
   split: '<svg viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5m2 0v14h6V5H5m8 0v14h6V5h-6Z"/></svg>',
@@ -492,6 +498,8 @@ export class Simulator {
     this.steps = [];
     this.progress = new Set(load(`progress:${this.id}`, []));
     this.checkpoints = new Checkpoints(load(`checkpoints:${this.id}`, null));
+    // Registre de l'exercici: ordres executades i passos completats, per incloure'l en la descàrrega.
+    this.log = load(`log:${this.id}`, []);
     this.queue = Promise.resolve();
 
     this.initFs();
@@ -828,8 +836,20 @@ export class Simulator {
     save('open', false);
   }
 
+  // Afig una línia al registre de l'exercici, amb la data i l'hora.
+  addLog(line) {
+    if (!this.repoPath) return;
+    const d = new Date();
+    const p = (n) => String(n).padStart(2, '0');
+    const stamp = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+    this.log.push(`[${stamp}] ${line}`);
+    if (this.log.length > 5000) this.log.splice(0, this.log.length - 5000);
+    save(`log:${this.id}`, this.log);
+  }
+
   run(cmd) {
     this.queue = this.queue.then(async () => {
+      if (cmd.trim()) this.addLog(`${this.shell.displayPath(this.shell.cwd)}$ ${cmd.trim()}`);
       try {
         await this.shell.run(cmd);
       } catch (e) {
@@ -856,6 +876,10 @@ export class Simulator {
     } else if (words[0] === 'git' && (words.length === 1 || (words.length === 2 && !before.endsWith(' ')))) {
       const aliases = new ConfigFile(this.fs, `${HOME}/.gitconfig`).read().filter((e) => e.section === 'alias').map((e) => e.key);
       candidates = [...GIT_COMMANDS, ...aliases];
+    } else if (words[0] === 'git' && GIT_COMMANDS.includes(words[1]) && word.startsWith('-')) {
+      candidates = await gitCommandOptions(words[1]);
+    } else if (words[0] === 'git' && words[1] === 'config') {
+      candidates = this.configCandidates(before.endsWith(' ') ? words.slice(2) : words.slice(2, -1));
     } else {
       candidates = this.pathCandidates(word);
       const refCmds = ['switch', 'checkout', 'merge', 'rebase', 'branch', 'log', 'diff', 'reset', 'show', 'tag', 'push', 'pull', 'fetch', 'remote'];
@@ -884,12 +908,24 @@ export class Simulator {
     if (!matches.length) return null;
     if (matches.length === 1) {
       const full = matches[0];
-      return { insert: full.slice(word.length) + (full.endsWith('/') ? '' : ' ') };
+      return { insert: full.slice(word.length) + (/[/.=]$/.test(full) ? '' : ' ') };
     }
     let prefix = matches[0];
     for (const c of matches) while (!c.startsWith(prefix)) prefix = prefix.slice(0, -1);
     if (prefix.length > word.length) return { insert: prefix.slice(word.length) };
     return { options: matches.map((c) => (c.endsWith('/') ? c.slice(0, -1).split('/').pop() + '/' : c.split('/').pop())) };
+  }
+
+  // git config: noms de clau en la primera posició després de les opcions.
+  configCandidates(prev) {
+    if (prev.some((a) => !a.startsWith('-'))) return [];
+    const repo = this.shell.findRepo();
+    const files = [`${HOME}/.gitconfig`, ...(repo ? [`${repo}/.git/config`] : [])];
+    // Les claus dels fitxers es guarden en minúscules: no les repetim si ja estan en la llista.
+    const known = new Set(CONFIG_KEYS.map((k) => k.toLowerCase()));
+    const existing = files.flatMap((f) => new ConfigFile(this.fs, f).read().map(formatKey))
+      .filter((k) => !known.has(k.toLowerCase()));
+    return [...CONFIG_KEYS, ...existing];
   }
 
   pathCandidates(word) {
@@ -917,7 +953,11 @@ export class Simulator {
         icon = el('button', { class: 'gs-step__icon', type: 'button', disabled: '' });
         target.prepend(icon);
       }
-      const step = { li, icon, index: i, expr: m.dataset.check, key: m.dataset.key || String(i) };
+      const step = {
+        li, icon, index: i, expr: m.dataset.check, key: m.dataset.key || String(i),
+        // Comprovació d'error opcional: si es compleix en el pas actual, el pas es marca com a erroni.
+        error: m.dataset.error, errorMsg: m.dataset.errorMsg || 'Aquest pas no s\'ha fet correctament.',
+      };
       icon.addEventListener('click', () => this.rewind(step));
       return step;
     });
@@ -939,6 +979,18 @@ export class Simulator {
       if (!done && !current) current = s;
     }
     if (current) current.li.classList.add('gs-step--current');
+    for (const s of this.steps) {
+      const failed = s === current && this.failedKey === s.key;
+      s.li.classList.toggle('gs-step--failed', failed);
+      let note = s.li.querySelector(':scope > .gs-step__error');
+      if (failed && !note) {
+        note = el('p', { class: 'gs-step__error', role: 'alert' });
+        note.textContent = s.errorMsg;
+        const target = s.icon.parentElement === s.li ? s.icon.nextSibling : s.icon.parentElement.nextSibling;
+        s.li.insertBefore(note, target);
+      } else if (!failed && note) note.remove();
+      if (failed) s.icon.title = s.errorMsg;
+    }
     for (const g of this.groups) {
       const sub = this.steps.filter((s) => g.contains(s.li) && s.li !== g);
       g.classList.toggle('gs-group--done', sub.length > 0 && sub.every((s) => this.progress.has(s.key)));
@@ -967,15 +1019,17 @@ export class Simulator {
       return;
     }
     const newlyDone = [];
+    const isFailed = (s) => !!s.error && evaluate(s.error, helpers);
     for (const s of this.steps) {
       if (this.progress.has(s.key)) continue;
-      if (!evaluate(s.expr, helpers)) break;
+      if (isFailed(s) || !evaluate(s.expr, helpers)) break;
       this.progress.add(s.key);
       newlyDone.push(s);
     }
     if (newlyDone.length) {
       save(`progress:${this.id}`, [...this.progress]);
       for (const s of newlyDone) this.checkpoints.save(s.key, this.fs, this.allDirs(), this.shell.cwd);
+      for (const s of newlyDone) this.addLog(`# ✔ Pas ${s.index + 1} completat`);
       save(`checkpoints:${this.id}`, this.checkpoints);
       this.renderSteps();
       for (const s of newlyDone) {
@@ -985,6 +1039,18 @@ export class Simulator {
       const current = this.steps.find((s) => !this.progress.has(s.key));
       if (current) this.scrollIntoView(current.li);
       else this.term.write(ansi.boldGreen('\nHas completat tots els passos de l\'exercici!\n\n'));
+    }
+    // Error en el pas actual: es mostra mentre dure i s'avisa en el terminal només quan apareix.
+    const current = this.steps.find((s) => !this.progress.has(s.key));
+    const failedKey = current && isFailed(current) ? current.key : null;
+    if (failedKey !== this.failedKey) {
+      this.failedKey = failedKey;
+      this.renderSteps();
+      if (failedKey) {
+        this.addLog(`# ✗ Pas ${current.index + 1}: ${current.errorMsg}`);
+        this.term.write(ansi.red(`\n✗ Pas ${current.index + 1}: ${current.errorMsg}\n\n`));
+        this.scrollIntoView(current.li);
+      }
     }
   }
 
@@ -1045,7 +1111,9 @@ export class Simulator {
       save(`progress:${this.id}`, keep);
       save(`checkpoints:${this.id}`, this.checkpoints);
       this.persist();
+      this.failedKey = null;
       this.renderSteps();
+      this.addLog(`# ↺ Torna al pas ${n}`);
       const many = this.extraRepos.length > 0;
       this.term.write(ansi.yellow(`\nHas tornat al pas ${n}: ${this.labelList()} ${many ? 'estan' : 'està'} com quan el vas completar.\n\n`));
       this.refreshGraph();
@@ -1070,6 +1138,9 @@ export class Simulator {
     save(`progress:${this.id}`, []);
     save(`checkpoints:${this.id}`, this.checkpoints);
     this.persist();
+    this.failedKey = null;
+    this.log = [];
+    save(`log:${this.id}`, this.log);
     this.renderSteps();
     this.seedFiles();
     this.refreshGraph();
@@ -1084,7 +1155,9 @@ export class Simulator {
       return;
     }
     const name = basename(dir);
-    saveFile(`${name}.tgz`, tgz(this.fs, dir, name), 'application/gzip');
+    // L'historial va al costat del directori, no dins, perquè no aparega com a fitxer nou en git status.
+    const historyText = this.log.length ? this.log.join('\n') + '\n' : '';
+    saveFile(`${name}.tgz`, tgz(this.fs, dir, name, { [`${name}-historial.txt`]: historyText }), 'application/gzip');
   }
 
   // Treu el panell, el botó flotant i l'espai reservat a la pàgina.

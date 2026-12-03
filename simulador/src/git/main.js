@@ -3,6 +3,7 @@
 import { cherryPick } from './commands/cherrypick.js';
 import { Repo, GitError } from './repo.js';
 import { ConfigFile, formatKey } from './config.js';
+import { OptionList } from './args.js';
 import { ansi } from '../util/ansi.js';
 import * as basic from './commands/basic.js';
 import * as branch from './commands/branch.js';
@@ -256,4 +257,19 @@ function levenshtein(a, b) {
 }
 
 export { formatKey };
+
+// Opcions llargues d'una ordre de Git, per a l'autocompletat. Les ordres criden parseOpts
+// abans de fer res més, de manera que es poden demanar sense context ni efectes.
+const optionCache = new Map();
+export async function gitCommandOptions(name) {
+  if (optionCache.has(name)) return optionCache.get(name);
+  let options = [];
+  try {
+    await COMMANDS[name]?.fn({}, ['--git-completion-helper']);
+  } catch (e) {
+    if (e instanceof OptionList) options = e.options;
+  }
+  optionCache.set(name, options);
+  return options;
+}
 export const GIT_COMMANDS = Object.keys(COMMANDS);

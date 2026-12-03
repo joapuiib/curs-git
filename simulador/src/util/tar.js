@@ -33,9 +33,17 @@ function header(name, size, type, mtime) {
   return h;
 }
 
-export function tgz(fs, dir, rootName) {
+// `extra`: fitxers de text que s'afigen al costat del directori ({ 'nom.txt': 'contingut' }).
+export function tgz(fs, dir, rootName, extra = {}) {
   const chunks = [];
   const mtime = Math.floor(Date.now() / 1000);
+  for (const [name, text] of Object.entries(extra)) {
+    const data = enc.encode(text);
+    chunks.push(header(name, data.length, '0', mtime));
+    chunks.push(data);
+    const pad = (512 - (data.length % 512)) % 512;
+    if (pad) chunks.push(new Uint8Array(pad));
+  }
   const walk = (abs, rel) => {
     chunks.push(header(rel + '/', 0, '5', mtime));
     for (const name of fs.readdirSync(abs)) {

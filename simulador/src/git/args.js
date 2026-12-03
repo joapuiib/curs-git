@@ -2,9 +2,24 @@
 
 import { GitError } from './repo.js';
 
+// Amb --git-completion-helper (com Git real), parseOpts no analitza res: llança OptionList amb
+// les opcions llargues de l'ordre perquè el terminal les puga autocompletar.
+export class OptionList {
+  constructor(options) { this.options = options; }
+}
+
+function longOptions(spec) {
+  const value = new Set(spec.value || []);
+  const alias = spec.alias || {};
+  const names = [...(spec.bool || []), ...value, ...Object.keys(alias)].filter((n) => n.length > 1);
+  // Les opcions amb valor acaben en '=' perquè el valor s'escriga just darrere.
+  return [...new Set(names.map((n) => `--${n}${value.has(alias[n] || n) ? '=' : ''}`))].sort();
+}
+
 // spec: { bool: ['a', 'all', ...], value: ['m', 'message', ...], alias: { all: 'a' } }
 // Les opcions curtes es poden combinar: -am "missatge".
 export function parseOpts(args, spec, usage = '') {
+  if (args.includes('--git-completion-helper')) throw new OptionList(longOptions(spec));
   const bool = new Set(spec.bool || []);
   const value = new Set(spec.value || []);
   const alias = spec.alias || {};
