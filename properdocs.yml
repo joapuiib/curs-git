@@ -17,6 +17,10 @@ extra:
 
 extra_css:
   - stylesheets/extra.css
+  - stylesheets/gitsim.css
+
+extra_javascript:
+  - javascripts/gitsim-loader.js
 
 draft_docs: |
   *_unpublished.md

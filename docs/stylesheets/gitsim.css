@@ -1,0 +1,383 @@
+/* Simulador de Git: terminal integrada amb el tema Material. */
+
+:root {
+  --gs-red: #cf222e;
+  --gs-green: #1a7f37;
+  --gs-yellow: #9a6700;
+  --gs-blue: #0969da;
+  --gs-magenta: #8250df;
+  --gs-cyan: #1b7c83;
+  --gs-done: #1a7f37;
+}
+
+[data-md-color-scheme="slate"] {
+  --gs-red: #ff7b72;
+  --gs-green: #3fb950;
+  --gs-yellow: #d29922;
+  --gs-blue: #58a6ff;
+  --gs-magenta: #bc8cff;
+  --gs-cyan: #39c5cf;
+  --gs-done: #3fb950;
+}
+
+/* ---------------------------------------------------------------- targeta */
+
+.md-typeset .gs-card {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  margin: 1.5em 0;
+  padding: 1rem 1.2rem;
+  border: 0.05rem solid var(--md-default-fg-color--lightest);
+  border-left: 0.2rem solid var(--md-primary-fg-color);
+  border-radius: 0.2rem;
+  background: var(--md-default-bg-color);
+  box-shadow: var(--md-shadow-z1);
+}
+
+.md-typeset .gs-card__icon svg {
+  width: 2.2rem;
+  height: 2.2rem;
+  fill: var(--md-primary-fg-color);
+}
+
+.md-typeset .gs-card__body { flex: 1; min-width: 0; }
+.md-typeset .gs-card__title { margin: 0 0 0.3em; font-weight: 700; }
+.md-typeset .gs-card__text { margin: 0 0 0.8em; color: var(--md-default-fg-color--light); }
+.md-typeset .gs-card__status { margin: 0.4em 0 0.8em; font-size: 0.75rem; color: var(--md-default-fg-color--light); }
+.md-typeset .gs-card__button { margin: 0; }
+
+.gs-progress {
+  height: 0.3rem;
+  border-radius: 0.15rem;
+  background: var(--md-default-fg-color--lightest);
+  overflow: hidden;
+}
+
+.gs-progress__bar {
+  width: 0;
+  height: 100%;
+  background: var(--md-primary-fg-color);
+  transition: width 400ms ease;
+}
+
+/* ---------------------------------------------------------------- passos */
+
+.md-typeset li.gs-step {
+  position: relative;
+  border-radius: 0.2rem;
+  transition: background-color 300ms;
+}
+
+.md-typeset .gs-step__icon {
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  margin-right: 0.35em;
+  vertical-align: -0.2em;
+  background-color: var(--md-default-fg-color--lighter);
+  -webkit-mask: var(--gs-icon-todo) center / contain no-repeat;
+  mask: var(--gs-icon-todo) center / contain no-repeat;
+  --gs-icon-todo: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 20a8 8 0 0 1-8-8 8 8 0 0 1 8-8 8 8 0 0 1 8 8 8 8 0 0 1-8 8m0-18A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2Z"/></svg>');
+  --gs-icon-done: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2m-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9Z"/></svg>');
+}
+
+.md-typeset li.gs-step--done > .gs-step__icon,
+.md-typeset li.gs-step--done > p:first-child > .gs-step__icon {
+  background-color: var(--gs-done);
+  -webkit-mask-image: var(--gs-icon-done);
+  mask-image: var(--gs-icon-done);
+}
+
+.md-typeset li.gs-step--current {
+  background-color: var(--md-accent-fg-color--transparent);
+  box-shadow: -0.4rem 0 0 var(--md-accent-fg-color--transparent), 0.4rem 0 0 var(--md-accent-fg-color--transparent);
+}
+
+.md-typeset li.gs-step--current > .gs-step__icon,
+.md-typeset li.gs-step--current > p:first-child > .gs-step__icon {
+  background-color: var(--md-primary-fg-color);
+}
+
+.md-typeset li.gs-step--flash {
+  animation: gs-flash 1.5s ease;
+}
+
+@keyframes gs-flash {
+  0% { background-color: color-mix(in srgb, var(--gs-done) 30%, transparent); }
+  100% { background-color: transparent; }
+}
+
+.md-typeset li.gs-group--done::marker {
+  color: var(--gs-done);
+}
+
+/* ---------------------------------------------------------------- panell */
+
+.gs-panel {
+  position: fixed;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  height: 42vh;
+  background: var(--md-code-bg-color);
+  color: var(--md-code-fg-color);
+  border-top: 0.1rem solid var(--md-primary-fg-color);
+  box-shadow: 0 -0.2rem 1rem rgba(0, 0, 0, 0.2);
+}
+
+.gs-panel[hidden] { display: none; }
+
+.gs-panel__resizer {
+  position: absolute;
+  top: -0.35rem;
+  left: 0;
+  right: 0;
+  height: 0.7rem;
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+.gs-panel__head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.25rem 0.6rem 0.25rem 1rem;
+  background: var(--md-primary-fg-color);
+  color: var(--md-primary-bg-color);
+  font-family: var(--md-text-font-family);
+  font-size: 0.7rem;
+}
+
+.gs-panel__title {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.gs-panel__title svg {
+  width: 1rem;
+  height: 1rem;
+  fill: currentColor;
+}
+
+.gs-panel__progress {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+  max-width: 16rem;
+  margin-left: auto;
+}
+
+.gs-panel__progress .gs-progress {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.gs-panel__progress .gs-progress__bar { background: var(--md-primary-bg-color); }
+
+.gs-panel__actions { display: flex; gap: 0.2rem; }
+
+.gs-icon-button {
+  display: inline-flex;
+  padding: 0.25rem;
+  border-radius: 0.2rem;
+  color: inherit;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+}
+
+.gs-icon-button:hover,
+.gs-icon-button:focus-visible { background: rgba(255, 255, 255, 0.18); }
+
+.gs-icon-button svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: currentColor;
+}
+
+.gs-panel__body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+/* ---------------------------------------------------------------- terminal */
+
+.gs-term {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  padding: 0.6rem 1rem 1rem;
+  font-family: var(--md-code-font-family);
+  font-size: 0.75rem;
+  line-height: 1.45;
+  cursor: text;
+}
+
+.gs-term__out {
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
+}
+
+.gs-term__line {
+  display: flex;
+  align-items: baseline;
+  white-space: pre;
+}
+
+.gs-term__prompt { white-space: pre; }
+
+.gs-term__input {
+  flex: 1;
+  min-width: 4rem;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  caret-color: var(--md-primary-fg-color);
+}
+
+.gs-term .gs-b { font-weight: 700; }
+.gs-term .gs-dim { opacity: 0.65; }
+.gs-term .gs-i { font-style: italic; }
+.gs-term .gs-u { text-decoration: underline; }
+.gs-term .gs-c1 { color: var(--gs-red); }
+.gs-term .gs-c2 { color: var(--gs-green); }
+.gs-term .gs-c3 { color: var(--gs-yellow); }
+.gs-term .gs-c4 { color: var(--gs-blue); }
+.gs-term .gs-c5 { color: var(--gs-magenta); }
+.gs-term .gs-c6 { color: var(--gs-cyan); }
+
+/* ---------------------------------------------------------------- editor */
+
+.gs-editor {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+}
+
+.gs-editor[hidden] { display: none; }
+
+.gs-editor__head,
+.gs-editor__foot {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.35rem 1rem;
+  font-size: 0.7rem;
+  border-bottom: 0.05rem solid var(--md-default-fg-color--lightest);
+}
+
+.gs-editor__foot {
+  justify-content: flex-end;
+  border-top: 0.05rem solid var(--md-default-fg-color--lightest);
+  border-bottom: 0;
+}
+
+.gs-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35em 1em;
+  border: 0.1rem solid var(--md-primary-fg-color);
+  border-radius: 0.1rem;
+  background: transparent;
+  color: var(--md-primary-fg-color);
+  font-family: var(--md-text-font-family);
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 125ms, color 125ms;
+}
+
+.gs-button:hover,
+.gs-button:focus-visible {
+  background: var(--md-accent-fg-color);
+  border-color: var(--md-accent-fg-color);
+  color: var(--md-accent-bg-color);
+}
+
+.gs-button--primary {
+  background: var(--md-primary-fg-color);
+  color: var(--md-primary-bg-color);
+}
+
+.gs-editor__title {
+  font-family: var(--md-code-font-family);
+  font-weight: 700;
+}
+
+.gs-editor__help {
+  margin-left: auto;
+  color: var(--md-default-fg-color--light);
+}
+
+.gs-editor__help kbd {
+  padding: 0 0.3em;
+  border-radius: 0.1rem;
+  background: var(--md-code-bg-color);
+  font-family: var(--md-code-font-family);
+}
+
+.gs-editor__area {
+  flex: 1;
+  padding: 0.6rem 1rem;
+  border: 0;
+  outline: none;
+  resize: none;
+  background: var(--md-code-bg-color);
+  color: var(--md-code-fg-color);
+  font-family: var(--md-code-font-family);
+  font-size: 0.75rem;
+  line-height: 1.45;
+  tab-size: 4;
+}
+
+/* ---------------------------------------------------------------- botó flotant */
+
+.gs-fab {
+  position: fixed;
+  z-index: 5;
+  right: 1rem;
+  bottom: 1rem;
+  padding: 0.6em 1.2em;
+  border-radius: 1.2rem;
+  box-shadow: var(--md-shadow-z2);
+}
+
+.gs-fab[hidden] { display: none; }
+
+.gs-fab svg {
+  width: 1rem;
+  height: 1rem;
+  fill: currentColor;
+}
+
+@media screen and (max-width: 44.9375em) {
+  .gs-panel__progress { display: none; }
+  .gs-term { font-size: 0.7rem; padding: 0.5rem 0.6rem; }
+}
+
+@media print {
+  .gs-panel, .gs-fab, .gitsim { display: none !important; }
+}

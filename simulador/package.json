@@ -1,0 +1,21 @@
+{
+  "name": "simulador",
+  "version": "1.0.0",
+  "description": "Simulador de Git per als exercicis del curs",
+  "scripts": {
+    "test": "node test/run.mjs test/branques.sh > /dev/null && node test/checks.mjs test/branques.sh ../docs/apunts/02_branques/exercici.md bloc2_exercici",
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "buffer": "^6.0.3",
+    "isomorphic-git": "^1.45.0",
+    "node-diff3": "^4.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "type": "module"
+}

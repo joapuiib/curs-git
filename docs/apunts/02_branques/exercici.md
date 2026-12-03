@@ -44,6 +44,13 @@ comprimida en format `.zip` o `.tgz`.
 
 
 ## Exercici
+Pots fer aquest exercici en el teu ordinador o en el __simulador de Git__ d'aquesta pàgina,
+una terminal que s'executa en el navegador. Després de cada ordre, el simulador comprova
+l'estat del repositori `~/bloc2_exercici` i marca els passos que ja has completat.
+
+<div class="gitsim" data-id="branques" data-repo="~/bloc2_exercici" data-title="Exercici: Branques"></div>
+
+!!! warning "El simulador només admet les ordres de Git més habituals i guarda els fitxers en el navegador. Per lliurar el repositori, descarrega'l amb el botó :material-download: de la terminal."
 
 ### Inicialització
 !!! important annotate "Comprova l'estat del repositori amb `git status` i `git lga` (1) després de cada ordre per entendre els diferents estats dels fitxers."
@@ -53,33 +60,33 @@ comprimida en format `.zip` o `.tgz`.
 !!! danger "Crea el nou repositori __en una carpeta independent__ per evitar problemes amb els exemples i exercicis anteriors."
 
 
-1. Crea un directori anomenat `bloc2_exercici` en la teua carpeta de treball.
-1. Inicialitza un repositori de Git en aquest directori.
-1. Crea un fitxer anomenat `llibres.txt` i afig tres llibres que t'agraden.
-1. Fes un primer _commit_. Tria un missatge significatiu.
-1. Reanomena la branca principal a `main`.
+1. Crea un directori anomenat `bloc2_exercici` en la teua carpeta de treball. <i data-check="exists()"></i>
+1. Inicialitza un repositori de Git en aquest directori. <i data-check="repo()"></i>
+1. Crea un fitxer anomenat `llibres.txt` i afig tres llibres que t'agraden. <i data-check="lines('llibres.txt') >= 3"></i>
+1. Fes un primer _commit_. Tria un missatge significatiu. <i data-check="inTree('HEAD', 'llibres.txt')"></i>
+1. Reanomena la branca principal a `main`. <i data-check="onBranch('main') && !branch('master')"></i>
 
 
 ### Fusió directa
-1. Crea una branca anomenada `musica` i situa't en aquesta branca.
-1. Crea un fitxer anomenat `musica.txt` i afig tres cançons que t'agraden.
-1. Fes un _commit_ en aquesta branca.
-1. Incorpora els canvis de `musica` a la branca `main` amb una fusió.
+1. Crea una branca anomenada `musica` i situa't en aquesta branca. <i data-check="onBranch('musica')"></i>
+1. Crea un fitxer anomenat `musica.txt` i afig tres cançons que t'agraden. <i data-check="lines('musica.txt') >= 3"></i>
+1. Fes un _commit_ en aquesta branca. <i data-check="changedSince('musica', 'main', 'musica.txt')"></i>
+1. Incorpora els canvis de `musica` a la branca `main` amb una fusió. <i data-check="onBranch('main') && includes('main', 'musica')"></i>
 
 !!! docs "Documenta l'estat del repositori amb `git lga` al final d'aquest apartat."
 
 
 ### Fusió de branques divergents
-1. Des de la branca `main`, crea les branques `mes-llibres` i `mes-musica`.
+1. Des de la branca `main`, crea les branques `mes-llibres` i `mes-musica`. <i data-check="branch('mes-llibres') && branch('mes-musica')"></i>
 1. Des de la branca `mes-llibres`:
-    1. Afig un llibre a `llibres.txt`.
-    1. Fes un _commit_.
+    1. Afig un llibre a `llibres.txt`. <i data-check="onBranch('mes-llibres') && dirty('llibres.txt') || changedSince('mes-llibres', 'main', 'llibres.txt')"></i>
+    1. Fes un _commit_. <i data-check="changedSince('mes-llibres', 'main', 'llibres.txt')"></i>
 1. Des de la branca `mes-musica`:
-    1. Afig una cançó a `musica.txt`.
-    1. Fes un _commit_.
+    1. Afig una cançó a `musica.txt`. <i data-check="onBranch('mes-musica') && dirty('musica.txt') || changedSince('mes-musica', 'main', 'musica.txt')"></i>
+    1. Fes un _commit_. <i data-check="changedSince('mes-musica', 'main', 'musica.txt')"></i>
 
-1. Incorpora els canvis de `mes-llibres` a la branca `main` amb una fusió.
-1. Incorpora els canvis de `mes-musica` a la branca `main` amb una fusió.
+1. Incorpora els canvis de `mes-llibres` a la branca `main` amb una fusió. <i data-check="includes('main', 'mes-llibres')"></i>
+1. Incorpora els canvis de `mes-musica` a la branca `main` amb una fusió. <i data-check="includes('main', 'mes-musica') && isMerge('main')"></i>
 
 !!! info "La primera fusió hauria de ser [directa][directa] i la segona [amb un _commit_ de fusió][merge-commit]."
 
@@ -90,15 +97,15 @@ comprimida en format `.zip` o `.tgz`.
 
 
 ### Resolució de conflictes en la fusió
-1. Des de la branca `main`, crea les branques `llibres-ciencia-ficcio` i `llibres-fantasia`.
+1. Des de la branca `main`, crea les branques `llibres-ciencia-ficcio` i `llibres-fantasia`. <i data-check="branch('llibres-ciencia-ficcio') && branch('llibres-fantasia')"></i>
 1. Des de la branca `llibres-ciencia-ficcio`:
-    1. Afig un llibre de ciència-ficció a `llibres.txt`.
-    1. Fes un _commit_.
+    1. Afig un llibre de ciència-ficció a `llibres.txt`. <i data-check="onBranch('llibres-ciencia-ficcio') && dirty('llibres.txt') || changedSince('llibres-ciencia-ficcio', 'main', 'llibres.txt')"></i>
+    1. Fes un _commit_. <i data-check="changedSince('llibres-ciencia-ficcio', 'main', 'llibres.txt')"></i>
 1. Des de la branca `llibres-fantasia`:
-    1. Afig un llibre de fantasia a `llibres.txt`.
-    1. Fes un _commit_.
-1. Incorpora els canvis de `llibres-ciencia-ficcio` a la branca `main` amb una fusió.
-1. Incorpora els canvis de `llibres-fantasia` a la branca `main` amb una fusió.
+    1. Afig un llibre de fantasia a `llibres.txt`. <i data-check="onBranch('llibres-fantasia') && dirty('llibres.txt') || changedSince('llibres-fantasia', 'main', 'llibres.txt')"></i>
+    1. Fes un _commit_. <i data-check="changedSince('llibres-fantasia', 'main', 'llibres.txt')"></i>
+1. Incorpora els canvis de `llibres-ciencia-ficcio` a la branca `main` amb una fusió. <i data-check="includes('main', 'llibres-ciencia-ficcio')"></i>
+1. Incorpora els canvis de `llibres-fantasia` a la branca `main` amb una fusió. <i data-check="includes('main', 'llibres-fantasia') && isMerge('main')"></i>
 
 !!! docs "Documenta els conflictes que s'han generat i com els has resolt."
 
@@ -106,49 +113,49 @@ comprimida en format `.zip` o `.tgz`.
 
 
 ### Eliminació d'una branca
-1. Des de la branca `main`, crea una branca anomenada `series`.
-1. Des de la branca `main`, crea una branca anomenada `pelicules`.
+1. Des de la branca `main`, crea una branca anomenada `series`. <i data-check="branch('series')"></i>
+1. Des de la branca `main`, crea una branca anomenada `pelicules`. <i data-check="branch('pelicules')"></i>
 1. Des de la branca `series`:
-    1. Afig una sèrie a `series.txt`.
-    1. Fes un _commit_.
-1. Elimina la branca `pelicules`.
-1. Elimina la branca `series`.
+    1. Afig una sèrie a `series.txt`. <i data-check="onBranch('series') && file('series.txt') || changedSince('series', 'main', 'series.txt')"></i>
+    1. Fes un _commit_. <i data-check="changedSince('series', 'main', 'series.txt')"></i>
+1. Elimina la branca `pelicules`. <i data-check="!branch('pelicules')"></i>
+1. Elimina la branca `series`. <i data-check="!branch('series')"></i>
 
 !!! question "Què ha passat amb el _commit_ de la branca `series`?"
 
 !!! docs "Documenta l'estat del repositori amb `git lga` abans i després de l'eliminació de les branques."
 
 ### Canvi de base d'una branca
-1. Des de la branca `main`, crea una branca anomenada `series`.
-1. Des de la branca `main`, crea una branca anomenada `pelicules`.
+1. Des de la branca `main`, crea una branca anomenada `series`. <i data-check="branch('series')"></i>
+1. Des de la branca `main`, crea una branca anomenada `pelicules`. <i data-check="branch('pelicules')"></i>
 1. Des de la branca `series`:
-    1. Afig una sèrie a `series.txt`.
-    1. Fes un _commit_.
+    1. Afig una sèrie a `series.txt`. <i data-check="onBranch('series') && file('series.txt') || changedSince('series', 'main', 'series.txt')"></i>
+    1. Fes un _commit_. <i data-check="changedSince('series', 'main', 'series.txt')"></i>
 1. Des de la branca `pelicules`:
-    1. Afig una pel·lícula a `pelicules.txt`.
-    1. Fes un _commit_.
-1. Incorpora els canvis de la branca `pelicules` a la branca `main` amb una fusió.
-1. Canvia la base de la branca `series` a la branca `main`.
-1. Incorpora els canvis de la branca `series` a la branca `main` amb una fusió.
+    1. Afig una pel·lícula a `pelicules.txt`. <i data-check="onBranch('pelicules') && file('pelicules.txt') || changedSince('pelicules', 'main', 'pelicules.txt')"></i>
+    1. Fes un _commit_. <i data-check="changedSince('pelicules', 'main', 'pelicules.txt')"></i>
+1. Incorpora els canvis de la branca `pelicules` a la branca `main` amb una fusió. <i data-check="includes('main', 'pelicules')"></i>
+1. Canvia la base de la branca `series` a la branca `main`. <i data-check="includes('series', 'pelicules') && linear('series', 'main') && !rebasing()"></i>
+1. Incorpora els canvis de la branca `series` a la branca `main` amb una fusió. <i data-check="same('main', 'series')"></i>
 
 !!! info "Aquest procés és el que cal seguir per fusionar branques divergents d'una manera que la història siga lineal."
 
 !!! docs "Documenta l'estat del repositori amb `git lga` al final d'aquest apartat."
 
 ### Resolució de conflictes en el canvi de base
-1. Des de la branca `main`, crea les branques `series-accio` i `series-drama`.
+1. Des de la branca `main`, crea les branques `series-accio` i `series-drama`. <i data-check="branch('series-accio') && branch('series-drama')"></i>
 1. Des de la branca `series-accio`:
-    1. Afig una sèrie d'acció a `series.txt`.
-    1. Fes un _commit_.
+    1. Afig una sèrie d'acció a `series.txt`. <i data-check="onBranch('series-accio') && dirty('series.txt') || changedSince('series-accio', 'main', 'series.txt')"></i>
+    1. Fes un _commit_. <i data-check="changedSince('series-accio', 'main', 'series.txt')"></i>
 1. Des de la branca `series-drama`:
-    1. Afig una sèrie de drama a `series.txt`.
-    1. Fes un _commit_.
-1. Incorpora els canvis de la branca `series-accio` a la branca `main` amb una fusió.
-1. Canvia la base de la branca `series-drama` a la branca `main`.
+    1. Afig una sèrie de drama a `series.txt`. <i data-check="onBranch('series-drama') && dirty('series.txt') || changedSince('series-drama', 'main', 'series.txt')"></i>
+    1. Fes un _commit_. <i data-check="changedSince('series-drama', 'main', 'series.txt')"></i>
+1. Incorpora els canvis de la branca `series-accio` a la branca `main` amb una fusió. <i data-check="includes('main', 'series-accio')"></i>
+1. Canvia la base de la branca `series-drama` a la branca `main`. <i data-check="includes('series-drama', 'series-accio') && linear('series-drama', 'main') && !rebasing()"></i>
 
     !!! docs "Documenta els conflictes que s'han generat i com els has resolt."
 
-1. Incorpora els canvis de la branca `series-drama` a la branca `main` amb una fusió.
+1. Incorpora els canvis de la branca `series-drama` a la branca `main` amb una fusió. <i data-check="same('main', 'series-drama')"></i>
 
 !!! docs "Documenta l'estat del repositori amb `git lga` al final d'aquest apartat."
 
