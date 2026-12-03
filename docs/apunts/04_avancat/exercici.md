@@ -30,21 +30,20 @@ L'exercici parteix del repositori inicial següent:
 
     !load_file "avancat/stdout/exercici/setup_exercici_avancat.sh"
 
-    !!! danger "Crea el nou repositori __en una carpeta independent__ per evitar problemes amb els exemples i exercicis anteriors."
-
-Pots fer aquest exercici en el teu ordinador o en el __simulador de Git__ d'aquesta pàgina,
-una terminal que s'executa en el navegador. Després de cada ordre, el simulador comprova
-l'estat del repositori `~/git_avancat_exericici` i marca els passos que ja has completat.
+    !!! danger "Crea el repositori __en una carpeta independent__ per evitar problemes amb els altres exemples i exercicis."
 
 /// git-terminal | Exercici: Git avançat
     id: avancat
     repo: ~/git_avancat_exericici
     files: ~/setup_exercici_avancat.sh=../../../files/avancat/stdout/exercici/setup_exercici_avancat.sh
+__Practica aquest exercici en el simulador de Git__
+
+Escriu les ordres en la terminal del navegador. Cada pas es marca automàticament quan el repositori arriba a l'estat que demana l'enunciat.
+
+!!! warning "El simulador no substitueix un entorn de treball real. Et pot servir per fer l'exercici, però aprendràs més si el fas en el teu ordinador, amb Git i les teues ferramentes habituals."
 ///
 
 !!! tip "En el simulador, l'_script_ de preparació ja és en la carpeta personal: executa'l amb `bash setup_exercici_avancat.sh`."
-
-!!! warning "El simulador només admet les ordres de Git més habituals i guarda els fitxers en el navegador."
 
 1. Prepara el repositori inicial `git_avancat_exericici` amb l'_script_ de preparació.
 

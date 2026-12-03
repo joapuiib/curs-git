@@ -18,7 +18,8 @@ Aquest exercici permet practicar el treball amb branques. En acabar, has de sabe
 
 
 ## Lliurament
-Per a lliurar aquest exercici, tria una de les opcions següents:
+Per a lliurar aquest exercici, has de pujar dues coses: els passos que has fet, documentats en
+un PDF o en un vídeo, i el repositori de Git resultant.
 
 === "Document PDF"
     Documenta els passos realitzats en un document de text.
@@ -39,28 +40,32 @@ Per a lliurar aquest exercici, tria una de les opcions següents:
 
     - La durada __màxima__ del vídeo és de 10 minuts.
 
-En qualsevol cas, lliura també la carpeta amb el repositori de Git que has creat durant l'exercici,
-comprimida en format `.zip` o `.tgz`.
+El repositori es lliura de manera diferent segons on hages fet l'exercici:
+
+- __En el teu ordinador__: comprimeix la carpeta `bloc2_exercici` en format `.zip` o `.tgz`.
+- __En el simulador__: descarrega el repositori amb el botó :material-download: de la terminal.
 
 
 ## Exercici
-Pots fer aquest exercici en el teu ordinador o en el __simulador de Git__ d'aquesta pàgina,
-una terminal que s'executa en el navegador. Després de cada ordre, el simulador comprova
-l'estat del repositori `~/bloc2_exercici` i marca els passos que ja has completat.
+Fes els passos següents en ordre. L'objectiu és observar com evoluciona la història del
+repositori quan crees, fusiones i canvies la base de les branques.
 
 /// git-terminal | Exercici: Branques
     id: branques
     repo: ~/bloc2_exercici
-///
+__Practica aquest exercici en el simulador de Git__
 
-!!! warning "El simulador només admet les ordres de Git més habituals i guarda els fitxers en el navegador. Per lliurar el repositori, descarrega'l amb el botó :material-download: de la terminal."
+Escriu les ordres en la terminal del navegador. Cada pas es marca automàticament quan el repositori arriba a l'estat que demana l'enunciat.
+
+!!! warning "El simulador no substitueix un entorn de treball real. Et pot servir per fer l'exercici, però aprendràs més si el fas en el teu ordinador, amb Git i les teues ferramentes habituals."
+///
 
 ### Inicialització
 !!! important annotate "Comprova l'estat del repositori amb `git status` i `git lga` (1) després de cada ordre per entendre els diferents estats dels fitxers."
 
 1. Revisa [[introduccio#historic-de-canvis-git-log]] per vore la configuració de l'àlies `git lga`.
 
-!!! danger "Crea el nou repositori __en una carpeta independent__ per evitar problemes amb els exemples i exercicis anteriors."
+!!! danger "Crea el repositori __en una carpeta independent__ per evitar problemes amb els altres exemples i exercicis."
 
 
 1. Crea un directori anomenat `bloc2_exercici` en la teua carpeta de treball.

@@ -19,7 +19,8 @@ Aquest exercici permet practicar el treball amb repositoris remots. En acabar, h
 
 
 ## Lliurament
-Per a lliurar aquest exercici, tria una de les opcions següents:
+Per a lliurar aquest exercici, has de pujar dues coses: els passos que has fet, documentats en
+un PDF o en un vídeo, i els repositoris de Git resultants.
 
 === "Document PDF"
     Documenta els passos realitzats en un document de text.
@@ -40,26 +41,27 @@ Per a lliurar aquest exercici, tria una de les opcions següents:
 
     - La durada __màxima__ del vídeo és de 10 minuts.
 
-En qualsevol cas, lliura també la carpeta amb el repositori de Git que has creat durant l'exercici,
-comprimida en format `.zip` o `.tgz`.
+Els repositoris es lliuren de manera diferent segons on hages fet l'exercici:
+
+- __En el teu ordinador__: comprimeix les carpetes `bloc3_exercici` i `bloc3_exercici_clone`
+    en format `.zip` o `.tgz`.
+- __En el simulador__: descarrega els repositoris amb el botó :material-download: de la terminal.
 
 
 ## Exercici
 L'exercici simula el treball de dues persones sobre el mateix repositori remot,
 cadascuna amb el seu repositori local.
 
-Pots fer aquest exercici en el teu ordinador o en el __simulador de Git__ d'aquesta pàgina,
-una terminal que s'executa en el navegador. El simulador inclou un GitHub simulat i, després de
-cada ordre, comprova els repositoris `~/bloc3_exercici` i `~/bloc3_exercici_clone` i el
-repositori remot, i marca els passos que ja has completat.
-
 /// git-terminal | Exercici: Remots
     id: remots
     repo: ~/bloc3_exercici
     repos: clone=~/bloc3_exercici_clone;github=/srv/github.com/alumne/bloc3_exercici.git
-///
+__Practica aquest exercici en el simulador de Git__
 
-!!! warning "El simulador només admet les ordres de Git més habituals i guarda els fitxers en el navegador. Per lliurar el repositori, descarrega'l amb el botó :material-download: de la terminal."
+Escriu les ordres en la terminal del navegador. Cada pas es marca automàticament quan el repositori arriba a l'estat que demana l'enunciat.
+
+!!! warning "El simulador no substitueix un entorn de treball real. Et pot servir per fer l'exercici, però aprendràs més si el fas en el teu ordinador, amb Git i les teues ferramentes habituals."
+///
 
 !!! important annotate "Comprova l'estat del repositori amb `git status` i `git lga` (1) després de cada ordre per entendre els diferents estats dels fitxers."
 
@@ -79,7 +81,7 @@ repositori remot, i marca els passos que ja has completat.
 
 ### Creació del repositori local
 
-!!! danger "Crea el nou repositori __en una carpeta independent__ per evitar problemes amb els exemples i exercicis anteriors."
+!!! danger "Crea el repositori __en una carpeta independent__ per evitar problemes amb els altres exemples i exercicis."
 
 1. Crea un directori anomenat `bloc3_exercici` en la teua carpeta de treball.
 
@@ -119,7 +121,7 @@ repositori remot, i marca els passos que ja has completat.
 
 
 ### Clonació del repositori remot
-!!! danger "Clona el repositori __en una carpeta independent__ per evitar problemes amb els exemples i exercicis anteriors."
+!!! danger "Clona el repositori __en una carpeta independent__ per evitar problemes amb els altres exemples i exercicis."
 
 1. Clona el repositori remot a un directori anomenat
     `bloc3_exercici_clone` en la teua carpeta de treball.

@@ -25,20 +25,19 @@ No es requereix el lliurament d'aquest exercici per a la certificació del curs.
 Fes els passos següents en ordre. L'objectiu és observar com canvia l'estat dels fitxers
 en cada fase del flux de treball.
 
-Pots fer aquest exercici en el teu ordinador o en el __simulador de Git__ d'aquesta pàgina,
-una terminal que s'executa en el navegador. Després de cada ordre, el simulador comprova
-l'estat del repositori `~/bloc1_exercici` i marca els passos que ja has completat.
-
 /// git-terminal | Exercici: Introducció a Git
     id: introduccio
     repo: ~/bloc1_exercici
-///
+__Practica aquest exercici en el simulador de Git__
 
-!!! warning "El simulador només admet les ordres de Git més habituals i guarda els fitxers en el navegador."
+Escriu les ordres en la terminal del navegador. Cada pas es marca automàticament quan el repositori arriba a l'estat que demana l'enunciat.
+
+!!! warning "El simulador no substitueix un entorn de treball real. Et pot servir per fer l'exercici, però aprendràs més si el fas en el teu ordinador, amb Git i les teues ferramentes habituals."
+///
 
 !!! important "Comprova l'estat del repositori amb `git status` i `git diff` després de cada pas per entendre en quins estats es poden trobar el repositori i els fitxers."
 
-!!! danger "Crea el nou repositori __en una carpeta independent__ per evitar problemes amb els exemples i exercicis anteriors."
+!!! danger "Crea el repositori __en una carpeta independent__ per evitar problemes amb els altres exemples i exercicis."
 
 1. Crea un directori anomenat `bloc1_exercici` en la teua carpeta de treball.
 
