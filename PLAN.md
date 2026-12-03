@@ -131,11 +131,12 @@ comodins, redireccions i operadors.
 
 - [ ] Provar el prototip amb alumnat real i ajustar les comprovacions que siguen massa estrictes
   o massa permissives.
-- [ ] Afegir el simulador i les comprovacions a **01 Introducció** (cal revisar `.gitignore`
-  amb el patró `{data}.log` i el pas de `git restore`).
+- [x] Simulador i comprovacions en **01 Introducció**, **04 Avançat** i **05 Estratègies**.
+  El 04 copia l'script de preparació amb `data-files="~/fitxer=url"` i s'executa amb `bash`.
 - [ ] `git rebase -i` (necessari per a **04 Avançat** i **05 Estratègies**: `squash`, `fixup`,
   `reword`, `drop`, `edit`). L'editor ja existeix; cal interpretar la llista de tasques.
-- [ ] `cherry-pick`, `revert`, `stash` i `reflog` (04 Avançat).
+- [x] `cherry-pick` (commits i rangs, conflictes, `--continue`, `--skip`, `--abort`).
+- [ ] `revert`, `stash` i `reflog` (apunts del 04 Avançat, no l'exercici).
 
 ### Prioritat mitjana
 

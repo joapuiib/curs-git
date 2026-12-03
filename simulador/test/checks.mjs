@@ -17,6 +17,7 @@ const io = { write() {}, error() {}, clear() {}, editor: async (_p, c) => c };
 const shell = new Shell({ fs, io });
 let next = 0;
 for (const line of readFileSync(scriptPath, 'utf8').split('\n')) {
+  if (line.startsWith('@file ')) { const [, dest, src] = line.split(/\s+/); fs.writeFileSync(dest.replace(/^~/, HOME), readFileSync(src)); continue; }
   if (!line.trim() || line.startsWith('#') || line.startsWith('@')) continue;
   await shell.run(line);
   const h = await buildHelpers(fs, HOME, dir, extra);

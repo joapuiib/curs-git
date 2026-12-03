@@ -26,6 +26,8 @@ const shell = new Shell({ fs, io });
 for (const line of script.split('\n')) {
   if (!line.trim()) continue;
   if (line.startsWith('@editor ')) { editorQueue.push(line.slice(8)); continue; }
+  // @file <destí> <fitxer local>: copia un fitxer en el sistema de fitxers simulat
+  if (line.startsWith('@file ')) { const [, dest, src] = line.split(/\s+/); fs.writeFileSync(dest.replace(/^~/, '/home/alumne'), readFileSync(new URL(src, `file://${process.cwd()}/`))); continue; }
   if (line.startsWith('##')) { console.log('\n' + line); continue; }
   process.stdout.write(stripAnsi(shell.prompt()) + line + '\n');
   await shell.run(line);

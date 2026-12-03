@@ -1,5 +1,6 @@
 // Ordres per consultar la història: log, show i diff.
 
+import * as git from 'isomorphic-git';
 import { GitError, subjectOf } from '../repo.js';
 import { parseOpts } from '../args.js';
 import { topoOrder, renderGraph } from '../graph.js';
@@ -423,6 +424,26 @@ export async function show(ctx, args) {
       continue;
     }
     const oid = await repo.resolveOrFail(r);
+    // Una etiqueta anotada mostra primer l'objecte tag: nom, autoria, data i missatge.
+    if (!opts.oneline && !r.includes('~') && !r.includes('^')) {
+      const tagRef = r.startsWith('refs/tags/') ? r : `refs/tags/${r}`;
+      try {
+        const tagOid = await git.resolveRef({ ...repo.opts, ref: tagRef });
+        const obj = await git.readObject({ ...repo.opts, oid: tagOid });
+        if (obj.type === 'tag') {
+          const t = obj.object;
+          ctx.out(`${ansi.yellow(`tag ${t.tag}`)}
+Tagger: ${t.tagger.name} <${t.tagger.email}>
+Date:   ${gitDate(t.tagger)}
+
+${t.message.replace(/\n+$/, '')}
+
+`);
+        }
+      } catch {
+        /* no és una etiqueta */
+      }
+    }
     const c = await repo.readCommit(oid);
     const deco = await decorations(repo);
     if (opts.oneline) ctx.out(`${ansi.yellow(oid.slice(0, 7))}${deco.format(oid, { baseColor: '\x1b[33m' })}${RESET} ${subjectOf(c.message)}\n`);

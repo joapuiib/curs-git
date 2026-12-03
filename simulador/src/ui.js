@@ -307,6 +307,9 @@ export class Simulator {
     // Altres repositoris que comproven els passos: data-repos="clone=~/b3_clone;github=/srv/..."
     this.extraRepos = parseRepos(anchor.dataset.repos, HOME);
     this.title = anchor.dataset.title || 'Terminal de Git';
+    // Fitxers que es copien en la carpeta personal: data-files="~/setup.sh=../../files/setup.sh"
+    this.files = (anchor.dataset.files || '').split(';').map((p) => p.trim()).filter(Boolean)
+      .map((p) => p.split('=').map((x) => x.trim()));
     this.steps = [];
     this.progress = new Set(load(`progress:${this.id}`, []));
     this.checkpoints = new Checkpoints(load(`checkpoints:${this.id}`, null));
@@ -338,6 +341,26 @@ export class Simulator {
     const cwd = load('cwd', HOME);
     if (this.fs.isDir(cwd)) this.shell.cwd = cwd;
     this.seedConfig();
+    this.seedFiles();
+  }
+
+  // Copia els fitxers de l'exercici (p. ex. l'script de preparació) si encara no hi són.
+  async seedFiles() {
+    for (const [dest, url] of this.files) {
+      const abs = normalize(dest.replace(/^~/, HOME));
+      if (this.fs.exists(abs)) continue;
+      try {
+        const res = await fetch(new URL(url, document.baseURI));
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const bytes = new Uint8Array(await res.arrayBuffer());
+        if (this.fs.exists(abs)) continue;
+        this.fs.mkdirSync(dirname(abs), true);
+        this.fs.writeFileSync(abs, bytes);
+        this.persist();
+      } catch (e) {
+        console.warn(`[gitsim] no s'ha pogut copiar ${url} en ${dest}`, e);
+      }
+    }
   }
 
   // Configuració inicial: els àlies lg i lga que s'expliquen en els apunts.
@@ -751,6 +774,7 @@ export class Simulator {
     save(`checkpoints:${this.id}`, this.checkpoints);
     this.persist();
     this.renderSteps();
+    this.seedFiles();
     this.term.write(ansi.yellow(`\nS'ha esborrat ${this.labelList()} i s'ha reiniciat el progrés.\n\n`));
     this.term.refreshPrompt();
   }

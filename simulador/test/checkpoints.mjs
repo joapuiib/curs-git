@@ -9,7 +9,10 @@ import { readFileSync } from 'node:fs';
 const [,, scriptPath, mdPath, repo] = process.argv;
 const md = readFileSync(mdPath, 'utf8');
 const checks = [...md.matchAll(/data-check="([^"]*)"/g)].map((m) => m[1]);
-const lines = readFileSync(scriptPath, 'utf8').split('\n').filter((l) => l.trim() && !l.startsWith('#') && !l.startsWith('@'));
+const raw = readFileSync(scriptPath, 'utf8').split('\n');
+const lines = raw.filter((l) => l.trim() && !l.startsWith('#') && !l.startsWith('@'));
+// @file <destí> <fitxer local>: fitxers que es copien abans de començar
+const seed = raw.filter((l) => l.startsWith('@file ')).map((l) => l.split(/\s+/).slice(1));
 const home = '/home/alumne';
 const dir = ((md.match(/data-repo="([^"]*)"/) || [])[1] || `~/${repo}`).replace(/^~/, home);
 // Repositoris addicionals de l'exercici (clon, remot...): també es guarden en els punts de control.
@@ -35,6 +38,7 @@ async function play(fs, shell, cps, from, next, doneAt) {
 let fail = false;
 const fs = new MemFS();
 const shell = new Shell({ fs, io });
+for (const [dest, src] of seed) fs.writeFileSync(dest.replace(/^~/, home), readFileSync(src));
 let cps = new Checkpoints();
 const doneAt = [];
 const total = await play(fs, shell, cps, 0, 0, doneAt);

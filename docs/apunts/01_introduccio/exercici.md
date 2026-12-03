@@ -25,31 +25,39 @@ No es requereix el lliurament d'aquest exercici per a la certificació del curs.
 Fes els passos següents en ordre. L'objectiu és observar com canvia l'estat dels fitxers
 en cada fase del flux de treball.
 
+Pots fer aquest exercici en el teu ordinador o en el __simulador de Git__ d'aquesta pàgina,
+una terminal que s'executa en el navegador. Després de cada ordre, el simulador comprova
+l'estat del repositori `~/bloc1_exercici` i marca els passos que ja has completat.
+
+<div class="gitsim" data-id="introduccio" data-repo="~/bloc1_exercici" data-title="Exercici: Introducció a Git"></div>
+
+!!! warning "El simulador només admet les ordres de Git més habituals i guarda els fitxers en el navegador."
+
 !!! important "Comprova l'estat del repositori amb `git status` i `git diff` després de cada pas per entendre en quins estats es poden trobar el repositori i els fitxers."
 
 !!! danger "Crea el nou repositori __en una carpeta independent__ per evitar problemes amb els exemples i exercicis anteriors."
 
-1. Crea un directori anomenat `bloc1_exercici` en la teua carpeta de treball.
-1. Inicialitza un repositori de Git en aquest directori.
-1. Crea un fitxer anomenat `llibres.txt` i afig tres llibres que t'agraden.
-1. Fes un primer _commit_. Tria un missatge significatiu.
-1. Afig un altre llibre a `llibres.txt`.
-1. Fes un segon _commit_.
-1. Crea un fitxer anomenat `musica.txt` i afig tres cançons que t'agraden.
-1. Crea un fitxer anomenat `pelicules.txt` i afig tres pel·lícules que t'agraden.
-1. Fes un tercer _commit_ que només incloga el fitxer `musica.txt`.
-1. Crea un fitxer anomenat `series.txt` i afig tres sèries que t'agraden.
-1. Fes un quart _commit_ que incloga els fitxers `pelicules.txt` i `series.txt`.
-1. Modifica el fitxer `llibres.txt` per a eliminar un dels llibres.
-1. Fes un cinqué _commit_.
-1. Modifica el fitxer `pelicules.txt` per a afegir una pel·lícula.
-1. Sense modificar el fitxer manualment, descarta el canvi de `pelicules.txt` amb una ordre de Git.
-1. Afig el fitxer `{data}.log` amb qualsevol contingut, on `{data}` és la data actual en format `YYYYMMDD`.
-1. Configura el repositori perquè ignore els fitxers amb extensió `.log`.
-1. Fes un _commit_ amb aquesta configuració.
-1. Crea la carpeta `tmp` i copia tots els fitxers de text a aquesta carpeta.
-1. Configura el repositori perquè ignore la carpeta `tmp`.
-1. Fes un _commit_ amb aquesta configuració.
+1. Crea un directori anomenat `bloc1_exercici` en la teua carpeta de treball. <i data-check="exists()"></i>
+1. Inicialitza un repositori de Git en aquest directori. <i data-check="repo()"></i>
+1. Crea un fitxer anomenat `llibres.txt` i afig tres llibres que t'agraden. <i data-check="lines('llibres.txt') >= 3"></i>
+1. Fes un primer _commit_. Tria un missatge significatiu. <i data-check="inTree('HEAD', 'llibres.txt')"></i>
+1. Afig un altre llibre a `llibres.txt`. <i data-check="lines('llibres.txt') >= 4 || commits() >= 2"></i>
+1. Fes un segon _commit_. <i data-check="commits() >= 2"></i>
+1. Crea un fitxer anomenat `musica.txt` i afig tres cançons que t'agraden. <i data-check="lines('musica.txt') >= 3"></i>
+1. Crea un fitxer anomenat `pelicules.txt` i afig tres pel·lícules que t'agraden. <i data-check="lines('pelicules.txt') >= 3"></i>
+1. Fes un tercer _commit_ que només incloga el fitxer `musica.txt`. <i data-check="commitWith('musica.txt')"></i>
+1. Crea un fitxer anomenat `series.txt` i afig tres sèries que t'agraden. <i data-check="lines('series.txt') >= 3"></i>
+1. Fes un quart _commit_ que incloga els fitxers `pelicules.txt` i `series.txt`. <i data-check="commitWith('pelicules.txt', 'series.txt')"></i>
+1. Modifica el fitxer `llibres.txt` per a eliminar un dels llibres. <i data-check="dirty('llibres.txt') || commits() >= 5"></i>
+1. Fes un cinqué _commit_. <i data-check="commits() >= 5 && !dirty('llibres.txt')"></i>
+1. Modifica el fitxer `pelicules.txt` per a afegir una pel·lícula. <i data-check="modified('pelicules.txt')"></i>
+1. Sense modificar el fitxer manualment, descarta el canvi de `pelicules.txt` amb una ordre de Git. <i data-check="!dirty('pelicules.txt') && !changes('HEAD', 'pelicules.txt')"></i>
+1. Afig el fitxer `{data}.log` amb qualsevol contingut, on `{data}` és la data actual en format `YYYYMMDD`. <i data-check="files('*.log').some((f) => /^\d{8}\.log$/.test(f))"></i>
+1. Configura el repositori perquè ignore els fitxers amb extensió `.log`. <i data-check="files('*.log').some((f) => ignored(f))"></i>
+1. Fes un _commit_ amb aquesta configuració. <i data-check="tracked('.gitignore') && !dirty('.gitignore') && files('*.log').some((f) => ignored(f))"></i>
+1. Crea la carpeta `tmp` i copia tots els fitxers de text a aquesta carpeta. <i data-check="['llibres', 'musica', 'pelicules', 'series'].every((f) => file(`tmp/${f}.txt`))"></i>
+1. Configura el repositori perquè ignore la carpeta `tmp`. <i data-check="ignored('tmp')"></i>
+1. Fes un _commit_ amb aquesta configuració. <i data-check="ignored('tmp') && !dirty('.gitignore')"></i>
 1. Comprova la història de canvis del repositori.
 
 

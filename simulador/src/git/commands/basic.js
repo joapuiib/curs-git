@@ -1,6 +1,7 @@
 // Ordres bàsiques: init, config, status, add, rm, mv, commit, restore i reset.
 
 import * as git from 'isomorphic-git';
+import { gitDate } from './history.js';
 import { Repo, GitError, subjectOf } from '../repo.js';
 import { ConfigFile, formatKey } from '../config.js';
 import { parseOpts } from '../args.js';
@@ -116,7 +117,13 @@ Action
 
 async function stateInfo(repo) {
   const head = repo.head();
-  const info = { head, merging: repo.hasGitFile('MERGE_HEAD'), rebasing: repo.hasGitFile('rebase-merge') };
+  const info = {
+    head,
+    merging: repo.hasGitFile('MERGE_HEAD'),
+    rebasing: repo.hasGitFile('rebase-merge'),
+    picking: repo.hasGitFile('CHERRY_PICK_HEAD'),
+    squashing: repo.hasGitFile('SQUASH_MSG'),
+  };
   if (info.rebasing) {
     info.rebaseHead = repo.readGitFile('rebase-merge/head-name').trim().replace('refs/heads/', '');
     info.rebaseOnto = repo.readGitFile('rebase-merge/onto').trim();
@@ -199,6 +206,14 @@ export async function status(ctx, args) {
     out.push(ansi.red(`HEAD detached at ${(st.headOid || '').slice(0, 7)}`));
   }
   if (!st.headOid) out.push('', 'No commits yet');
+  if (info.picking) {
+    out.push(`You are currently cherry-picking commit ${repo.readGitFile('CHERRY_PICK_HEAD').trim().slice(0, 7)}.`);
+    if (st.unmerged.length) {
+      out.push('  (fix conflicts and run "git cherry-pick --continue")', '  (use "git cherry-pick --skip" to skip this patch)', '  (use "git cherry-pick --abort" to cancel the cherry-pick operation)');
+    } else {
+      out.push('  (all conflicts fixed: run "git cherry-pick --continue")', '  (use "git cherry-pick --skip" to skip this patch)', '  (use "git cherry-pick --abort" to cancel the cherry-pick operation)');
+    }
+  }
   if (info.merging) {
     if (st.unmerged.length) {
       out.push('You have unmerged paths.', '  (fix conflicts and run "git commit")', '  (use "git merge --abort" to abort the merge)');
@@ -471,7 +486,7 @@ export async function commitSummary(ctx, oid, { root = false, amend = false } = 
   const where = head.branch ? head.branch : 'detached HEAD';
   const flags = root ? ' (root-commit)' : '';
   ctx.out(`[${where}${flags} ${oid.slice(0, 7)}] ${subjectOf(c.message)}\n`);
-  if (amend) ctx.out(` Date: ${new Date(c.author.timestamp * 1000).toString()}\n`);
+  if (amend) ctx.out(` Date: ${gitDate(c.author)}\n`);
   if (c.parent.length > 1) return;
   const parentMap = await repo.commitTreeMap(c.parent[0]);
   const map = await repo.treeMap(c.tree);
@@ -519,6 +534,7 @@ fatal: Exiting because of an unresolved conflict.`);
     parents = (await repo.readCommit(headOid)).parent;
   }
 
+  if (opts.amend && info.picking) throw new GitError('fatal: You are in the middle of a cherry-pick -- cannot amend.');
   if (!st.staged.length && !info.merging && !opts['allow-empty'] && !opts.amend) {
     // Mateixos missatges que git status
     if (info.rebasing) {
@@ -538,7 +554,8 @@ fatal: Exiting because of an unresolved conflict.`);
   else if (opts.amend && opts['no-edit']) message = (await repo.readCommit(headOid)).message;
   else {
     let base = '';
-    if (info.merging) base = (repo.readGitFile('MERGE_MSG') || '').trim();
+    if (info.merging || info.picking) base = (repo.readGitFile('MERGE_MSG') || '').trim();
+    else if (info.squashing) base = repo.readGitFile('SQUASH_MSG').trim();
     else if (opts.amend) base = (await repo.readCommit(headOid)).message.trim();
     else if (info.rebasing && repo.hasGitFile('rebase-merge/message')) base = repo.readGitFile('rebase-merge/message').trim();
     if (info.merging && opts['no-edit']) message = base;
@@ -558,8 +575,15 @@ fatal: Exiting because of an unresolved conflict.`);
 
   let author;
   if (opts.amend) author = { ...(await repo.readCommit(headOid)).author };
+  // Un cherry-pick aturat per un conflicte conserva l'autoria del commit original.
+  if (info.picking) author = { ...(await repo.readCommit(repo.readGitFile('CHERRY_PICK_HEAD').trim())).author };
   const oid = await createCommit(repo, { message, parents, author });
   await repo.updateHead(oid);
+  if (info.picking) {
+    repo.removeGitFile('CHERRY_PICK_HEAD');
+    repo.removeGitFile('MERGE_MSG');
+  }
+  repo.removeGitFile('SQUASH_MSG');
   if (info.merging) {
     repo.removeGitFile('MERGE_HEAD');
     repo.removeGitFile('MERGE_MSG');

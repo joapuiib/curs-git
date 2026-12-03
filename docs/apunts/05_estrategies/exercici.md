@@ -57,12 +57,19 @@ utilitza la tècnica [__`merge --squash --ff-only`__][merge-squash].
 [merge-squash]: estrategies.md#merge-squash-ff-only
 
 ### Tasca
+Pots fer aquest exercici en el teu ordinador o en el __simulador de Git__ d'aquesta pàgina,
+una terminal que s'executa en el navegador. Després de cada ordre, el simulador comprova
+l'estat del repositori `~/bloc5_exercici` i marca els passos que ja has completat.
 
-1. Crea un repositori de Git anomenat `bloc5_exercici`.
-2. Crea un fitxer `README.md` amb la descripció que vulgues del teu repositori.
-3. Crea un primer _commit_ amb el fitxer `README.md`.
-4. Crea una branca `develop` a partir de la branca `main`.
-5. Crea les branques de funcionalitat següents:
+<div class="gitsim" data-id="estrategies" data-repo="~/bloc5_exercici" data-title="Exercici: Estratègies de ramificació"></div>
+
+!!! warning "El simulador només admet les ordres de Git més habituals i guarda els fitxers en el navegador. Per lliurar el repositori, descarrega'l amb el botó :material-download: de la terminal."
+
+1. Crea un repositori de Git anomenat `bloc5_exercici`. <i data-check="repo()"></i>
+2. Crea un fitxer `README.md` amb la descripció que vulgues del teu repositori. <i data-check="file('README.md')"></i>
+3. Crea un primer _commit_ amb el fitxer `README.md`. <i data-check="inTree('HEAD', 'README.md')"></i>
+4. Crea una branca `develop` a partir de la branca `main`. <i data-check="branch('develop')"></i>
+5. Crea les branques de funcionalitat següents: <i data-check="branches().filter((b) => b.startsWith('feature/pelicules-')).length >= 2 && branches().filter((b) => b.startsWith('feature/series-')).length >= 2"></i>
 
     - `feature/pelicules-genere-1`
     - `feature/pelicules-genere-2`
@@ -71,7 +78,7 @@ utilitza la tècnica [__`merge --squash --ff-only`__][merge-squash].
 
     > Substitueix `genere-N` per un gènere de pel·lícules o sèries que t'agrade.
 
-6. En cada branca de funcionalitat, afig tants elements del tipus i del gènere de la branca com vulgues.
+6. En cada branca de funcionalitat, afig tants elements del tipus i del gènere de la branca com vulgues. <i data-check="branches().filter((b) => b.startsWith('feature/')).length >= 4 && branches().filter((b) => b.startsWith('feature/')).every((b) => ahead(b, 'develop') >= 2)"></i>
 
     === "`feature/pelicules-genere-N`"
         - Afig, com a mínim, dues pel·lícules del gènere triat al fitxer `pelicules.txt`.
@@ -84,13 +91,13 @@ utilitza la tècnica [__`merge --squash --ff-only`__][merge-squash].
     !!! docs "Mostra l'estat del repositori amb `git lga` amb totes les branques de funcionalitat."
 
 7. Integra les branques de funcionalitat en la branca `develop` amb la tècnica
-    [__`merge --squash --ff-only`__][merge-squash].
+    [__`merge --squash --ff-only`__][merge-squash]. <i data-check="merges('develop') === 0 && commits('develop') >= 5 && inTree('develop', 'pelicules.txt') && inTree('develop', 'series.txt')"></i>
 
     !!! notice "Recorda actualitzar les branques de funcionalitat amb la branca de desenvolupament amb `git merge --no-ff` abans d'integrar-les."
 
     !!! docs "Mostra l'estat del repositori amb `git lga` després de cada integració, abans i després d'esborrar la branca de funcionalitat."
 
-8. Publica els canvis en la branca principal `main`.
+8. Publica els canvis en la branca principal `main`. <i data-check="same('main', 'develop') && commits('main') >= 5"></i>
 
     !!! docs "Mostra l'estat del repositori amb `git lga`."
 

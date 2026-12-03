@@ -16,12 +16,13 @@ const HELP = `Ordres disponibles en el simulador:
   ${ansi.bold('Fitxers i directoris')}
     pwd, cd, ls [-a] [-l], tree, mkdir [-p], touch, rm [-r] [-f], rmdir, mv, cp [-r]
   ${ansi.bold('Contingut')}
-    cat, echo [-n] [-e], head [-n N], tail [-n N]
+    cat, echo [-n] [-e], head [-n N], tail [-n N], sed [-i] 's/a/b/' | '/re/d'
     nano, code, edit  ${ansi.dim('(obrin un editor senzill)')}
     vi, vim  ${ansi.dim("(obrin un editor a l'estil de Vim: i per escriure, Esc i :wq per desar i eixir)")}
   ${ansi.bold('Altres')}
     download ruta  ${ansi.dim('(descarrega un fitxer, o un directori comprimit en .tgz)')}
-    clear, history, whoami, hostname, date, export VAR=valor, help
+    bash script.sh, source script.sh  ${ansi.dim('(executen un script: ordres, if [ ... ]; then ... fi)')}
+    clear, history, whoami, hostname, date [+%Y%m%d], export VAR=valor, help
   ${ansi.bold('Git')}
     git help  ${ansi.dim("(mostra les ordres de Git que admet el simulador)")}
   ${ansi.bold('GitHub (simulat)')}
@@ -93,9 +94,15 @@ export class Shell {
     const trimmed = line.trim();
     if (!trimmed) return 0;
     this.history.push(trimmed);
+    return this.execLine(trimmed);
+  }
+
+  // Executa una línia sense afegir-la a l'historial (també les dels scripts).
+  async execLine(line) {
     let commands;
     try {
-      commands = parse(trimmed, this.env);
+      const expanded = await this.substitute(line);
+      commands = parse(expanded, this.env);
     } catch (e) {
       this.io.write(`bash: ${e.message}\n`);
       return this.setStatus(2);
@@ -107,6 +114,92 @@ export class Shell {
       status = await this.runCommand(cmd);
     }
     return this.setStatus(status);
+  }
+
+  // Substitució d'ordres $(...) (sense niar), fora de les cometes simples.
+  async substitute(line) {
+    if (!line.includes('$(')) return line;
+    let out = '';
+    let i = 0;
+    let single = false;
+    while (i < line.length) {
+      const c = line[i];
+      if (c === "'") single = !single;
+      if (!single && c === '$' && line[i + 1] === '(') {
+        const end = line.indexOf(')', i + 2);
+        if (end < 0) throw new Error("unexpected EOF while looking for matching `)'");
+        out += (await this.capture(line.slice(i + 2, end))).replace(/\n+$/, '');
+        i = end + 1;
+        continue;
+      }
+      out += c;
+      i++;
+    }
+    return out;
+  }
+
+  // Executa una línia i torna el que escriu, sense mostrar-ho.
+  async capture(line) {
+    const real = this.io;
+    let text = '';
+    this.io = { ...real, write: (t) => { text += t; } };
+    try {
+      await this.execLine(line);
+    } finally {
+      this.io = real;
+    }
+    return stripAnsi(text);
+  }
+
+  // Executa un script línia a línia. Admet comentaris, if/elif/else/fi i exit.
+  async runScript(text, args = []) {
+    const lines = text.split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
+    const savedArgs = { ...this.env };
+    args.forEach((a, i) => { this.env[String(i + 1)] = a; });
+    this.env['#'] = String(args.length);
+    let status = 0;
+    // Pila de blocs if: { active: s'executa aquesta branca, done: ja s'ha executat alguna, parent }
+    const stack = [];
+    const running = () => stack.every((b) => b.active);
+    const cond = async (expr) => (await this.execLine(expr)) === 0;
+    try {
+      for (let raw of lines) {
+        // "if cond; then" o "if cond" + "then" en la línia següent
+        let m;
+        if ((m = raw.match(/^if\s+(.*?)(?:;\s*then)?$/))) {
+          const parentRunning = running();
+          const ok = parentRunning && (await cond(m[1]));
+          stack.push({ active: ok, done: ok, parent: parentRunning });
+          continue;
+        }
+        if ((m = raw.match(/^elif\s+(.*?)(?:;\s*then)?$/))) {
+          const b = stack[stack.length - 1];
+          if (!b) throw new Error("syntax error near unexpected token `elif'");
+          b.active = false;
+          if (b.parent && !b.done && (await cond(m[1]))) { b.active = true; b.done = true; }
+          continue;
+        }
+        if (raw === 'then') continue;
+        if (raw === 'else') {
+          const b = stack[stack.length - 1];
+          if (!b) throw new Error("syntax error near unexpected token `else'");
+          b.active = b.parent && !b.done;
+          continue;
+        }
+        if (raw === 'fi') {
+          if (!stack.pop()) throw new Error("syntax error near unexpected token `fi'");
+          continue;
+        }
+        if (!running()) continue;
+        if ((m = raw.match(/^exit(?:\s+(\d+))?$/))) return Number(m[1] || status);
+        if (/^set\s+[-+]/.test(raw)) continue;
+        status = await this.execLine(raw);
+      }
+      if (stack.length) throw new Error("syntax error: unexpected end of file");
+      return status;
+    } finally {
+      for (const k of Object.keys(this.env)) if (/^(\d+|#)$/.test(k) && !(k in savedArgs)) delete this.env[k];
+    }
   }
 
   setStatus(s) {
@@ -183,6 +276,7 @@ export class Shell {
     const flush = (redirect, text) => {
       if (!redirect) return;
       const path = this.resolve(redirect.target);
+      if (path === '/dev/null') return;
       try {
         if (this.fs.isDir(path)) throw new Error('Is a directory');
         const prev = redirect.op.endsWith('>>') && this.fs.isFile(path) ? this.fs.readFileSync(path, 'utf8') : '';
@@ -248,6 +342,97 @@ function splitFlags(args, known) {
   return { flags, rest };
 }
 
+// Expressions de test/[: -d -f -e -s -z -n, = != i -eq -ne -lt -le -gt -ge, i ! davant.
+function testExpr(args) {
+  if (args[0] === '!') return !testExpr.call(this, args.slice(1));
+  if (args.length === 0) return false;
+  if (args.length === 1) return args[0] !== '';
+  if (args.length === 2) {
+    const [op, v] = args;
+    const p = this.resolve(v);
+    switch (op) {
+      case '-d': return this.fs.isDir(p);
+      case '-f': return this.fs.isFile(p);
+      case '-e': return this.fs.exists(p);
+      case '-s': return this.fs.isFile(p) && this.fs.readFileSync(p).length > 0;
+      case '-z': return v === '';
+      case '-n': return v !== '';
+      default: throw new Error(`${op}: unary operator expected`);
+    }
+  }
+  const [a, op, b] = args;
+  const n = (x) => parseInt(x, 10);
+  switch (op) {
+    case '=': case '==': return a === b;
+    case '!=': return a !== b;
+    case '-eq': return n(a) === n(b);
+    case '-ne': return n(a) !== n(b);
+    case '-lt': return n(a) < n(b);
+    case '-le': return n(a) <= n(b);
+    case '-gt': return n(a) > n(b);
+    case '-ge': return n(a) >= n(b);
+    default: throw new Error(`${op}: binary operator expected`);
+  }
+}
+
+// sed mínim: ordres /re/d, s/re/text/[gi], d i p, separades per ; o salts de línia.
+function sedRegex(src, flags = '') {
+  // Expressions bàsiques de sed: \( \) \{ \} \+ \? \| són els metacaràcters.
+  const js = src.replace(/\\([(){}+?|])|([(){}+?|])/g, (_, esc, lit) => (esc ? esc : `\\${lit}`));
+  return new RegExp(js, flags);
+}
+
+function parseSed(script) {
+  const cmds = [];
+  let i = 0;
+  const readDelim = (delim) => {
+    let out = '';
+    while (i < script.length && script[i] !== delim) {
+      if (script[i] === '\\' && script[i + 1] === delim) { out += delim; i += 2; continue; }
+      if (script[i] === '\\') { out += script[i] + (script[i + 1] ?? ''); i += 2; continue; }
+      out += script[i++];
+    }
+    if (script[i] !== delim) throw new Error(`unterminated address regex`);
+    i++;
+    return out;
+  };
+  while (i < script.length) {
+    while (/[\s;]/.test(script[i] || '')) i++;
+    if (i >= script.length) break;
+    let addr = null;
+    if (script[i] === '/') { i++; addr = sedRegex(readDelim('/')); }
+    while (script[i] === ' ') i++;
+    const c = script[i++];
+    if (c === 'd' || c === 'p') cmds.push({ addr, op: c });
+    else if (c === 's') {
+      const delim = script[i++];
+      const re = readDelim(delim);
+      const rep = readDelim(delim);
+      let flags = '';
+      while (/[gIi0-9]/.test(script[i] || '')) flags += script[i++];
+      cmds.push({ addr, op: 's', re: sedRegex(re, (flags.includes('g') ? 'g' : '') + (/[Ii]/.test(flags) ? 'i' : '')), rep: rep.replace(/\\(\d)/g, '$$$1').replace(/&/g, '$$&') });
+    } else throw new Error(`unknown command: \`${c}'`);
+  }
+  return cmds;
+}
+
+function runSed(cmds, text) {
+  const trailing = text.endsWith('\n');
+  const lines = (trailing ? text.slice(0, -1) : text).split('\n');
+  const out = [];
+  for (let line of lines) {
+    let deleted = false;
+    for (const c of cmds) {
+      if (c.addr) { c.addr.lastIndex = 0; if (!c.addr.test(line)) continue; }
+      if (c.op === 'd') { deleted = true; break; }
+      if (c.op === 'p') out.push(line);
+      if (c.op === 's') line = line.replace(c.re, c.rep);
+    }
+    if (!deleted) out.push(line);
+  }
+  return out.length ? out.join('\n') + (trailing ? '\n' : '') : '';
+}
+
 export function stripAnsi(text) {
   return text.replace(/\x1b\[[0-9;]*m/g, '');
 }
@@ -260,7 +445,100 @@ const BUILTINS = {
   clear(_args, io) { io.clear(); return 0; },
   whoami(_args, io) { io.write(USER + '\n'); return 0; },
   hostname(_args, io) { io.write(HOST + '\n'); return 0; },
-  date(_args, io) { io.write(new Date().toString() + '\n'); return 0; },
+  date(args, io) {
+    const d = new Date();
+    const fmt = args.find((a) => a.startsWith('+'));
+    if (!fmt) { io.write(d.toString() + '\n'); return 0; }
+    const pad = (n, w = 2) => String(n).padStart(w, '0');
+    const map = {
+      Y: d.getFullYear(), m: pad(d.getMonth() + 1), d: pad(d.getDate()), H: pad(d.getHours()),
+      M: pad(d.getMinutes()), S: pad(d.getSeconds()), y: pad(d.getFullYear() % 100), s: Math.floor(d / 1000),
+      F: `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`, T: `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`, '%': '%',
+    };
+    io.write(fmt.slice(1).replace(/%(.)/g, (all, c) => (c in map ? String(map[c]) : all)) + '\n');
+    return 0;
+  },
+
+  // Executa un script en una subshell: el directori actual i les variables no canvien.
+  async bash(args, io) {
+    if (!args.length || args[0] === '-c' && !args[1]) {
+      io.error('bash: el simulador només pot executar scripts. Exemple: bash script.sh\n');
+      return 2;
+    }
+    if (args[0] === '-c') {
+      const cwd = this.cwd;
+      const env = { ...this.env };
+      try { return await this.execLine(args[1]); } finally { this.cwd = cwd; this.env = env; }
+    }
+    const path = this.resolve(args[0]);
+    if (!this.fs.isFile(path)) { io.error(`bash: ${args[0]}: No such file or directory\n`); return 127; }
+    const cwd = this.cwd;
+    const env = { ...this.env };
+    try {
+      return await this.runScript(this.fs.readFileSync(path, 'utf8'), args.slice(1));
+    } catch (e) {
+      io.error(`${args[0]}: ${e.message}\n`);
+      return 2;
+    } finally {
+      this.cwd = cwd;
+      this.env = env;
+    }
+  },
+
+  // Executa un script en la shell actual (cd i variables es conserven).
+  async source(args, io) {
+    if (!args.length) { io.error('bash: source: filename argument required\n'); return 2; }
+    const path = this.resolve(args[0]);
+    if (!this.fs.isFile(path)) { io.error(`bash: ${args[0]}: No such file or directory\n`); return 1; }
+    try {
+      return await this.runScript(this.fs.readFileSync(path, 'utf8'), args.slice(1));
+    } catch (e) {
+      io.error(`${args[0]}: ${e.message}\n`);
+      return 2;
+    }
+  },
+
+  test(args) {
+    return testExpr.call(this, args) ? 0 : 1;
+  },
+
+  '['(args, io) {
+    if (args[args.length - 1] !== ']') { io.error("bash: [: missing `]'\n"); return 2; }
+    return testExpr.call(this, args.slice(0, -1)) ? 0 : 1;
+  },
+
+  sed(args, io) {
+    let inPlace = false;
+    const scripts = [];
+    const files = [];
+    for (let i = 0; i < args.length; i++) {
+      const a = args[i];
+      if (a === '-i' || a.startsWith('-i')) inPlace = true;
+      else if (a === '-e') scripts.push(args[++i]);
+      else if (a === '-E' || a === '-r') { /* les expressions ja són esteses */ }
+      else if (!scripts.length && !a.startsWith('-')) scripts.push(a);
+      else files.push(a);
+    }
+    if (!scripts.length) { io.error('Usage: sed [OPTION]... {script-only-if-no-other-script} [input-file]...\n'); return 1; }
+    let program;
+    try {
+      program = parseSed(scripts.join(';'));
+    } catch (e) {
+      io.error(`sed: -e expression #1, char 1: ${e.message}\n`);
+      return 1;
+    }
+    if (!files.length) { io.error('sed: el simulador necessita un fitxer d\'entrada\n'); return 1; }
+    let status = 0;
+    for (const f of files) {
+      const abs = this.resolve(f);
+      let text;
+      try { text = this.fs.readFileSync(abs, 'utf8'); } catch (e) { status = this.pathError(io, 'sed', `can't read ${f}`, e); continue; }
+      const result = runSed(program, text);
+      if (inPlace) this.fs.writeFileSync(abs, result);
+      else io.write(result);
+    }
+    return status;
+  },
   true() { return 0; },
   false() { return 1; },
 
@@ -530,5 +808,8 @@ function headTail(cmd, args, io) {
   }
   return status;
 }
+
+BUILTINS.sh = BUILTINS.bash;
+BUILTINS['.'] = BUILTINS.source;
 
 export const COMMAND_NAMES = [...Object.keys(BUILTINS), 'git', 'gh'];

@@ -538,7 +538,9 @@ fatal: Exiting because of an unresolved conflict.`);
   const theirsMap = await repo.commitTreeMap(theirs);
   const canFF = await repo.isAncestor(ours, theirs);
 
+  if (opts['ff-only'] && !canFF) throw new GitError('hint: Diverging branches can\'t be fast-forwarded, you need to either:\nhint:\nhint: \tgit merge --no-ff\nhint:\nhint: or:\nhint:\nhint: \tgit rebase\nhint:\nfatal: Not possible to fast-forward, aborting.');
   if (opts.squash) {
+    if (opts.ff === false) throw new GitError("fatal: options '--squash' and '--no-ff.' cannot be used together");
     const base = await repo.mergeBase(ours, theirs);
     const m = await mergeTrees(repo, await repo.commitTreeMap(base), oursMap, theirsMap, 'HEAD', name);
     if (!canFF) ctx.out(m.messages.join('\n') + (m.messages.length ? '\n' : ''));

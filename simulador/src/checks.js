@@ -6,6 +6,7 @@
 // Un exercici pot comprovar més repositoris (data-repos="clone=~/b3_clone;github=/srv/..."):
 // les seues funcions s'usen amb el nom davant, per exemple clone.onBranch('main').
 
+import * as git from 'isomorphic-git';
 import { Repo } from './git/repo.js';
 import { allRemoteRefs, upstreamOf } from './git/remote.js';
 import { normalize } from './memfs.js';
@@ -24,7 +25,16 @@ export async function snapshot(fs, dir, home) {
   snap.branches = new Map();
   for (const b of await repo.listBranches()) snap.branches.set(b, await repo.branchOid(b));
   snap.tags = new Map();
-  for (const t of await repo.listTags()) snap.tags.set(t, await repo.resolve(`refs/tags/${t}`));
+  snap.tagMessages = new Map();
+  for (const t of await repo.listTags()) {
+    snap.tags.set(t, await repo.resolve(`refs/tags/${t}`));
+    try {
+      const obj = await git.readObject({ ...repo.opts, oid: await git.resolveRef({ ...repo.opts, ref: `refs/tags/${t}` }) });
+      if (obj.type === 'tag') snap.tagMessages.set(t, obj.object.message.trim());
+    } catch {
+      /* etiqueta trencada */
+    }
+  }
   snap.remoteRefs = new Map();
   if (!bare) for (const r of await allRemoteRefs(repo)) snap.remoteRefs.set(r.name, r.oid);
   const tips = [...snap.branches.values(), ...snap.tags.values(), ...snap.remoteRefs.values(), snap.headOid].filter(Boolean);
@@ -152,6 +162,8 @@ export function makeHelpers(snap) {
     branch: (name) => snap.isRepo && snap.branches.has(name),
     branches: () => (snap.isRepo ? [...snap.branches.keys()] : []),
     tag: (name) => snap.isRepo && snap.tags.has(name),
+    // Missatge d'una etiqueta anotada ('' si és lleugera o no existeix)
+    tagMessage: (name) => (snap.isRepo && snap.tagMessages.get(name)) || '',
     oid: (ref) => resolve(ref),
     same: (a, b) => !!resolve(a) && resolve(a) === resolve(b),
 

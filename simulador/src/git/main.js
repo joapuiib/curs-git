@@ -1,5 +1,6 @@
 // Punt d'entrada de l'ordre `git` del simulador.
 
+import { cherryPick } from './commands/cherrypick.js';
 import { Repo, GitError } from './repo.js';
 import { ConfigFile, formatKey } from './config.js';
 import { ansi } from '../util/ansi.js';
@@ -27,6 +28,7 @@ const COMMANDS = {
   merge: { fn: branch.merge },
   rebase: { fn: branch.rebase },
   tag: { fn: branch.tag },
+  'cherry-pick': { fn: cherryPick },
   remote: { fn: remote.remote },
   fetch: { fn: remote.fetch },
   push: { fn: remote.push },
@@ -60,6 +62,7 @@ const SUMMARY = [
     ['switch', 'Canvia de branca'],
     ['checkout', 'Canvia de branca o restaura fitxers'],
     ['tag', 'Crea, llista o elimina etiquetes'],
+    ['cherry-pick', "Aplica els canvis d'uns commits existents"],
   ]],
   ['Col·laborar', [
     ['clone', 'Clona un repositori en un directori nou'],
@@ -76,7 +79,7 @@ function help(ctx) {
   out += `Ordres que admet el simulador:\n`;
   for (const [title, cmds] of SUMMARY) {
     out += `\n${ansi.bold(title)}\n`;
-    for (const [name, desc] of cmds) out += `   ${name.padEnd(11)}${desc}\n`;
+    for (const [name, desc] of cmds) out += `   ${name.padEnd(13)}${desc}\n`;
   }
   out += `\nTambé es poden definir àlies amb ${ansi.bold('git config --global alias.<nom> "<ordre>"')}.\n`;
   ctx.out(out);
