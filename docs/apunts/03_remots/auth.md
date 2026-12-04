@@ -1,7 +1,7 @@
 ---
 template: document.html
 title: "Mètodes d'autenticació a GitHub"
-icon: material/book-open-variant
+icon: lucide/book-open
 alias: auth
 comments: true
 tags:
@@ -126,9 +126,9 @@ El token d'accés personal es pot utilitzar de dues maneres:
     concretament en el fitxer `~/.git-credentials`.
 
 !!! docs "Documentació"
-    - [:octicons-link-external-16: Managing your personal access tokens](https://docs.github.com/en/github/authenticating-to-github/keeping-your-account-and-data-secure/creating-a-personal-access-token)
+    - [:lucide-external-link: Managing your personal access tokens](https://docs.github.com/en/github/authenticating-to-github/keeping-your-account-and-data-secure/creating-a-personal-access-token)
         – Documentació oficial de :simple-github: GitHub
-    - [:octicons-link-external-16: Message "Support for password authentication was removed."](https://stackoverflow.com/questions/68775869/message-support-for-password-authentication-was-removed)
+    - [:lucide-external-link: Message "Support for password authentication was removed."](https://stackoverflow.com/questions/68775869/message-support-for-password-authentication-was-removed)
         – :simple-stackoverflow: StackOverflow
 
 
@@ -139,7 +139,7 @@ la __clau privada__ es queda en el teu dispositiu i la __clau pública__ es comp
 
 !!! important "Aquesta configuració s'ha de repetir en cada dispositiu on vulgues utilitzar aquest mètode d'autenticació."
 
-!!! docs "Documentació oficial: [:octicons-link-external-16: Connecting to GitHub with SSH](https://docs.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh) – :simple-github: GitHub"
+!!! docs "Documentació oficial: [:lucide-external-link: Connecting to GitHub with SSH](https://docs.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh) – :simple-github: GitHub"
 
 #### Generació de la clau SSH
 La clau SSH es pot generar des d'una interfície gràfica o des de la terminal:
@@ -245,12 +245,12 @@ Press Enter to open github.com in your browser...
 ```
 
 !!! docs "Documentació oficial de :simple-github: GitHub CLI"
-    - [:octicons-link-external-16: Instal·lació](https://github.com/cli/cli#installation)
-    - [:octicons-link-external-16: `gh auth login`](https://cli.github.com/manual/gh_auth_login)
+    - [:lucide-external-link: Instal·lació](https://github.com/cli/cli#installation)
+    - [:lucide-external-link: `gh auth login`](https://cli.github.com/manual/gh_auth_login)
 
 
 ## Bibliografia
-- [:octicons-link-external-16: :simple-git: Pro Git Book](https://git-scm.com/book/en/v2)
-- [:octicons-link-external-16: Message "Support for password authentication was removed."](https://stackoverflow.com/questions/68775869/message-support-for-password-authentication-was-removed) – :simple-stackoverflow: StackOverflow
-- [:octicons-link-external-16: Managing your personal access tokens](https://docs.github.com/en/github/authenticating-to-github/keeping-your-account-and-data-secure/creating-a-personal-access-token) – :simple-github: GitHub Docs
-- [:octicons-link-external-16: Connecting to GitHub with SSH](https://docs.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh) – :simple-github: GitHub Docs
+- [:lucide-external-link: :simple-git: Pro Git Book](https://git-scm.com/book/en/v2)
+- [:lucide-external-link: Message "Support for password authentication was removed."](https://stackoverflow.com/questions/68775869/message-support-for-password-authentication-was-removed) – :simple-stackoverflow: StackOverflow
+- [:lucide-external-link: Managing your personal access tokens](https://docs.github.com/en/github/authenticating-to-github/keeping-your-account-and-data-secure/creating-a-personal-access-token) – :simple-github: GitHub Docs
+- [:lucide-external-link: Connecting to GitHub with SSH](https://docs.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh) – :simple-github: GitHub Docs

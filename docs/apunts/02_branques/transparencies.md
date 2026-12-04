@@ -1,7 +1,7 @@
 ---
 template: slides.html
 title: "Transparències: Branques"
-icon: material/presentation
+icon: lucide/presentation
 alias: branques-slides
 ---
 

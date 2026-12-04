@@ -1,7 +1,7 @@
 ---
 template: document.html
 title: "Ferramentes de gestió de projectes a GitHub"
-icon: material/book-open-variant
+icon: lucide/book-open
 alias: eines-gestio
 comments: true
 tags:
@@ -94,12 +94,12 @@ Les incidències contenen la informació següent:
     A més, les persones propietàries del repositori poden configurar
     [plantilles](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/configuring-issue-templates-for-your-repository)
     per a la creació d'incidències, que faciliten la recopilació d'aquesta informació.
-- __:fontawesome-solid-circle-user: Assignació__: permet assignar la incidència a una o més persones del projecte.
+- __:lucide-circle-user: Assignació__: permet assignar la incidència a una o més persones del projecte.
 - __:octicons-tag-24: Etiquetes__: permeten classificar les incidències per a facilitar-ne la gestió.
 - __[:octicons-milestone-24: Fites](#fites)__: permeten agrupar les incidències per a complir un objectiu específic.
-- __:octicons-link-external-16: Referències__: permeten relacionar la incidència amb altres incidències
+- __:lucide-external-link: Referències__: permeten relacionar la incidència amb altres incidències
     o consultar si altres incidències l'han referenciada.
-- __[:material-source-pull: Pull Requests][pr]__: indiquen si la incidència està relacionada amb alguna
+- __[:lucide-git-pull-request: Pull Requests][pr]__: indiquen si la incidència està relacionada amb alguna
     __sol·licitud d'incorporació de canvis__.
 
 [pr]: pull_requests.md
@@ -163,7 +163,7 @@ diferents de les tasques:
 - __Team planning__: vista més detallada de cada tasca, organitzades per estat, prioritat i assignació.
 - __My items__: vista semblant a _Team planning_, però que només mostra les tasques assignades a la persona usuària.
 
-Cada tasca es crea com un __:material-dots-circle: esborrany__ (_draft_), que es pot convertir
+Cada tasca es crea com un __:lucide-circle-dashed: esborrany__ (_draft_), que es pot convertir
 en una __[:octicons-issue-opened-16: incidència](#incidencies)__ del repositori.
 Cada tasca conté la mateixa informació que una incidència, però a més es pot especificar:
 
@@ -176,7 +176,7 @@ Cada tasca conté la mateixa informació que una incidència, però a més es po
 - __Iteració__: iteració a la qual pertany la tasca.
 
 ??? example "Exemple: Tasca"
-    La imatge següent mostra una tasca creada com a __:material-dots-circle: esborrany__ (_draft_)
+    La imatge següent mostra una tasca creada com a __:lucide-circle-dashed: esborrany__ (_draft_)
     en un projecte de GitHub.
 
     ![Exemple de tasca en un projecte de GitHub](./img/projectes/exemple_tasca.png)
@@ -185,7 +185,7 @@ Cada tasca conté la mateixa informació que una incidència, però a més es po
 
 ## :octicons-milestone-24: Fites
 Les [__fites__][milestones] (_Milestones_) són un mecanisme per a agrupar
-[:octicons-issue-opened-16: incidències](#incidencies) i [:material-source-pull: _pull requests_][pr]
+[:octicons-issue-opened-16: incidències](#incidencies) i [:lucide-git-pull-request: _pull requests_][pr]
 dins d'un repositori. S'utilitzen per a __definir objectius específics__ en el desenvolupament del projecte.
 
 [milestones]: https://docs.github.com/es/issues/using-labels-and-milestones-to-track-work/about-milestones
@@ -198,7 +198,7 @@ Cada __fita__ conté la informació següent:
 - __Percentatge de progrés__: es calcula a partir de les incidències obertes i tancades.
 
 Les fites són accessibles amb el botó __:octicons-milestone-24: Milestones__, des de la vista
-__:octicons-issue-opened-16: Issues__ o __:material-source-pull: Pull Requests__ del repositori.
+__:octicons-issue-opened-16: Issues__ o __:lucide-git-pull-request: Pull Requests__ del repositori.
 
 ??? example "Exemple: Fites en aquest repositori"
     En [aquest repositori][curs-git] s'ha creat [una fita][curs-git-milestone] per a agrupar
@@ -210,12 +210,12 @@ __:octicons-issue-opened-16: Issues__ o __:material-source-pull: Pull Requests__
 [curs-git]: https://github.com/joapuiib/curs-git/
 [curs-git-milestone]: https://github.com/joapuiib/curs-git/milestone/1
 
-## :material-tray-arrow-up: Llançaments
+## :lucide-package: Llançaments
 Els [__llançaments__](https://docs.github.com/es/github/administering-a-repository/releasing-projects-on-github/about-releases)
 (_Releases_) són una funcionalitat de GitHub que permet indicar que s'ha publicat una versió del projecte,
 amb informació rellevant sobre els canvis realitzats i les persones que han contribuït.
 
-Els llançaments __sempre estan associats__ a una __[[etiquetes|:octicons-tag-16: etiqueta]]__,
+Els llançaments __sempre estan associats__ a una __[[etiquetes|:lucide-tag: etiqueta]]__,
 que pot existir prèviament o es pot crear en el moment. Encara que són semblants, no s'han de confondre:
 els llançaments són elements de GitHub, mentre que les etiquetes són objectes de Git.
 
@@ -237,7 +237,7 @@ Des de la secció de llançaments es pot crear un llançament nou, que ha d'incl
 - __Etiqueta__: etiqueta associada al llançament.
 - __Fitxers binaris__: fitxers binaris associats al llançament.
 
-!!! info "GitHub permet [__generar automàticament les notes de llançament__](https://docs.github.com/en/repositories/releasing-projects-on-github/automatically-generated-release-notes), amb informació sobre les __[:material-source-pull: pull requests][pr]__ i les persones que han contribuït."
+!!! info "GitHub permet [__generar automàticament les notes de llançament__](https://docs.github.com/en/repositories/releasing-projects-on-github/automatically-generated-release-notes), amb informació sobre les __[:lucide-git-pull-request: pull requests][pr]__ i les persones que han contribuït."
 
 ??? example "Exemple: Creació d'un llançament"
     La imatge següent mostra la creació d'un llançament nou en un repositori de GitHub.

@@ -1,7 +1,7 @@
 ---
 template: document.html
 title: "Exemple: Estratègia de ramificació en un projecte"
-icon: material/file-check-outline
+icon: lucide/file-check
 alias: estrategies-example
 comments: true
 ---

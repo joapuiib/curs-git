@@ -1,14 +1,14 @@
 ---
 template: document.html
 title: "GitHub Education"
-icon: material/book-open-variant
+icon: lucide/book-open
 alias: education
 comments: true
 ---
 *[IDE]: Integrated Development Environment
 *[IA]: Intel·ligència Artificial
 
-[__:fontawesome-solid-graduation-cap: GitHub Education__](https://github.com/education) és una iniciativa
+[__:lucide-graduation-cap: GitHub Education__](https://github.com/education) és una iniciativa
 de GitHub adreçada a la comunitat educativa, que proporciona a l'alumnat i al professorat de centres educatius
 accés gratuït a ferramentes i recursos de pagament.
 
@@ -33,7 +33,7 @@ que inclou una àmplia varietat de ferramentes i serveis gratuïts. Aquests són
     - :simple-phpstorm: __PhpStorm__ (PHP).
 - __Allotjament i dominis__: descomptes en serveis d'allotjament i de dominis.
 
-!!! info "Més informació: [:octicons-link-external-16: GitHub Education Students](https://github.com/education/students) – :simple-github: GitHub"
+!!! info "Més informació: [:lucide-external-link: GitHub Education Students](https://github.com/education/students) – :simple-github: GitHub"
 
 ## Beneficis per al professorat
 El professorat també es pot beneficiar dels serveis de GitHub Education, que inclouen ferramentes
@@ -47,4 +47,4 @@ per a gestionar les classes i els projectes de l'alumnat:
     > La millora d'una organització a GitHub Team es pot sol·licitar en la pàgina
     > [GitHub Global Campus for Teachers](https://education.github.com/globalcampus/teacher).
 
-!!! info "Més informació: [:octicons-link-external-16: GitHub Education Teachers](https://github.com/education/teachers) – :simple-github: GitHub"
+!!! info "Més informació: [:lucide-external-link: GitHub Education Teachers](https://github.com/education/teachers) – :simple-github: GitHub"

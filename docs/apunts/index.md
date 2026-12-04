@@ -13,7 +13,7 @@ Els apunts d'aquest curs estan dividits en els següents blocs:
     - Inicialització d'un repositori.
     - Realització de canvis: `add` i `commit`.
 
-- :material-source-branch:{ .lg .middle } __[[branques-index]]__
+- :lucide-git-branch:{ .lg .middle } __[[branques-index]]__
 
     ---
 
@@ -24,7 +24,7 @@ Els apunts d'aquest curs estan dividits en els següents blocs:
     - Canvi de base: `rebase`.
     - Resolució de conflictes.
 
-- :octicons-repo-16:{ .lg .middle } __[[remots-index]]__
+- :lucide-folder-git-2:{ .lg .middle } __[[remots-index]]__
 
     ---
 
@@ -35,7 +35,7 @@ Els apunts d'aquest curs estan dividits en els següents blocs:
     - Associació entre branques locals i remotes.
     - Publicació i incorporació de canvis.
 
-- :material-tools:{ .lg .middle } __[[avancat-index]]__
+- :lucide-wrench:{ .lg .middle } __[[avancat-index]]__
 
     ---
 
@@ -45,7 +45,7 @@ Els apunts d'aquest curs estan dividits en els següents blocs:
     - Còpia de canvis: `cherry-pick`.
     - Fusió de canvis en un sol _commit_: `squash`.
 
-- :material-sitemap:{ .lg .middle } __[[estrategies-index]]__
+- :lucide-network:{ .lg .middle } __[[estrategies-index]]__
 
     ---
 
@@ -53,7 +53,7 @@ Els apunts d'aquest curs estan dividits en els següents blocs:
     - Branques de propòsit únic.
     - Tècniques d'integració de branques de funcionalitat.
 
-- :octicons-project-16:{ .lg .middle } __[[projectes-index]]__
+- :lucide-kanban:{ .lg .middle } __[[projectes-index]]__
 
     ---
 
@@ -64,7 +64,7 @@ Els apunts d'aquest curs estan dividits en els següents blocs:
     - Forks.
     - Pull Requests.
 
-- :material-school:{ .lg .middle } __[[educativa-index]]__
+- :lucide-school:{ .lg .middle } __[[educativa-index]]__
 
     ---
 
@@ -72,7 +72,7 @@ Els apunts d'aquest curs estan dividits en els següents blocs:
     - Organitzacions i equips a GitHub.
     - Estratègies per a l'ús de Git i GitHub a l'aula.
 
-- :octicons-play-16:{ .lg .middle } __[[actions-index]]__
+- :lucide-circle-play:{ .lg .middle } __[[actions-index]]__
 
     ---
 

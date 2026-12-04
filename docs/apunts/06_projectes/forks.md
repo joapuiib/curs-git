@@ -1,7 +1,7 @@
 ---
 template: document.html
 title: "Forks"
-icon: material/book-open-variant
+icon: lucide/book-open
 alias: forks
 comments: true
 tags:
@@ -15,12 +15,12 @@ tags:
 Entre les ferramentes de col·laboració que ofereixen els serveis d'allotjament de repositoris en línia,
 com :simple-github: GitHub, :simple-gitlab: GitLab o :simple-codeberg: Codeberg, hi ha dues funcionalitats clau:
 
-- __:material-source-fork: Forks__: permeten copiar com a propi un repositori d'una altra persona
+- __:lucide-git-fork: Forks__: permeten copiar com a propi un repositori d'una altra persona
     o organització. En aquesta còpia es poden fer canvis, afegir funcionalitats o corregir errors
     sense afectar el repositori original. El _fork_ queda enllaçat amb el repositori original,
     de manera que es pot mantindre sincronitzat si el repositori original canvia.
 
-- __:material-source-pull: Pull Requests__: permeten sol·licitar la incorporació de canvis d'un repositori
+- __:lucide-git-pull-request: Pull Requests__: permeten sol·licitar la incorporació de canvis d'un repositori
     en un altre. Si una persona ha fet canvis en un _fork_ i vol que s'incorporen al repositori original,
     pot enviar una __pull request__. Les persones propietàries del repositori original la revisaran
     i podran acceptar-la o rebutjar-la.
@@ -28,7 +28,7 @@ com :simple-github: GitHub, :simple-gitlab: GitLab o :simple-codeberg: Codeberg,
 Aquestes dues funcionalitats són essencials per a col·laborar de manera distribuïda en projectes
 de desenvolupament de programari, sobretot en projectes de __:material-open-source-initiative: codi obert__.
 
-## :material-source-fork: Què és un _fork_?
+## :lucide-git-fork: Què és un _fork_?
 Una [__bifurcació__](https://docs.github.com/es/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo)
 (_fork_) és una còpia d'un repositori que passa a pertànyer a una persona o organització com a propi.
 En el teu _fork_ pots fer qualsevol canvi, com ara:
@@ -55,7 +55,7 @@ Estructura de treball amb _forks_ i _pull requests_.
     ![Repositori original de Material for MkDocs](./img/forks/fork_principal.png)
     /// shadow-figure-caption | #figure-fork-principal : [Repositori :simple-materialformkdocs: Material for MkDocs][mkdocs-material].
 
-    Per a poder fer contribucions, s'ha creat un [:material-source-fork: __fork__][mkdocs-material-fork]
+    Per a poder fer contribucions, s'ha creat un [:lucide-git-fork: __fork__][mkdocs-material-fork]
     del repositori original.
 
     ![Repositori de Material for MkDocs bifurcat](./img/forks/fork_forked.png)
@@ -67,7 +67,7 @@ Estructura de treball amb _forks_ i _pull requests_.
 
 ### Creació d'un _fork_
 Per a crear un _fork_ d'un repositori, cal accedir a la pàgina del repositori i fer clic en el botó
-__:material-source-fork: Fork__, que apareix en la part superior dreta.
+__:lucide-git-fork: Fork__, que apareix en la part superior dreta.
 
 ??? example "Exemple: Creació d'un _fork_ de :simple-materialformkdocs: Material for MkDocs"
     La imatge següent mostra el menú de creació d'un _fork_ del repositori :simple-materialformkdocs: Material for MkDocs.
@@ -87,7 +87,7 @@ per a mantindre'l actualitzat amb el botó __:octicons-sync-24: Sync fork__.
     ![Sincronització amb el repositori original](./img/forks/sync.png)
     /// shadow-figure-caption | #figure-sync : Sincronització d'un _fork_ amb el repositori original :simple-materialformkdocs: Material for MkDocs.
 
-!!! docs "Documentació oficial: [:octicons-link-external-16: Syncing a fork](https://docs.github.com/en/pull-requests/how-tos/work-with-forks/syncing-a-fork) – GitHub"
+!!! docs "Documentació oficial: [:lucide-external-link: Syncing a fork](https://docs.github.com/en/pull-requests/how-tos/work-with-forks/syncing-a-fork) – GitHub"
 
 
 ### Sincronització des del repositori local (`upstream`)
@@ -168,9 +168,9 @@ del repositori original, incorporar-los a la branca local i publicar-los en el _
 [git-fetch]: ../03_remots/remots.md#sincronitzacio-entre-repositoris-git-fetch
 
 
-### :octicons-git-pull-request-24: Pull Request
+### :lucide-git-pull-request: Pull Request
 Per a contribuir al repositori original, es pot crear una
-[__sol·licitud d'incorporació de canvis__ o __:octicons-git-pull-request-24: Pull Request__][pr],
+[__sol·licitud d'incorporació de canvis__ o __:lucide-git-pull-request: Pull Request__][pr],
 que es presenta en els apunts següents.
 
 [pr]: pull_requests.md

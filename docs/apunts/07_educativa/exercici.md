@@ -1,7 +1,7 @@
 ---
 template: document.html
 title: "Exercici: Aplicació a l'aula"
-icon: material/pencil-outline
+icon: lucide/pencil
 alias: educativa-exercici
 ---
 

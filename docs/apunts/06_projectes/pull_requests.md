@@ -1,7 +1,7 @@
 ---
 template: document.html
 title: "Pull Requests"
-icon: material/book-open-variant
+icon: lucide/book-open
 alias: pull-requests
 comments: true
 tags:
@@ -11,13 +11,13 @@ tags:
 
 *[PR]: Pull Request
 
-## :material-source-pull: Què és una Pull Request?
+## :lucide-git-pull-request: Què és una Pull Request?
 Una [__sol·licitud d'incorporació de canvis__](https://docs.github.com/es/pull-requests/collaborating-with-pull-requests)
 (_Pull Request_ o PR) és una petició per a incorporar canvis en una branca d'un repositori.
 Les PR es poden utilitzar per a:
 
 - __Integrar branques__: incorporar els canvis d'una branca en una altra dins del mateix repositori.
-- __Integrar bifurcacions__: incorporar els canvis d'una [:material-source-fork: __bifurcació__][fork] (_fork_)
+- __Integrar bifurcacions__: incorporar els canvis d'una [:lucide-git-fork: __bifurcació__][fork] (_fork_)
     en el repositori principal.
 
 [fork]: forks.md
@@ -47,7 +47,7 @@ els canvis proposats per la comunitat.
 
 ### Creació d'una Pull Request
 Per a crear una PR, cal accedir al teu _fork_ o a la teua branca i fer clic en el botó
-__:material-source-pull: Pull Request__. En el procés de creació, cal seleccionar els repositoris
+__:lucide-git-pull-request: Pull Request__. En el procés de creació, cal seleccionar els repositoris
 i les branques associats a la PR:
 
 - __Base repository__: repositori on s'incorporaran els canvis.
@@ -81,7 +81,7 @@ i fer les modificacions necessàries fins que s'accepte. Les PR poden estar en q
 
 - __:octicons-git-pull-request-draft-24:{ .pr-draft } Esborrany (_Draft_)__: creada, però no finalitzada.
 - __:octicons-git-pull-request-24:{ .pr-open } Oberta (_Open_)__: en procés de revisió i a punt per a ser fusionada.
-- __:material-source-merge:{ .pr-merged } Fusionada (_Merged_)__: acceptada i incorporada al repositori.
+- __:octicons-git-merge-24:{ .pr-merged } Fusionada (_Merged_)__: acceptada i incorporada al repositori.
 - __:octicons-git-pull-request-closed-24:{ .pr-closed } Tancada (_Closed_)__: rebutjada o tancada sense incorporar-la.
 
 
@@ -107,7 +107,7 @@ Les incidències es poden enllaçar a una PR de dues maneres:
 
     > On `#10` és el número de la incidència que es vol enllaçar.
 
-!!! docs "Documentació oficial: [:octicons-link-external-16: Linking a pull request to an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue) – :simple-github: GitHub"
+!!! docs "Documentació oficial: [:lucide-external-link: Linking a pull request to an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue) – :simple-github: GitHub"
 
 
 ??? example "Exemple: Incidència enllaçada a una PR"
@@ -179,7 +179,7 @@ de les [[estrategies]], les branques importants (com `main` o `develop`) es pode
 (_Rulesets_).
 
 Per a configurar les regles de protecció de branques, cal accedir a la configuració del repositori,
-__:octicons-gear-16: Settings__, i buscar l'apartat __:material-book-arrow-up-outline: Rules__.
+__:octicons-gear-16: Settings__, i buscar l'apartat __:lucide-book-up: Rules__.
 Aquestes regles permeten definir les condicions per a modificar la branca especificada, com ara:
 
 - __Protecció__: protegir la branca contra la creació, la modificació o l'eliminació.

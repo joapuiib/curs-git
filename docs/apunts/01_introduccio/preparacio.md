@@ -1,7 +1,7 @@
 ---
 template: document.html
 title: "Preparació de l'entorn"
-icon: material/tools
+icon: lucide/wrench
 alias: preparacio
 comments: true
 tags:
@@ -57,9 +57,9 @@ git config --global core.editor <editor>
 ```
 
 ??? tip "Editors de text"
-    === ":material-asterisk: Multiplataforma"
+    === ":lucide-asterisk: Multiplataforma"
         - [:material-microsoft-visual-studio-code: Visual Studio Code](https://code.visualstudio.com/)
-            ([:octicons-link-external-16: How to use Visual Studio Code as default editor for git?](https://stackoverflow.com/questions/30024353/how-to-use-visual-studio-code-as-default-editor-for-git)
+            ([:lucide-external-link: How to use Visual Studio Code as default editor for git?](https://stackoverflow.com/questions/30024353/how-to-use-visual-studio-code-as-default-editor-for-git)
             – :simple-stackoverflow: StackOverflow).
 
         ```bash
@@ -109,7 +109,7 @@ La terminal s'obri des del menú __Terminal__ > __New Terminal__.
 
 !!! tip "En :material-microsoft-windows: Windows, la terminal integrada utilitza :material-powershell: PowerShell per defecte."
     Es pot seleccionar Git Bash des del
-    [:octicons-link-external-16: menú desplegable de la terminal](https://code.visualstudio.com/docs/terminal/basics#_terminal-shells),
+    [:lucide-external-link: menú desplegable de la terminal](https://code.visualstudio.com/docs/terminal/basics#_terminal-shells),
     on també es pot configurar com a opció predeterminada.
 
     ![Menú desplegable de la terminal en Visual Studio Code](img/vscode_terminal.png)
@@ -181,7 +181,7 @@ A continuació, s'explica com configurar el _prompt_ en :simple-linux: Linux o e
 
 4. Reinicia la terminal o executa `source ~/.bashrc` (o el fitxer que hages modificat).
 
-!!! docs "Codi font: [:octicons-link-external-16: `git-prompt.sh`][git-prompt] – :simple-git: Git"
+!!! docs "Codi font: [:lucide-external-link: `git-prompt.sh`][git-prompt] – :simple-git: Git"
 
 [git-prompt]: https://github.com/git/git/blob/master/contrib/completion/git-prompt.sh
 
@@ -199,6 +199,6 @@ A continuació, s'explica com configurar el _prompt_ en :simple-linux: Linux o e
 
 
 ## Recursos addicionals
-- [:octicons-link-external-16: Extensió Git Graph](https://marketplace.visualstudio.com/items?itemName=mhutchie.git-graph) – :material-microsoft-visual-studio: Visual Studio Marketplace
-- [:octicons-link-external-16: What is the shortcut for displaying the GitGraph tab on VS Code?](https://stackoverflow.com/questions/57803207/what-is-the-shortcut-for-displaying-the-gitgraph-tab-on-vs-code) – :simple-stackoverflow: StackOverflow
-- [:octicons-link-external-16: `git-prompt.sh`][git-prompt] – :simple-git: Git
+- [:lucide-external-link: Extensió Git Graph](https://marketplace.visualstudio.com/items?itemName=mhutchie.git-graph) – :material-microsoft-visual-studio: Visual Studio Marketplace
+- [:lucide-external-link: What is the shortcut for displaying the GitGraph tab on VS Code?](https://stackoverflow.com/questions/57803207/what-is-the-shortcut-for-displaying-the-gitgraph-tab-on-vs-code) – :simple-stackoverflow: StackOverflow
+- [:lucide-external-link: `git-prompt.sh`][git-prompt] – :simple-git: Git
