@@ -8,10 +8,9 @@ alias: estrategies-exercici
 ## Objectius
 Aquest exercici permet aplicar una estratègia de ramificació en un projecte. En acabar, has de saber:
 
-- Distingir les diferents estratègies de ramificació.
-- Aplicar les diferents estratègies de ramificació.
-- Identificar els principals avantatges i inconvenients de cada estratègia de ramificació.
-- Identificar i solucionar els problemes associats a cada estratègia de ramificació.
+- Organitzar un repositori amb una branca principal, una de desenvolupament i branques de funcionalitat.
+- Integrar una branca de funcionalitat en un únic _commit_.
+- Resoldre els conflictes que apareixen en integrar diverses branques de funcionalitat.
 
 
 ## Lliurament
@@ -86,11 +85,11 @@ Escriu les ordres en la terminal del navegador. Cada pas es marca automàticamen
 
 4. Crea una branca `develop` a partir de la branca `main`.
 
-    ///> check | branch('develop')
+    ///> check | branch('develop') || branch('dev')
 
 5. Crea les branques de funcionalitat següents:
 
-    ///> check | branches().filter((b) => b.startsWith('feature/pelicules-')).length >= 2 && branches().filter((b) => b.startsWith('feature/series-')).length >= 2
+    ///> check | branches().filter((b) => /^feat(ure)?\/pelicules-/.test(b)).length >= 2 && branches().filter((b) => /^feat(ure)?\/series-/.test(b)).length >= 2
     ///# error | branches().some((b) => /^features?[-_]/.test(b) || b.startsWith('features/')) # Els noms de les branques de funcionalitat han de començar per `feature/`. Reanomena-les amb `git branch -m <nom-actual> <nom-nou>`.
 
     - `feature/pelicules-genere-1`
@@ -100,77 +99,71 @@ Escriu les ordres en la terminal del navegador. Cada pas es marca automàticamen
 
     > Substitueix `genere-N` per un gènere de pel·lícules o sèries que t'agrade.
 
+    !!! docs "Documenta l'estat del repositori amb `git lga` quan hages creat cada branca de funcionalitat."
+
 6. En la branca `feature/pelicules-genere-1`, afig com a mínim dues pel·lícules del gènere
     triat al fitxer `pelicules.txt`, una en cada línia.
 
-    ///> check | branches().filter((b) => b.startsWith('feature/pelicules-') && ahead(b, 'develop') >= 2).length >= 1
-    ///# error | ahead('develop', 'main') > 0 # Has fet _commits_ en la branca `develop`, però en aquest pas només es fan en les branques de funcionalitat. Des de `develop`, elimina'ls amb `git reset --hard main` i fes-los en la branca que toca.
-    ///# error | ahead('main', 'develop') > 0 # Has fet _commits_ en la branca `main`, però en aquest pas només es fan en les branques de funcionalitat. Des de `main`, elimina'ls amb `git reset --hard develop` i fes-los en la branca que toca.
+    ///> check | branches().filter((b) => /^feat(ure)?\/pelicules-/.test(b) && ahead(b, (branch('dev') ? 'dev' : 'develop')) >= 2).length >= 1
+    ///# error | ahead((branch('dev') ? 'dev' : 'develop'), 'main') > 0 # Has fet _commits_ en la branca `develop`, però en aquest pas només es fan en les branques de funcionalitat. Des de `develop`, elimina'ls amb `git reset --hard main` i fes-los en la branca que toca.
+    ///# error | ahead('main', (branch('dev') ? 'dev' : 'develop')) > 0 # Has fet _commits_ en la branca `main`, però en aquest pas només es fan en les branques de funcionalitat. Des de `main`, elimina'ls amb `git reset --hard develop` i fes-los en la branca que toca.
 
     > Cada pel·lícula ha d'estar en un :octicons-git-commit-16: _commit_ diferent.
 
 7. Fes el mateix en la branca `feature/pelicules-genere-2`, amb pel·lícules del seu gènere.
 
-    ///> check | branches().filter((b) => b.startsWith('feature/pelicules-') && ahead(b, 'develop') >= 2).length >= 2
-    ///# error | ahead('develop', 'main') > 0 # Has fet _commits_ en la branca `develop`, però en aquest pas només es fan en les branques de funcionalitat. Des de `develop`, elimina'ls amb `git reset --hard main` i fes-los en la branca que toca.
-    ///# error | ahead('main', 'develop') > 0 # Has fet _commits_ en la branca `main`, però en aquest pas només es fan en les branques de funcionalitat. Des de `main`, elimina'ls amb `git reset --hard develop` i fes-los en la branca que toca.
+    ///> check | branches().filter((b) => /^feat(ure)?\/pelicules-/.test(b) && ahead(b, (branch('dev') ? 'dev' : 'develop')) >= 2).length >= 2
+    ///# error | ahead((branch('dev') ? 'dev' : 'develop'), 'main') > 0 # Has fet _commits_ en la branca `develop`, però en aquest pas només es fan en les branques de funcionalitat. Des de `develop`, elimina'ls amb `git reset --hard main` i fes-los en la branca que toca.
+    ///# error | ahead('main', (branch('dev') ? 'dev' : 'develop')) > 0 # Has fet _commits_ en la branca `main`, però en aquest pas només es fan en les branques de funcionalitat. Des de `main`, elimina'ls amb `git reset --hard develop` i fes-los en la branca que toca.
 
 8. En la branca `feature/series-genere-3`, afig com a mínim dues sèries del gènere triat
     al fitxer `series.txt`, una en cada línia.
 
-    ///> check | branches().filter((b) => b.startsWith('feature/series-') && ahead(b, 'develop') >= 2).length >= 1
-    ///# error | ahead('develop', 'main') > 0 # Has fet _commits_ en la branca `develop`, però en aquest pas només es fan en les branques de funcionalitat. Des de `develop`, elimina'ls amb `git reset --hard main` i fes-los en la branca que toca.
-    ///# error | ahead('main', 'develop') > 0 # Has fet _commits_ en la branca `main`, però en aquest pas només es fan en les branques de funcionalitat. Des de `main`, elimina'ls amb `git reset --hard develop` i fes-los en la branca que toca.
+    ///> check | branches().filter((b) => /^feat(ure)?\/series-/.test(b) && ahead(b, (branch('dev') ? 'dev' : 'develop')) >= 2).length >= 1
+    ///# error | ahead((branch('dev') ? 'dev' : 'develop'), 'main') > 0 # Has fet _commits_ en la branca `develop`, però en aquest pas només es fan en les branques de funcionalitat. Des de `develop`, elimina'ls amb `git reset --hard main` i fes-los en la branca que toca.
+    ///# error | ahead('main', (branch('dev') ? 'dev' : 'develop')) > 0 # Has fet _commits_ en la branca `main`, però en aquest pas només es fan en les branques de funcionalitat. Des de `main`, elimina'ls amb `git reset --hard develop` i fes-los en la branca que toca.
 
     > Cada sèrie ha d'estar en un :octicons-git-commit-16: _commit_ diferent.
 
 9. Fes el mateix en la branca `feature/series-genere-4`, amb sèries del seu gènere.
 
-    ///> check | branches().filter((b) => b.startsWith('feature/series-') && ahead(b, 'develop') >= 2).length >= 2
-    ///# error | ahead('develop', 'main') > 0 # Has fet _commits_ en la branca `develop`, però en aquest pas només es fan en les branques de funcionalitat. Des de `develop`, elimina'ls amb `git reset --hard main` i fes-los en la branca que toca.
-    ///# error | ahead('main', 'develop') > 0 # Has fet _commits_ en la branca `main`, però en aquest pas només es fan en les branques de funcionalitat. Des de `main`, elimina'ls amb `git reset --hard develop` i fes-los en la branca que toca.
+    ///> check | branches().filter((b) => /^feat(ure)?\/series-/.test(b) && ahead(b, (branch('dev') ? 'dev' : 'develop')) >= 2).length >= 2
+    ///# error | ahead((branch('dev') ? 'dev' : 'develop'), 'main') > 0 # Has fet _commits_ en la branca `develop`, però en aquest pas només es fan en les branques de funcionalitat. Des de `develop`, elimina'ls amb `git reset --hard main` i fes-los en la branca que toca.
+    ///# error | ahead('main', (branch('dev') ? 'dev' : 'develop')) > 0 # Has fet _commits_ en la branca `main`, però en aquest pas només es fan en les branques de funcionalitat. Des de `main`, elimina'ls amb `git reset --hard develop` i fes-los en la branca que toca.
 
-    !!! docs "Mostra l'estat del repositori amb `git lga` amb totes les branques de funcionalitat."
+    !!! docs "Documenta l'estat del repositori amb `git lga` abans de començar les integracions i després de cadascuna."
 
 10. Integra la branca `feature/pelicules-genere-1` en `develop` amb la tècnica
     [__`merge --squash --ff-only`__][merge-squash]. Després, elimina la branca.
 
-    ///> check | commits('develop') >= 2 && merges('develop') === 0 && inTree('develop', 'pelicules.txt') && branches().filter((b) => b.startsWith('feature/pelicules-')).length === 1
-    ///# error | merges('develop') > 0 # La branca `develop` té un _commit_ de fusió: integra les branques amb `git merge --squash`, no amb `git merge`. Fes clic en la icona del pas 9 per tornar-hi i repeteix la integració.
-    ///# error | branches().filter((b) => b.startsWith('feature/')).some((b) => includes('develop', b)) # La branca `develop` conté els _commits_ d'una branca de funcionalitat: l'has integrada sense `--squash`. Fes clic en la icona del pas 9 per tornar-hi i repeteix la integració.
+    ///> check | commits((branch('dev') ? 'dev' : 'develop')) >= 2 && merges((branch('dev') ? 'dev' : 'develop')) === 0 && inTree((branch('dev') ? 'dev' : 'develop'), 'pelicules.txt') && branches().filter((b) => /^feat(ure)?\/pelicules-/.test(b)).length === 1
+    ///# error | merges((branch('dev') ? 'dev' : 'develop')) > 0 # La branca `develop` té un _commit_ de fusió: integra les branques amb `git merge --squash`, no amb `git merge`. Fes clic en la icona del pas 9 per tornar-hi i repeteix la integració.
+    ///# error | branches().filter((b) => /^feat(ure)?\//.test(b)).some((b) => includes((branch('dev') ? 'dev' : 'develop'), b)) # La branca `develop` conté els _commits_ d'una branca de funcionalitat: l'has integrada sense `--squash`. Fes clic en la icona del pas 9 per tornar-hi i repeteix la integració.
 
     > El missatge del _commit_ d'integració ha d'indicar la funcionalitat: «Pel·lícules de _gènere_».
 
-    !!! docs "Mostra l'estat del repositori amb `git lga` abans i després d'eliminar la branca."
-
 11. Fes el mateix amb la branca `feature/pelicules-genere-2`.
 
-    ///> check | commits('develop') >= 3 && merges('develop') === 0 && !branches().some((b) => b.startsWith('feature/pelicules-'))
-    ///# error | merges('develop') > 0 # La branca `develop` té un _commit_ de fusió: integra les branques amb `git merge --squash`, no amb `git merge`. Fes clic en la icona del pas 9 per tornar-hi i repeteix la integració.
-    ///# error | branches().filter((b) => b.startsWith('feature/')).some((b) => includes('develop', b)) # La branca `develop` conté els _commits_ d'una branca de funcionalitat: l'has integrada sense `--squash`. Fes clic en la icona del pas 9 per tornar-hi i repeteix la integració.
-
-    !!! docs "Mostra l'estat del repositori amb `git lga` en cada fase de la integració."
+    ///> check | commits((branch('dev') ? 'dev' : 'develop')) >= 3 && merges((branch('dev') ? 'dev' : 'develop')) === 0 && !branches().some((b) => /^feat(ure)?\/pelicules-/.test(b))
+    ///# error | merges((branch('dev') ? 'dev' : 'develop')) > 0 # La branca `develop` té un _commit_ de fusió: integra les branques amb `git merge --squash`, no amb `git merge`. Fes clic en la icona del pas 10 per tornar-hi i repeteix la integració.
+    ///# error | branches().filter((b) => /^feat(ure)?\//.test(b)).some((b) => includes((branch('dev') ? 'dev' : 'develop'), b)) # La branca `develop` conté els _commits_ d'una branca de funcionalitat: l'has integrada sense `--squash`. Fes clic en la icona del pas 10 per tornar-hi i repeteix la integració.
 
 12. Fes el mateix amb la branca `feature/series-genere-3`.
 
-    ///> check | commits('develop') >= 4 && merges('develop') === 0 && inTree('develop', 'series.txt') && branches().filter((b) => b.startsWith('feature/series-')).length === 1
-    ///# error | merges('develop') > 0 # La branca `develop` té un _commit_ de fusió: integra les branques amb `git merge --squash`, no amb `git merge`. Fes clic en la icona del pas 9 per tornar-hi i repeteix la integració.
-    ///# error | branches().filter((b) => b.startsWith('feature/')).some((b) => includes('develop', b)) # La branca `develop` conté els _commits_ d'una branca de funcionalitat: l'has integrada sense `--squash`. Fes clic en la icona del pas 9 per tornar-hi i repeteix la integració.
+    ///> check | commits((branch('dev') ? 'dev' : 'develop')) >= 4 && merges((branch('dev') ? 'dev' : 'develop')) === 0 && inTree((branch('dev') ? 'dev' : 'develop'), 'series.txt') && branches().filter((b) => /^feat(ure)?\/series-/.test(b)).length === 1
+    ///# error | merges((branch('dev') ? 'dev' : 'develop')) > 0 # La branca `develop` té un _commit_ de fusió: integra les branques amb `git merge --squash`, no amb `git merge`. Fes clic en la icona del pas 11 per tornar-hi i repeteix la integració.
+    ///# error | branches().filter((b) => /^feat(ure)?\//.test(b)).some((b) => includes((branch('dev') ? 'dev' : 'develop'), b)) # La branca `develop` conté els _commits_ d'una branca de funcionalitat: l'has integrada sense `--squash`. Fes clic en la icona del pas 11 per tornar-hi i repeteix la integració.
 
 13. Fes el mateix amb la branca `feature/series-genere-4`.
 
-    ///> check | commits('develop') >= 5 && merges('develop') === 0 && !branches().some((b) => b.startsWith('feature/'))
-    ///# error | merges('develop') > 0 # La branca `develop` té un _commit_ de fusió: integra les branques amb `git merge --squash`, no amb `git merge`. Fes clic en la icona del pas 9 per tornar-hi i repeteix la integració.
-    ///# error | branches().filter((b) => b.startsWith('feature/')).some((b) => includes('develop', b)) # La branca `develop` conté els _commits_ d'una branca de funcionalitat: l'has integrada sense `--squash`. Fes clic en la icona del pas 9 per tornar-hi i repeteix la integració.
-
-    !!! docs "Mostra l'estat del repositori amb `git lga` quan hages integrat totes les branques."
+    ///> check | commits((branch('dev') ? 'dev' : 'develop')) >= 5 && merges((branch('dev') ? 'dev' : 'develop')) === 0 && !branches().some((b) => /^feat(ure)?\//.test(b))
+    ///# error | merges((branch('dev') ? 'dev' : 'develop')) > 0 # La branca `develop` té un _commit_ de fusió: integra les branques amb `git merge --squash`, no amb `git merge`. Fes clic en la icona del pas 12 per tornar-hi i repeteix la integració.
+    ///# error | branches().filter((b) => /^feat(ure)?\//.test(b)).some((b) => includes((branch('dev') ? 'dev' : 'develop'), b)) # La branca `develop` conté els _commits_ d'una branca de funcionalitat: l'has integrada sense `--squash`. Fes clic en la icona del pas 12 per tornar-hi i repeteix la integració.
 
 14. Publica els canvis en la branca principal `main`.
 
-    ///> check | same('main', 'develop') && commits('main') >= 5
+    ///> check | same('main', (branch('dev') ? 'dev' : 'develop')) && commits('main') >= 5
     ///# error | isMerge('main') # Has publicat els canvis amb un _commit_ de fusió, però ha de ser una fusió directa. Desfés-la amb `git reset --hard HEAD~1` i fusiona amb `git merge --ff-only develop`.
-
-    !!! docs "Mostra l'estat del repositori amb `git lga`."
 
 ## Estat final
 En acabar l'exercici, l'històric del repositori ha de tindre una estructura semblant a aquesta:
