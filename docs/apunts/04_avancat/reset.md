@@ -1,7 +1,7 @@
 ---
 template: document.html
 title: "Reset"
-icon: material/book-open-variant
+icon: lucide/book-open
 alias: reset
 comments: true
 tags:
@@ -67,7 +67,7 @@ git reset [--soft | --mixed | --hard | --keep] <ref>
     Per defecte, `--mixed`.
 - `<ref>`: referència a la qual es mou la branca. Pot ser l'identificador d'un _commit_, una branca o una etiqueta.
 
-!!! docs "Documentació oficial: [:octicons-link-external-16: `git reset`](https://git-scm.com/docs/git-reset) – :simple-git: Git"
+!!! docs "Documentació oficial: [:lucide-external-link: `git reset`](https://git-scm.com/docs/git-reset) – :simple-git: Git"
 
 
 ## Soft
@@ -154,5 +154,5 @@ git reset --keep <ref>
 
 
 ## Bibliografia
-- [:octicons-link-external-16: What's the difference between git reset --mixed, --soft, and --hard?](https://stackoverflow.com/questions/3528245/whats-the-difference-between-git-reset-mixed-soft-and-hard) – :simple-stackoverflow: StackOverflow
-- [:octicons-link-external-16: `git reset`](https://git-scm.com/docs/git-reset) – :simple-git: Git
+- [:lucide-external-link: What's the difference between git reset --mixed, --soft, and --hard?](https://stackoverflow.com/questions/3528245/whats-the-difference-between-git-reset-mixed-soft-and-hard) – :simple-stackoverflow: StackOverflow
+- [:lucide-external-link: `git reset`](https://git-scm.com/docs/git-reset) – :simple-git: Git

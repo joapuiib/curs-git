@@ -1,7 +1,7 @@
 ---
 template: document.html
 title: "Remots: Resum d'ordres"
-icon: material/file-eye
+icon: lucide/file-search
 alias: remots-resum
 comments: true
 ---
@@ -76,7 +76,7 @@ Aquestes claus de configuració modifiquen el comportament per defecte de les or
     rebase = true
 ```
 
-!!! docs "Documentació oficial: [:octicons-link-external-16: `git config`](https://git-scm.com/docs/git-config) – :simple-git: Git"
+!!! docs "Documentació oficial: [:lucide-external-link: `git config`](https://git-scm.com/docs/git-config) – :simple-git: Git"
 
 
 ## Flux de treball amb branques remotes

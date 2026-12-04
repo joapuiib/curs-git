@@ -1,7 +1,7 @@
 ---
 template: document.html
 title: "Proposta d'ús de les organitzacions en l'àmbit educatiu"
-icon: material/lightbulb-on
+icon: lucide/lightbulb
 alias: proposta-treball
 comments: true
 ---
@@ -65,7 +65,7 @@ de manera individual. Els passos per a preparar l'organització són:
     ??? tip "Perfil de l'organització"
         Pots afegir el repositori públic `.github` i configurar el fitxer `profile/README.md`
         per a definir el perfil de l'organització
-        ([:octicons-link-external-16: Adding a public organization profile README](https://docs.github.com/en/organizations/collaborating-with-groups-in-organizations/customizing-your-organizations-profile#adding-a-public-organization-profile-readme)
+        ([:lucide-external-link: Adding a public organization profile README](https://docs.github.com/en/organizations/collaborating-with-groups-in-organizations/customizing-your-organizations-profile#adding-a-public-organization-profile-readme)
         – :simple-github: GitHub Docs).
 
     ??? picture "Organització `fpmislata-dams2-psp` a GitHub"
@@ -128,7 +128,7 @@ Els passos per a preparar l'organització són:
     ??? tip "Perfil de l'organització"
         Pots afegir el repositori públic `.github` i configurar el fitxer `profile/README.md`
         per a definir el perfil de l'organització
-        ([:octicons-link-external-16: Adding a public organization profile README](https://docs.github.com/en/organizations/collaborating-with-groups-in-organizations/customizing-your-organizations-profile#adding-a-public-organization-profile-readme)
+        ([:lucide-external-link: Adding a public organization profile README](https://docs.github.com/en/organizations/collaborating-with-groups-in-organizations/customizing-your-organizations-profile#adding-a-public-organization-profile-readme)
         – :simple-github: GitHub Docs).
 
     ??? picture "Organització `fpmislata-daw1-projecte` a GitHub"
@@ -217,18 +217,18 @@ que s'aplique a l'aula, com ara metodologies àgils com __Scrum__ o __Kanban__.
     Cada __:octicons-people-16: equip__ gestiona les tasques amb un __:octicons-table-16: projecte__,
     enllaçat a un __:octicons-repo-locked-16: repositori privat__. Se segueix l'__estratègia de ramificació__ següent:
 
-    - __Branques principals__: s'utilitzen les branques :octicons-git-branch-16: `develop` i `main`.
-    - __Branques de funcionalitat__: s'utilitza una branca :octicons-git-branch-16: `feature` per a cada tasca.
-    - __:octicons-git-pull-request-16: Pull Requests__: s'utilitzen per a incorporar
-        les branques :octicons-git-branch-16: `feature` en la branca `develop`. En cada PR:
+    - __Branques principals__: s'utilitzen les branques :lucide-git-branch: `develop` i `main`.
+    - __Branques de funcionalitat__: s'utilitza una branca :lucide-git-branch: `feature` per a cada tasca.
+    - __:lucide-git-pull-request: Pull Requests__: s'utilitzen per a incorporar
+        les branques :lucide-git-branch: `feature` en la branca `develop`. En cada PR:
 
         - S'enllacen les __:octicons-issue-opened-16: incidències__ relacionades.
-        - S'habiliten les __:octicons-eye-16: revisions__ per part de la resta de l'equip.
+        - S'habiliten les __:lucide-eye: revisions__ per part de la resta de l'equip.
         - Es configuren __:octicons-play-16: Actions__ per a executar les proves automàticament
-            abans de tancar la :octicons-git-pull-request-16: _Pull Request_.
-        - S'utilitza `merge --squash` per a fusionar les :octicons-git-pull-request-16: _Pull Requests_.
+            abans de tancar la :lucide-git-pull-request: _Pull Request_.
+        - S'utilitza `merge --squash` per a fusionar les :lucide-git-pull-request: _Pull Requests_.
 
-    > Pots trobar més informació en [:fontawesome-solid-people-group: Projecte Intermodular DAW1](https://fpmislata-daw1-projecte.github.io/projecte-daw1/) – CIPFP Mislata.
+    > Pots trobar més informació en [:lucide-users: Projecte Intermodular DAW1](https://fpmislata-daw1-projecte.github.io/projecte-daw1/) – CIPFP Mislata.
 
 
 ### Lliurament de tasques
@@ -238,8 +238,8 @@ el contingut en qualsevol moment, fins i tot després del termini de lliurament 
 Per tant, és important establir un __mecanisme de lliurament de tasques__ que permeta revisar
 el __treball que l'alumnat ha lliurat, independentment que l'haja modificat després__.
 
-L'opció més senzilla és crear una __:octicons-tag-16: etiqueta__ o un
-__:material-tray-arrow-up: llançament__ (_release_) que identifique el __:octicons-git-commit-16: *commit*__
+L'opció més senzilla és crear una __:lucide-tag: etiqueta__ o un
+__:lucide-package: llançament__ (_release_) que identifique el __:lucide-git-commit-horizontal: *commit*__
 on es troba la versió del treball que es vol lliurar.
 
 ??? picture "Etiquetes amb els lliuraments"
@@ -249,7 +249,7 @@ on es troba la versió del treball que es vol lliurar.
 Així, el professorat pot accedir al repositori privat de l'alumne o alumna i situar-se en aquesta versió
 per a revisar el treball lliurat.
 
-!!! tip "Es recomana utilitzar __una :octicons-tag-16: etiqueta anotada__ per a poder comprovar la data en què s'ha creat."
+!!! tip "Es recomana utilitzar __una :lucide-tag: etiqueta anotada__ per a poder comprovar la data en què s'ha creat."
 
 Un altre aspecte que cal tindre en compte és que, si es delega en l'alumnat la creació dels repositoris
 privats, l'alumnat els pot esborrar i perdre tot el treball, la qual cosa dificultaria la revisió
@@ -286,7 +286,7 @@ Aquesta ferramenta permet fer les accions següents de manera massiva:
 - __Repositoris__: crear, eliminar, clonar i actualitzar (`pull`) repositoris.
 - __Incidències__: crear incidències en els repositoris.
 
-!!! docs "Documentació: [:octicons-link-external-16: GitHub Organization Tools][ghot-docs] – `ghot`"
+!!! docs "Documentació: [:lucide-external-link: GitHub Organization Tools][ghot-docs] – `ghot`"
 
 !!! warning "`ghot` és una ferramenta en __estat experimental__. Et recomane executar primer les ordres amb l'opció `--dry` per a comprovar que tot funciona correctament."
     A més, si trobes algun error o tens alguna proposta de millora, pots indicar-ho en la secció

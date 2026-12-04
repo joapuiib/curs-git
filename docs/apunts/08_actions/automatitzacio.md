@@ -1,7 +1,7 @@
 ---
 template: document.html
 title: "Fluxos de treball automatitzats en CI/CD"
-icon: material/book-open-variant
+icon: lucide/book-open
 alias: actions
 tags:
     - GitHub Actions
@@ -104,7 +104,7 @@ automatitzats. Alguns dels més habituals són:
 ## :octicons-play-24: GitHub Actions
 [__:octicons-play-24: GitHub Actions__](https://github.com/features/actions) és una funcionalitat
 de :simple-github: GitHub que permet crear fluxos de treball sobre un repositori.
-Es gestionen des de l'apartat __:material-arrow-right-drop-circle-outline: Actions__, on es poden consultar
+Es gestionen des de l'apartat __:lucide-circle-play: Actions__, on es poden consultar
 les tasques d'automatització configurades i les seues execucions.
 
 !!! important "Cada projecte té característiques i necessitats pròpies; per tant, cal adaptar els processos a la naturalesa del projecte."
@@ -116,9 +116,9 @@ les tasques d'automatització configurades i les seues execucions.
 Les tasques d'automatització es defineixen en fitxers de configuració `YAML`,
 que s'han de situar dins del directori `.github/workflows/`.
 
-!!! docs "Documentació oficial: [:octicons-link-external-16: Quickstart for GitHub Actions](https://docs.github.com/en/actions/writing-workflows/quickstart) – :simple-github: GitHub"
+!!! docs "Documentació oficial: [:lucide-external-link: Quickstart for GitHub Actions](https://docs.github.com/en/actions/writing-workflows/quickstart) – :simple-github: GitHub"
 
-!!! example "Repositori d'exemple: [:octicons-link-external-16: `exemple-actions`](https://github.com/cursgit/exemple-actions)"
+!!! example "Repositori d'exemple: [:lucide-external-link: `exemple-actions`](https://github.com/cursgit/exemple-actions)"
 
 {% raw %}
 ```yaml title=".github/workflows/demo.yml"
@@ -180,7 +180,7 @@ on:
       - main
 ```
 
-!!! docs "Documentació oficial: [:octicons-link-external-16: Events that trigger workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows) – :simple-github: GitHub"
+!!! docs "Documentació oficial: [:lucide-external-link: Events that trigger workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows) – :simple-github: GitHub"
 
 En la secció :octicons-play-24: Actions es poden consultar les execucions de les tasques d'automatització
 definides en el repositori.
@@ -194,10 +194,10 @@ on:
 ```
 
 Així, l'automatització es pot llançar manualment des de la secció
-:material-arrow-right-drop-circle-outline: Actions.
+:lucide-circle-play: Actions.
 
 ![Execució manual d'una automatització](img/cicd/workflow-dispatch.png)
-/// shadow-figure-caption | #figure-workflow-dispatch : Execució manual d'una automatització des de :material-arrow-right-drop-circle-outline: Actions.
+/// shadow-figure-caption | #figure-workflow-dispatch : Execució manual d'una automatització des de :lucide-circle-play: Actions.
 
 Per a provar una tasca d'automatització localment sense haver de publicar canvis en el repositori,
 es poden utilitzar ferramentes com [__`act`__](https://nektosact.com/). Aquesta ferramenta utilitza
@@ -304,7 +304,7 @@ steps:
 {% endraw %}
 
 
-!!! docs "Documentació oficial: [:octicons-link-external-16: Using secrets in GitHub Actions](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets) – :simple-github: GitHub"
+!!! docs "Documentació oficial: [:lucide-external-link: Using secrets in GitHub Actions](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets) – :simple-github: GitHub"
 
 !!! example "Exemple: [[actions-exemples#creacio-duna-imatge-de-docker]]"
 
@@ -317,7 +317,7 @@ estàtics[^1] directament des d'un repositori de GitHub.
 !!! info "Amb un compte gratuït de :simple-github: GitHub, només es pot configurar GitHub Pages en repositoris públics."
     En els repositoris privats, [cal un compte de pagament](https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages).
     No obstant això, GitHub proporciona llicències gratuïtes per a l'alumnat i el professorat
-    a través de [:fontawesome-solid-graduation-cap: GitHub Education](https://education.github.com/).
+    a través de [:lucide-graduation-cap: GitHub Education](https://education.github.com/).
 
 Aquest servei és útil per a publicar:
 
@@ -339,15 +339,15 @@ dins de l'apartat __:octicons-browser-24: Pages__.
 
 GitHub Pages es pot configurar per a publicar el lloc web de dues maneres diferents:
 
-- :octicons-thumbsup-16:{ .text-success title="Opció recomanada" } __Automatització__:
+- :lucide-thumbs-up:{ .text-success title="Opció recomanada" } __Automatització__:
     un flux de treball construeix, carrega i desplega els continguts del lloc web.
 
 - __Contingut d'una branca__: es publica el contingut d'una branca i d'un directori concrets del repositori.
     Es pot triar qualsevol branca, però només els directoris `/` (arrel del repositori) o `/docs`.
 
 !!! docs "Documentació oficial de :simple-github: GitHub"
-    - [:octicons-link-external-16: Publishing from a branch - Configuring a publishing source for your GitHub Pages site](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-from-a-branch)
-    - [:octicons-link-external-16: Publishing with a custom GitHub Actions workflow - Configuring a publishing source for your GitHub Pages site](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-with-a-custom-github-actions-workflow)
+    - [:lucide-external-link: Publishing from a branch - Configuring a publishing source for your GitHub Pages site](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-from-a-branch)
+    - [:lucide-external-link: Publishing with a custom GitHub Actions workflow - Configuring a publishing source for your GitHub Pages site](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-with-a-custom-github-actions-workflow)
 
 [^1]: Un lloc web estàtic és un lloc web que no necessita un servidor que genere les pàgines HTML,
     sinó que les pàgines ja estan generades i se serveixen directament.
@@ -355,4 +355,4 @@ GitHub Pages es pot configurar per a publicar el lloc web de dues maneres difere
 !!! example "Exemple: [[actions-exemples#publicacio-dun-lloc-web-estatic-generat-amb-properdocs-a-github-pages]]"
 
 ## Bibliografia
-- [:octicons-link-external-16: What is CI/CD](https://about.gitlab.com/topics/ci-cd/) – :simple-gitlab: GitLab
+- [:lucide-external-link: What is CI/CD](https://about.gitlab.com/topics/ci-cd/) – :simple-gitlab: GitLab

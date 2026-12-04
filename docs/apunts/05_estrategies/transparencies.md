@@ -1,7 +1,7 @@
 ---
 template: slides.html
 title: "Transparències: Estratègies de ramificació"
-icon: material/presentation
+icon: lucide/presentation
 alias: estrategies-slides
 ---
 

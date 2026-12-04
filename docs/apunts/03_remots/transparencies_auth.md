@@ -1,7 +1,7 @@
 ---
 template: slides.html
 title: "Transparències: Mètodes d'autenticació a GitHub"
-icon: material/presentation
+icon: lucide/presentation
 alias: auth-slides
 ---
 
