@@ -74,10 +74,14 @@ Escriu les ordres en la terminal del navegador. Cada pas es marca automàticamen
 
     ///> check | github.repo()
 
-!!! tip "En el simulador, GitHub també és simulat i no cal crear cap compte:"
+!!! warning "En el simulador, GitHub també és simulat i no cal crear cap compte:"
     - Crea el repositori remot amb `gh repo create bloc3_exercici`. La seua URL és
         `https://github.com/alumne/bloc3_exercici.git`.
     - Consulta els fitxers i les branques del repositori remot amb `gh repo view bloc3_exercici`.
+
+    Per tant, si fas l'exercici en el simulador, no configures l'autenticació real amb GitHub.
+    Per a treballar amb repositoris remots des del teu ordinador, l'hauràs de configurar
+    igualment (vegeu [[auth]]).
 
 ### Creació del repositori local
 
