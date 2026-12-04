@@ -30,7 +30,7 @@ més avant, quan siga necessari.
     --8<-- "docs/files/avancat/stdout/stash/setup_stash.txt"
     ```
 
-    !!! danger "Crea el nou repositori __en una carpeta independent__ per evitar problemes amb els exemples i exercicis anteriors."
+    !!! danger "Crea el repositori __en una carpeta independent__ per evitar problemes amb els altres exemples i exercicis."
 
 ??? question "Per què és útil `git stash`?"
     Suposa que treballes en la branca principal `main` i has fet canvis en el fitxer `README.md`.

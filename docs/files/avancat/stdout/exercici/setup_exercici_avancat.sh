@@ -1,15 +1,15 @@
 #!/bin/bash
 
 # Elimina el repositori si existeix
-if [ -d ~/git_avancat_exericici ]; then
-    rm -rf ~/git_avancat_exericici
+if [ -d ~/git_avancat_exercici ]; then
+    rm -rf ~/git_avancat_exercici
 fi
 
-mkdir -p ~/git_avancat_exericici
-cd ~/git_avancat_exericici
+mkdir -p ~/git_avancat_exercici
+cd ~/git_avancat_exercici
 git init
 git branch -m main
-echo "# Exerici Git avançat" > README.md
+echo "# Exercici Git avançat" > README.md
 git add README.md
 git commit -m "Commit inicial"
 git branch canvis

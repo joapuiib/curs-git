@@ -1,0 +1,19 @@
+jpuigcerver@fp:~/git_avancat_exercici (main) $ git show --no-patch GitAvançat
+tag GitAvançat
+Tagger: Joan Puigcerver <j.puigcerveribanez@edu.gva.es>
+Date:   Fri Dec 4 16:34:17 2026 +0100
+
+Estat final després de l'exercici de Git avançat
+
+commit 17bd289d9cb217b58b82004b8d71803d3d1d5f08
+Author: Joan Puigcerver <j.puigcerveribanez@edu.gva.es>
+Date:   Fri Dec 4 16:34:17 2026 +0100
+
+    Revert "Canvi D"
+    
+    This reverts commit a373f44bede96cb833e835e078331ffb4954710c.
+jpuigcerver@fp:~/git_avancat_exercici (main) $ git lga
+* 17bd289 - (0 seconds ago) Revert "Canvi D" - Joan Puigcerver (HEAD -> main, tag: GitAvançat)
+* a373f44 - (0 seconds ago) Canvi D - Joan Puigcerver
+* 6cf8c82 - (0 seconds ago) Canvis A, B i C - Joan Puigcerver
+* bc5a38f - (1 second ago) Commit inicial - Joan Puigcerver

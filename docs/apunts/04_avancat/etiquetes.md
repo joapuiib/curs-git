@@ -42,7 +42,7 @@ Hi ha dos tipus d'etiquetes:
     --8<-- "docs/files/avancat/stdout/etiquetes/setup_tags.txt"
     ```
 
-    !!! danger "Crea el nou repositori __en una carpeta independent__ per evitar problemes amb els exemples i exercicis anteriors."
+    !!! danger "Crea el repositori __en una carpeta independent__ per evitar problemes amb els altres exemples i exercicis."
 
 
 ### Numeració de versions

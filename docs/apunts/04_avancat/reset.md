@@ -54,7 +54,7 @@ els _commits_ __Canvi B__ i __Canvi C__ s'esborraran perquè han perdut totes le
     --8<-- "docs/files/avancat/stdout/reset/setup_reset.txt"
     ```
 
-    !!! danger "Crea el nou repositori __en una carpeta independent__ per evitar problemes amb els exemples i exercicis anteriors."
+    !!! danger "Crea el repositori __en una carpeta independent__ per evitar problemes amb els altres exemples i exercicis."
 
 ## Sintaxi general
 L'ordre `git reset` mou la referència de la branca actual, on es troba el `HEAD`. La sintaxi és:

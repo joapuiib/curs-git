@@ -1,0 +1,4 @@
+jpuigcerver@fp:~/git_avancat_exercici (main) $ git lga
+* a373f44 - (0 seconds ago) Canvi D - Joan Puigcerver (HEAD -> main)
+* 6cf8c82 - (0 seconds ago) Canvis A, B i C - Joan Puigcerver
+* bc5a38f - (1 second ago) Commit inicial - Joan Puigcerver

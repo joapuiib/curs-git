@@ -38,7 +38,7 @@ git cherry-pick <ref>
     --8<-- "docs/files/avancat/stdout/cherrypick/setup_cherrypick.txt"
     ```
 
-    !!! danger "Crea el nou repositori __en una carpeta independent__ per evitar problemes amb els exemples i exercicis anteriors."
+    !!! danger "Crea el repositori __en una carpeta independent__ per evitar problemes amb els altres exemples i exercicis."
 
 ??? example "Exemple: `git cherry-pick`"
     S'ha creat per error el _commit_ __Menjar: pa__ en la branca `begudes`, en lloc de la branca `menjar`.

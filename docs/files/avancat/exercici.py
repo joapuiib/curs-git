@@ -12,7 +12,7 @@ from command_executor import CommandExecutor
 x = CommandExecutor(user='jpuigcerver', host='fp', verbose=False, script_path=__file__)
 
 def remove_repositori_if_exists():
-    x.run('rm -rf ~/git_avancat_exericici')
+    x.run('rm -rf ~/git_avancat_exercici')
 
 def init_repositori():
     x.run('mkdir -p stdout/exercici')
@@ -23,19 +23,19 @@ def init_repositori():
 
     # remove directory if exists bash script
     x.log_bash('# Elimina el repositori si existeix')
-    x.log_bash('if [ -d ~/git_avancat_exericici ]; then')
-    x.log_bash('    rm -rf ~/git_avancat_exericici')
+    x.log_bash('if [ -d ~/git_avancat_exercici ]; then')
+    x.log_bash('    rm -rf ~/git_avancat_exercici')
     x.log_bash('fi')
     x.log_bash('')
 
     print('==================== INICIAL ========================')
     x.run('cd')
-    x.x('mkdir -p ~/git_avancat_exericici')
-    x.x('cd ~/git_avancat_exericici')
+    x.x('mkdir -p ~/git_avancat_exercici')
+    x.x('cd ~/git_avancat_exercici')
     x.x('git init')
     x.run('git config user.email "j.puigcerveribanez@edu.gva.es"')
     x.x('git branch -m main')
-    x.x('echo "# Exerici Git avançat" > README.md')
+    x.x('echo "# Exercici Git avançat" > README.md')
     x.x('git add README.md')
     x.x('git commit -m "Commit inicial"')
     x.x('git branch canvis')
@@ -149,17 +149,40 @@ def squash():
     x.x('git checkout main')
     x.x('git merge --squash canvis')
     x.x('git commit -m "Canvis A, B i C"')
-    x.x('git tag -a GitAvançat -m "Estat final després de l\'exercici de Git avançat"')
 
-    x.run('git checkout main')
     x.log_file('stdout/exercici/estructura_squash.txt')
-    x.x('git show GitAvançat')
     x.x('git lga')
 
     x.log_file(None)
     x.x('git branch -D canvis')
 
     x.log_file('stdout/exercici/estructura_squash_eliminar_branques.txt')
+    x.x('git lga')
+
+def revert():
+    x.log_file(None)
+
+    print('==================== REVERT ========================')
+    x.x('echo "- Canvi D" >> README.md')
+    x.x('git commit -a -m "Canvi D"')
+
+    x.log_file('stdout/exercici/estructura_canvi_d.txt')
+    x.x('git lga')
+
+    x.log_file(None)
+    x.x('git revert --no-edit HEAD')
+
+    x.log_file('stdout/exercici/estructura_revert.txt')
+    x.x('git lga')
+
+def tag():
+    x.log_file(None)
+
+    print('==================== TAG ========================')
+    x.x('git tag -a GitAvançat -m "Estat final després de l\'exercici de Git avançat"')
+
+    x.log_file('stdout/exercici/estructura_final.txt')
+    x.x('git show --no-patch GitAvançat')
     x.x('git lga')
 
 
@@ -180,3 +203,5 @@ reset()
 amend()
 cherry_pick()
 squash()
+revert()
+tag()

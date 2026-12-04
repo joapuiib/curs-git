@@ -52,7 +52,7 @@ que permeten l'accés d'altres persones i la col·laboració en el desenvolupame
     --8<-- "docs/files/remots/stdout/remots/README.txt"
     ```
 
-    !!! danger "Crea el nou repositori __en una carpeta independent__ per evitar problemes amb els exemples i exercicis anteriors."
+    !!! danger "Crea el repositori __en una carpeta independent__ per evitar problemes amb els altres exemples i exercicis."
 
 
 ## Què és un repositori remot?
