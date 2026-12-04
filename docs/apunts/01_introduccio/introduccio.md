@@ -1,7 +1,7 @@
 ---
 template: document.html
 title: "Introducció a Git"
-icon: material/book-open-variant
+icon: lucide/book-open
 alias: introduccio
 comments: true
 tags:
@@ -65,7 +65,7 @@ git init [<directory>]
 Aquesta ordre crea un directori ocult anomenat `.git`, que conté tota la informació
 relativa al __Repositori local__.
 
-!!! docs "Documentació oficial: [:octicons-link-external-16: `git init`](https://git-scm.com/docs/git-init) – :simple-git: Git"
+!!! docs "Documentació oficial: [:lucide-external-link: `git init`](https://git-scm.com/docs/git-init) – :simple-git: Git"
 
 !!! warning "Tingues en compte els aspectes següents a l'hora d'inicialitzar un repositori amb `git init`:"
     - No cal inicialitzar el repositori cada vegada que vulgues treballar.
@@ -79,7 +79,7 @@ relativa al __Repositori local__.
         que ja es troba dins d'un altre repositori.
 
 [^1]: Aquests repositoris es coneixen com a
-    [:octicons-link-external-16: submòduls](https://git-scm.com/book/en/v2/Git-Tools-Submodules)
+    [:lucide-external-link: submòduls](https://git-scm.com/book/en/v2/Git-Tools-Submodules)
     i queden fora de l'abast d'aquest curs.
 
 !!! info "Si no s'ha configurat d'una altra manera, Git anomena `master` la branca principal."
@@ -93,7 +93,7 @@ relativa al __Repositori local__.
     git config --global init.defaultBranch main
     ```
 
-[^2]: [:octicons-link-external-16: Regarding Git and Branch Naming](https://sfconservancy.org/news/2020/jun/23/gitbranchname/)
+[^2]: [:lucide-external-link: Regarding Git and Branch Naming](https://sfconservancy.org/news/2020/jun/23/gitbranchname/)
     – Software Freedom Conservancy
 
 
@@ -223,7 +223,7 @@ un fitxer `README.md` amb el contingut següent.
 Estem aprenent a utilitzar Git!
 ```
 
-=== ":octicons-terminal-24: Terminal"
+=== ":lucide-square-terminal: Terminal"
     ```shellconsole
     jpuigcerver@fp:~/git_introduccio (main) $ echo "# 01 - Introducció a Git" > README.md
     jpuigcerver@fp:~/git_introduccio (main) $ echo "Estem aprenent a utilitzar Git!" >> README.md
@@ -267,7 +267,7 @@ git add [--all] <path>
 - `[--all]`: (opcional) afegeix a l'_Àrea de preparació_ tots els fitxers modificats i eliminats.
 - `<path>`: ruta del fitxer o directori que es vol afegir a l'_Àrea de preparació_.
 
-!!! docs "Documentació oficial: [:octicons-link-external-16: `git add`](https://git-scm.com/docs/git-add) – :simple-git: Git"
+!!! docs "Documentació oficial: [:lucide-external-link: `git add`](https://git-scm.com/docs/git-add) – :simple-git: Git"
 
 ```shellconsole
 jpuigcerver@fp:~/git_introduccio (main) $ git add README.md
@@ -300,7 +300,7 @@ git commit [-a] [-m "<message>"]
     sense necessitat d'utilitzar `git add`.
 - `[-m "<message>"]`: (opcional) missatge que descriu el canvi realitzat en el _commit_.
 
-!!! docs "Documentació oficial: [:octicons-link-external-16: `git commit`](https://git-scm.com/docs/git-commit) – :simple-git: Git"
+!!! docs "Documentació oficial: [:lucide-external-link: `git commit`](https://git-scm.com/docs/git-commit) – :simple-git: Git"
 
 !!! warning annotate "Si no s'especifica el missatge amb `-m`, s'obri l'editor per defecte(1) per a escriure el missatge del _commit_."
 
@@ -400,7 +400,7 @@ git diff [--staged] [<path>]
 - `[<path>]`: (opcional) fitxer o directori del qual es volen comparar les diferències.
     Si no s'indica, es mostren totes les diferències.
 
-!!! docs "Documentació oficial: [:octicons-link-external-16: `git diff`](https://git-scm.com/docs/git-diff) – :simple-git: Git"
+!!! docs "Documentació oficial: [:lucide-external-link: `git diff`](https://git-scm.com/docs/git-diff) – :simple-git: Git"
 
 ![Resum de git diff](img/resum_diff.light.png#only-light)
 ![Resum de git diff](img/resum_diff.dark.png#only-dark)
@@ -507,7 +507,7 @@ git restore [--staged] <path>
 
 La [@figure-flux-treball] resumeix el comportament de `git restore`.
 
-!!! docs "Documentació oficial: [:octicons-link-external-16: `git restore`](https://git-scm.com/docs/git-restore) – :simple-git: Git"
+!!! docs "Documentació oficial: [:lucide-external-link: `git restore`](https://git-scm.com/docs/git-restore) – :simple-git: Git"
 
 !!! danger "L'ordre `git restore` descarta els canvis del __Directori de treball__ sense possibilitat de recuperar-los."
 
@@ -586,7 +586,7 @@ git log [<options>]
 
 - `[<options>]`: (opcional) opcions per a personalitzar quins _commits_ es mostren i com.
 
-!!! docs "Documentació oficial: [:octicons-link-external-16: `git log`](https://git-scm.com/docs/git-log) – :simple-git: Git"
+!!! docs "Documentació oficial: [:lucide-external-link: `git log`](https://git-scm.com/docs/git-log) – :simple-git: Git"
 
 ??? example "Exemple: Històric de canvis"
     Es modifica novament el fitxer `README.md` i es fa un nou _commit_.
@@ -710,7 +710,7 @@ git config [--local | --global | --system] <key> [<value>]
 - `[<value>]`: (opcional) valor de la configuració.
     Si no s'indica, es mostra el valor actual de la clau.
 
-!!! docs "Documentació oficial: [:octicons-link-external-16: `git config`](https://git-scm.com/docs/git-config) – :simple-git: Git"
+!!! docs "Documentació oficial: [:lucide-external-link: `git config`](https://git-scm.com/docs/git-config) – :simple-git: Git"
 
 !!! notice "Aquesta ordre ja s'ha utilitzat per configurar els aspectes següents:"
     - El nom (`user.name`) i el correu electrònic (`user.email`) de l'autor dels _commits_.
@@ -774,10 +774,10 @@ Aquest fitxer pot estar situat en qualsevol directori del repositori. Git ignora
 i subdirectoris d'aquest directori que complisquen algun dels __patrons especificats__.
 
 !!! docs "Documentació de `.gitignore`"
-    - [:octicons-link-external-16: `gitignore`](https://git-scm.com/docs/gitignore) – Documentació oficial de :simple-git: Git
-    - [:octicons-link-external-16: `gitignore` - Pattern format](https://git-scm.com/docs/gitignore#_pattern_format)
+    - [:lucide-external-link: `gitignore`](https://git-scm.com/docs/gitignore) – Documentació oficial de :simple-git: Git
+    - [:lucide-external-link: `gitignore` - Pattern format](https://git-scm.com/docs/gitignore#_pattern_format)
         – Documentació oficial de :simple-git: Git
-    - [:octicons-link-external-16: Git Ignore and `.gitignore`](https://www.w3schools.com/git/git_ignore.asp) – :simple-w3schools: W3Schools
+    - [:lucide-external-link: Git Ignore and `.gitignore`](https://www.w3schools.com/git/git_ignore.asp) – :simple-w3schools: W3Schools
 
 ??? example "Exemple: Ignorar fitxers"
     Es crea el fitxer `.gitignore` amb els patrons següents:
@@ -819,14 +819,14 @@ i subdirectoris d'aquest directori que complisquen algun dels __patrons especifi
 /// html | div.spell-ignore
 ## Recursos addicionals
 - [:simple-youtube: Curs de Git des de zero](https://www.youtube.com/watch?v=3GymExBkKjE&ab_channel=MoureDevbyBraisMoure) per [Moure Dev](https://www.youtube.com/@mouredev)
-- [:octicons-link-external-16: Learn `git` concepts, not commands](https://github.com/UnseenWizzard/git_training) per [@UnseenWizzard](https://github.com/UnseenWizzard)
+- [:lucide-external-link: Learn `git` concepts, not commands](https://github.com/UnseenWizzard/git_training) per [@UnseenWizzard](https://github.com/UnseenWizzard)
 
 
 ## Bibliografia
-- [:octicons-link-external-16: :simple-git: Pro Git Book](https://git-scm.com/book/en/v2)
-- [:octicons-link-external-16: Learn `git` concepts, not commands](https://github.com/UnseenWizzard/git_training) per [@UnseenWizzard](https://github.com/UnseenWizzard)
-- [:octicons-link-external-16: Regarding Git and Branch Naming](https://sfconservancy.org/news/2020/jun/23/gitbranchname/) – Software Freedom Conservancy
-- [:octicons-link-external-16: Why GitHub renamed its master branch to main](https://www.theserverside.com/feature/Why-GitHub-renamed-its-master-branch-to-main) – TheServerSide
-- [:octicons-link-external-16: How is the Git hash calculated?](https://stackoverflow.com/questions/35430584/how-is-the-git-hash-calculated) – :simple-stackoverflow: StackOverflow
-- [:octicons-link-external-16: diff](https://en.wikipedia.org/wiki/Diff) – :simple-wikipedia: Wikipedia
+- [:lucide-external-link: :simple-git: Pro Git Book](https://git-scm.com/book/en/v2)
+- [:lucide-external-link: Learn `git` concepts, not commands](https://github.com/UnseenWizzard/git_training) per [@UnseenWizzard](https://github.com/UnseenWizzard)
+- [:lucide-external-link: Regarding Git and Branch Naming](https://sfconservancy.org/news/2020/jun/23/gitbranchname/) – Software Freedom Conservancy
+- [:lucide-external-link: Why GitHub renamed its master branch to main](https://www.theserverside.com/feature/Why-GitHub-renamed-its-master-branch-to-main) – TheServerSide
+- [:lucide-external-link: How is the Git hash calculated?](https://stackoverflow.com/questions/35430584/how-is-the-git-hash-calculated) – :simple-stackoverflow: StackOverflow
+- [:lucide-external-link: diff](https://en.wikipedia.org/wiki/Diff) – :simple-wikipedia: Wikipedia
 ///

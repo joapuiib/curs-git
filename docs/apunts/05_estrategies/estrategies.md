@@ -1,7 +1,7 @@
 ---
 template: document.html
 title: "Estratègies de ramificació"
-icon: material/book-open-variant
+icon: lucide/book-open
 alias: estrategies
 comments: true
 tags:
@@ -67,7 +67,7 @@ cadascuna amb un __propòsit concret__ i una sèrie de regles per a crear-les, i
     - Es creen a partir de la branca `develop`.
     - Es fusionen amb les branques `develop` i `main` una vegada acabades.
     - Es poden eliminar una vegada fusionades.
-    - Normalment, es crea una __:octicons-tag-16: etiqueta__ amb la versió publicada.
+    - Normalment, es crea una __:lucide-tag: etiqueta__ amb la versió publicada.
 
 - __[Branques de correcció](#branques-de-correccio) (`hotfix/*`)__: branques per a corregir errors
     crítics en la versió publicada del projecte.
@@ -149,7 +149,7 @@ Per a integrar les funcionalitats en la branca de desenvolupament `develop`, se 
     Aquest pas varia segons la tècnica triada per a la integració,
     que s'explica en els apartats dedicats a cada tècnica.
 
-    === ":octicons-thumbsup-16:{ .text-success title="Opció recomanada" } `merge --squash --ff-only`"
+    === ":lucide-thumbs-up:{ .text-success title="Opció recomanada" } `merge --squash --ff-only`"
         ```bash
         git checkout feature/nom-funcionalitat
         git merge --no-ff develop
@@ -178,7 +178,7 @@ Per a integrar les funcionalitats en la branca de desenvolupament `develop`, se 
 
 4. Incorpora els canvis de la branca `feature/*` en la branca `develop` amb la tècnica triada.
 
-    === ":octicons-thumbsup-16:{ .text-success title="Opció recomanada" } `merge --squash --ff-only`"
+    === ":lucide-thumbs-up:{ .text-success title="Opció recomanada" } `merge --squash --ff-only`"
         ```bash
         git checkout develop
         git merge --squash --ff-only feature/nom-funcionalitat
@@ -401,9 +401,9 @@ El flux de treball amb aquestes branques és el següent:
 
 ## Bibliografia
 /// html | div.spell-ignore
-- [:octicons-link-external-16: 6. Control de Versiones Avanzado](https://logongas.es/doku.php?id=clase:daw:daw:2eval:tema06) per Lorenzo González Gascón
-- [:octicons-link-external-16: War of the Git Flows](https://dev.to/scottshipp/war-of-the-git-flows-3ec2) – Dev.to
-- [:octicons-link-external-16: Gitflow: A successful Git branching model](https://nvie.com/posts/a-successful-git-branching-model/) per Vincent Driessen
-- [:octicons-link-external-16: OneFlow](https://www.endoflineblog.com/oneflow-a-git-branching-model-and-workflow) per Adam Ruka
-- [:octicons-link-external-16: Trunk Based Development](https://trunkbaseddevelopment.com/)
+- [:lucide-external-link: 6. Control de Versiones Avanzado](https://logongas.es/doku.php?id=clase:daw:daw:2eval:tema06) per Lorenzo González Gascón
+- [:lucide-external-link: War of the Git Flows](https://dev.to/scottshipp/war-of-the-git-flows-3ec2) – Dev.to
+- [:lucide-external-link: Gitflow: A successful Git branching model](https://nvie.com/posts/a-successful-git-branching-model/) per Vincent Driessen
+- [:lucide-external-link: OneFlow](https://www.endoflineblog.com/oneflow-a-git-branching-model-and-workflow) per Adam Ruka
+- [:lucide-external-link: Trunk Based Development](https://trunkbaseddevelopment.com/)
 ///

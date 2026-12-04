@@ -18,13 +18,13 @@ En aquest bloc es presenten les diferents ferramentes i funcionalitats que incor
 - [:octicons-issue-opened-24: Incidències][issues]
 - [:octicons-table-16: Projectes][projects]
 - [:octicons-milestone-24: Fites][milestones]
-- [:material-tray-arrow-up: Llançaments][releases]
+- [:lucide-package: Llançaments][releases]
 ///
 
 /// html | div.timeline.dashed
-[[pull-requests]]: creació i gestió de :material-source-pull: sol·licituds d'incorporació de canvis (_pull requests_).
+[[pull-requests]]: creació i gestió de :lucide-git-pull-request: sol·licituds d'incorporació de canvis (_pull requests_).
 
-[[forks]]: creació i gestió de :material-source-fork: bifurcacions (_forks_).
+[[forks]]: creació i gestió de :lucide-git-fork: bifurcacions (_forks_).
 ///
 
 /// html | div.timeline.success.check

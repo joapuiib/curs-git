@@ -1,7 +1,7 @@
 ---
 template: document.html
 title: "Organitzacions"
-icon: material/book-open-variant
+icon: lucide/book-open
 alias: organitzacions
 comments: true
 tags:
@@ -69,7 +69,7 @@ La millora d'una organització a GitHub Team es pot sol·licitar a través de
 
 
 ### Convidar membres a una organització
-Per a convidar membres a una organització, cal anar a l'apartat __:material-account: People__
+Per a convidar membres a una organització, cal anar a l'apartat __:lucide-user: People__
 de l'organització i afegir-los manualment amb el botó __Invite member__.
 
 ??? picture "Convidar membres a una organització"
@@ -80,7 +80,7 @@ de l'organització i afegir-los manualment amb el botó __Invite member__.
 ### Configuració de l'organització
 En l'apartat __:octicons-gear-16: Settings__ de l'organització es poden configurar tots els seus paràmetres.
 Una de les opcions més importants és la configuració dels permisos dels membres,
-en l'apartat __:material-account-multiple: Member privileges__.
+en l'apartat __:lucide-users: Member privileges__.
 
 !!! recommend "En aquest apartat, es recomana configurar els permisos per defecte (_Base permissions_) com a _No permission_."
     D'aquesta manera, l'alumnat no pot vore els repositoris privats de la resta de la classe.

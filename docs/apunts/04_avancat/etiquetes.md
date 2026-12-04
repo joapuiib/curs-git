@@ -1,7 +1,7 @@
 ---
 template: document.html
 title: "Etiquetes"
-icon: material/book-open-variant
+icon: lucide/book-open
 alias: etiquetes
 comments: true
 tags:
@@ -29,8 +29,8 @@ Hi ha dos tipus d'etiquetes:
     la data de creació i un missatge.
 
 !!! docs "Documentació oficial de :simple-git: Git"
-    - [:octicons-link-external-16: `git tag`](https://git-scm.com/docs/git-tag)
-    - [:octicons-link-external-16: Capítol 2.6 Git Basics - Tagging](https://git-scm.com/book/en/v2/Git-Basics-Tagging)
+    - [:lucide-external-link: `git tag`](https://git-scm.com/docs/git-tag)
+    - [:lucide-external-link: Capítol 2.6 Git Basics - Tagging](https://git-scm.com/book/en/v2/Git-Basics-Tagging)
         – [:simple-git: Pro Git Book](https://git-scm.com/book/en/v2)
 
 ??? prep "Preparació del repositori"
@@ -51,7 +51,7 @@ per a identificar les diferents versions del programari.
 
 Una bona pràctica és utilitzar la numeració semàntica, que permet saber de manera clara
 quin tipus de canvis s'han fet en cada versió. El sistema de numeració semàntica
-__[:octicons-link-external-16: SemVer](https://semver.org/lang/ca/)__ especifica el format següent:
+__[:lucide-external-link: SemVer](https://semver.org/lang/ca/)__ especifica el format següent:
 
 ```text
 MAJOR.MINOR.PATCH
@@ -145,7 +145,7 @@ La informació que es mostra depén del tipus d'etiqueta. En les __etiquetes lle
 la informació del _commit_ associat. En les __etiquetes anotades__, a més, es mostra la persona
 que ha creat l'etiqueta, la data de creació i el missatge associat.
 
-!!! docs "Documentació oficial: [:octicons-link-external-16: `git show`](https://git-scm.com/docs/git-show) – :simple-git: Git"
+!!! docs "Documentació oficial: [:lucide-external-link: `git show`](https://git-scm.com/docs/git-show) – :simple-git: Git"
 
 ??? example "Exemple: Consultar la informació d'una etiqueta anotada"
     Per consultar l'etiqueta anotada `v1.0.0`, es mostra tota la seua informació.

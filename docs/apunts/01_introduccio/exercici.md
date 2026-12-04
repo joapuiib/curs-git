@@ -1,7 +1,7 @@
 ---
 template: document.html
 title: "Exercici: Introducció a Git"
-icon: material/pencil-outline
+icon: lucide/pencil
 alias: introduccio-exercici
 ---
 
@@ -101,5 +101,5 @@ que es veuen a partir del [[branques-index]]. Això pot provocar conflictes i fi
 
 ## Bibliografia
 - Basat en l'exercici de la sessió 1 del curs
-    [:octicons-link-external-16: Gestió de la tasca docent amb GitHub](https://github.com/pedroprieto/curso-github)
+    [:lucide-external-link: Gestió de la tasca docent amb GitHub](https://github.com/pedroprieto/curso-github)
     de Pedro Prieto.

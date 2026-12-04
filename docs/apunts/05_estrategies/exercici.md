@@ -1,7 +1,7 @@
 ---
 template: document.html
 title: "Exercici: Estratègies de ramificació"
-icon: material/pencil-outline
+icon: lucide/pencil
 alias: estrategies-exercici
 ---
 
@@ -75,11 +75,11 @@ utilitza la tècnica [__`merge --squash --ff-only`__][merge-squash].
 
     === "`feature/pelicules-genere-N`"
         - Afig, com a mínim, dues pel·lícules del gènere triat al fitxer `pelicules.txt`.
-        - Cada pel·lícula ha d'estar en un :octicons-git-commit-16: _commit_ diferent.
+        - Cada pel·lícula ha d'estar en un :lucide-git-commit-horizontal: _commit_ diferent.
 
     === "`feature/series-genere-N`"
         - Afig, com a mínim, dues sèries del gènere triat al fitxer `series.txt`.
-        - Cada sèrie ha d'estar en un :octicons-git-commit-16: _commit_ diferent.
+        - Cada sèrie ha d'estar en un :lucide-git-commit-horizontal: _commit_ diferent.
 
     !!! docs "Mostra l'estat del repositori amb `git lga` amb totes les branques de funcionalitat."
 
@@ -107,7 +107,7 @@ jpuigcerver@fp:~/bloc5_exercici (main) $ git lga
 * ec0e2bd - (5 seconds ago) Commit inicial - Joan Puigcerver
 ```
 
-## :material-rocket-launch-outline:{ style="color: var(--md-admonition-color--extension)" } Ampliacions
+## :lucide-rocket:{ style="color: var(--md-admonition-color--extension)" } Ampliacions
 
 Si has acabat l'exercici, pots aprofundir amb aquesta proposta, que no és necessària per a superar l'activitat:
 

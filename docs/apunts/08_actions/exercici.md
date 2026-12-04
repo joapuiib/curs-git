@@ -1,7 +1,7 @@
 ---
 template: document.html
 title: "Exercici: Automatització amb GitHub Actions"
-icon: material/pencil-outline
+icon: lucide/pencil
 alias: actions-exercici
 ---
 

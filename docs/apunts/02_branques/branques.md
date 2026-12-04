@@ -1,7 +1,7 @@
 ---
 template: document.html
 title: "Branques"
-icon: material/book-open-variant
+icon: lucide/book-open
 alias: branques
 comments: true
 tags:
@@ -66,7 +66,7 @@ En Git, una branca és simplement un __punter__ a un _commit_, que avança a mes
 
 L'ordre `git branch` permet consultar i manipular les branques d'un repositori.
 
-!!! docs "Documentació oficial: [:octicons-link-external-16: `git branch`](https://git-scm.com/docs/git-branch) – :simple-git: Git"
+!!! docs "Documentació oficial: [:lucide-external-link: `git branch`](https://git-scm.com/docs/git-branch) – :simple-git: Git"
 
 ### Mostrar les branques
 Per a mostrar les branques d'un repositori, s'utilitza l'ordre `git branch` sense cap opció
@@ -135,14 +135,14 @@ git switch <nom>
 - `<nom>`: nom de la branca a la qual es vol canviar.
 
 !!! docs "Documentació oficial de :simple-git: Git"
-    - [:octicons-link-external-16: `git checkout`](https://git-scm.com/docs/git-checkout)
-    - [:octicons-link-external-16: `git switch`](https://git-scm.com/docs/git-switch)
+    - [:lucide-external-link: `git checkout`](https://git-scm.com/docs/git-checkout)
+    - [:lucide-external-link: `git switch`](https://git-scm.com/docs/git-switch)
 
 !!! info "Originalment, s'utilitzava l'ordre `git checkout` per a canviar de branca."
     No obstant això, com que aquesta ordre té moltes altres funcions, a partir de la versió 2.23 de Git
     es va introduir l'ordre `git switch` per a evitar confusions[^switch].
 
-[^switch]: [:octicons-link-external-16: What's the difference between `git switch` and `git checkout` &lt;branch&gt;?](https://stackoverflow.com/questions/57265785/whats-the-difference-between-git-switch-and-git-checkout-branch)
+[^switch]: [:lucide-external-link: What's the difference between `git switch` and `git checkout` &lt;branch&gt;?](https://stackoverflow.com/questions/57265785/whats-the-difference-between-git-switch-and-git-checkout-branch)
     – :simple-stackoverflow: StackOverflow
 
 La [@figure-create-menjar] mostra l'estat del repositori quan el `HEAD` apunta a la branca `main`
@@ -287,8 +287,8 @@ git merge <branca>
 !!! important "La __fusió de branques__ sempre incorpora els canvis de la branca indicada sobre la __branca actual__ (on es troba el `HEAD`)."
 
 !!! docs "Documentació oficial de :simple-git: Git"
-    - [:octicons-link-external-16: `git merge`](https://git-scm.com/docs/git-merge)
-    - [:octicons-link-external-16: Git Branching - Basic Branching and Merging](https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging)
+    - [:lucide-external-link: `git merge`](https://git-scm.com/docs/git-merge)
+    - [:lucide-external-link: Git Branching - Basic Branching and Merging](https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging)
         – [:simple-git: Pro Git Book](https://git-scm.com/book/en/v2)
 
 Segons l'estructura de les branques, la fusió pot ser [__directa__](#fusio-directa) (_fast-forward_)
@@ -493,8 +493,8 @@ git rebase <nova_base> [<branca>]
     Si s'especifica, l'operació fa automàticament un `git checkout <branca>` abans de començar.
 
 !!! docs "Documentació oficial de :simple-git: Git"
-    - [:octicons-link-external-16: `git rebase`](https://git-scm.com/docs/git-rebase)
-    - [:octicons-link-external-16: Capítol 3.6 Git Branching - Rebasing](https://git-scm.com/book/en/v2/Git-Branching-Rebasing)
+    - [:lucide-external-link: `git rebase`](https://git-scm.com/docs/git-rebase)
+    - [:lucide-external-link: Capítol 3.6 Git Branching - Rebasing](https://git-scm.com/book/en/v2/Git-Branching-Rebasing)
         – [:simple-git: Pro Git Book](https://git-scm.com/book/en/v2)
 
 
@@ -654,9 +654,9 @@ Aquest procés es repeteix per a cada _commit_ que tinga conflictes.
 /// html | div.spell-ignore
 ## Recursos addicionals
 - [:simple-youtube: Curs de Git des de zero](https://www.youtube.com/watch?v=3GymExBkKjE&ab_channel=MoureDevbyBraisMoure) per [Moure Dev](https://www.youtube.com/@mouredev)
-- [:octicons-link-external-16: Learn `git` concepts, not commands](https://github.com/UnseenWizzard/git_training) per [@UnseenWizzard](https://github.com/UnseenWizzard)
+- [:lucide-external-link: Learn `git` concepts, not commands](https://github.com/UnseenWizzard/git_training) per [@UnseenWizzard](https://github.com/UnseenWizzard)
 
 ## Bibliografia
-- [:octicons-link-external-16: :simple-git: Pro Git Book](https://git-scm.com/book/en/v2)
-- [:octicons-link-external-16: Learn `git` concepts, not commands](https://github.com/UnseenWizzard/git_training) per [@UnseenWizzard](https://github.com/UnseenWizzard)
+- [:lucide-external-link: :simple-git: Pro Git Book](https://git-scm.com/book/en/v2)
+- [:lucide-external-link: Learn `git` concepts, not commands](https://github.com/UnseenWizzard/git_training) per [@UnseenWizzard](https://github.com/UnseenWizzard)
 ///
