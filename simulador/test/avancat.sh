@@ -6,7 +6,7 @@ git config --global alias.lga '!git lg --all'
 git config --global user.email "alumne@example.com"
 bash setup_exercici_avancat.sh
 pwd
-cd git_avancat_exericici
+cd git_avancat_exercici
 ## Tasca 1
 git switch canvi/B
 git reset --hard HEAD~1
@@ -38,11 +38,16 @@ git cherry-pick --continue
 cat README.md
 git lga
 git branch -D canvi/A canvi/B canvi/C
-## Tasca 4
+## Integrar els canvis
 git switch main
 git merge --squash canvis
 git commit -m "Canvis A, B i C"
+git branch -D canvis
+## Desfer un canvi publicat
+echo "- Canvi D" >> README.md
+git commit -a -m "Canvi D"
+git revert --no-edit HEAD
+## Estat final
 git tag -a GitAvançat -m "Estat final després de l'exercici de Git avançat"
 git show GitAvançat
-git branch -D canvis
 git lga

@@ -8,10 +8,12 @@ alias: avancat-exercici
 ## Objectius
 Aquest exercici permet practicar les ordres avançades de Git. En acabar, has de saber:
 
-- Aplicar els mètodes per a modificar la història del repositori.
+- Eliminar _commits_ de la història d'una branca.
 - Modificar l'últim _commit_, tant els canvis com el missatge.
-- Fusionar una branca en un sol _commit_.
 - Copiar _commits_ d'una branca a una altra.
+- Fusionar una branca en un sol _commit_.
+- Desfer els canvis d'un _commit_ sense modificar la història.
+- Crear etiquetes anotades.
 
 
 ## Lliurament
@@ -19,7 +21,9 @@ No es requereix el lliurament d'aquest exercici per a la certificació del curs.
 
 
 ## Exercici
-L'exercici parteix del repositori inicial següent:
+L'exercici parteix d'un repositori amb una història desordenada, plena de fusions entre branques.
+Fes les tasques següents en ordre per a deixar-la neta: cada tasca mostra l'estat al qual ha
+d'arribar el repositori.
 
 ```shellconsole
 --8<-- "docs/files/avancat/stdout/exercici/estructura_inicial.txt"
@@ -30,11 +34,9 @@ L'exercici parteix del repositori inicial següent:
 
     !load_file "avancat/stdout/exercici/setup_exercici_avancat.sh"
 
-    !!! danger "Crea el repositori __en una carpeta independent__ per evitar problemes amb els altres exemples i exercicis."
-
 /// git-terminal | Exercici: Git avançat
     id: avancat
-    repo: ~/git_avancat_exericici
+    repo: ~/git_avancat_exercici
     files: ~/setup_exercici_avancat.sh=../../../files/avancat/stdout/exercici/setup_exercici_avancat.sh
 __Practica aquest exercici en el simulador de Git__
 
@@ -43,14 +45,16 @@ Escriu les ordres en la terminal del navegador. Cada pas es marca automàticamen
 !!! warning "El simulador no substitueix un entorn de treball real. Et pot servir per fer l'exercici, però aprendràs més si el fas en el teu ordinador, amb Git i les teues ferramentes habituals."
 ///
 
+!!! danger "Crea el repositori __en una carpeta independent__ per evitar problemes amb els altres exemples i exercicis."
+
 !!! tip "En el simulador, l'_script_ de preparació ja és en la carpeta personal: executa'l amb `bash setup_exercici_avancat.sh`."
 
-1. Prepara el repositori inicial `git_avancat_exericici` amb l'_script_ de preparació.
+1. Prepara el repositori inicial `git_avancat_exercici` amb l'_script_ de preparació.
 
     ///> check | branch('canvi/A') && merges('canvis') === 3
 
 
-### Tasca 1
+### Desfer les fusions
 1. Utilitza les ordres avançades de Git per a modificar la història del repositori
     perquè quede com es mostra a continuació.
 
@@ -62,7 +66,7 @@ Escriu les ordres en la terminal del navegador. Cada pas es marca automàticamen
     --8<-- "docs/files/avancat/stdout/exercici/estructura_reset.txt"
     ```
 
-### Tasca 2
+### Corregir un missatge
 1. Canvia el missatge del _commit_ __`canviA`__ per __`Canvi A`__.
 
     ///> check | message('canvi/A') === 'Canvi A' && commits('canvi/A') === 2
@@ -72,7 +76,7 @@ Escriu les ordres en la terminal del navegador. Cada pas es marca automàticamen
     --8<-- "docs/files/avancat/stdout/exercici/estructura_amend.txt"
     ```
 
-### Tasca 3
+### Copiar els canvis
 1. Copia els continguts dels _commits_ __`Canvi A`__, __`Canvi B`__ i __`Canvi C`__ a la branca `canvis`.
 
     ///> check | message('canvis') === 'Canvi C' && message('canvis~1') === 'Canvi B' && message('canvis~2') === 'Canvi A' && message('canvis~3') === 'Canvis' && merges('canvis') === 0
@@ -92,14 +96,48 @@ Escriu les ordres en la terminal del navegador. Cada pas es marca automàticamen
     --8<-- "docs/files/avancat/stdout/exercici/estructura_cherrypick_eliminar_branques.txt"
     ```
 
-### Tasca 4
+### Integrar els canvis en `main`
 1. Fusiona la branca `canvis` en la branca `main` amb un sol _commit_.
 
     ///> check | commits('main') === 2 && !isMerge('main') && blob('main', 'README.md') === blob('canvis', 'README.md')
     ///# error | isMerge('main') # Has fusionat amb un _commit_ de fusió, però cal un sol _commit_ amb els canvis. Desfés la fusió amb `git reset --hard HEAD~1` i fusiona amb `git merge --squash canvis`.
     ///# error | same('main', 'canvis') # La fusió ha sigut directa i `main` conté tots els _commits_ de `canvis`. Desfés-la amb `git reset --hard ORIG_HEAD` i fusiona amb `git merge --squash canvis`.
 
-1. Crea en aquest _commit_ una etiqueta anotada amb el nom `GitAvançat` i el missatge següent:
+    ```shellconsole
+    --8<-- "docs/files/avancat/stdout/exercici/estructura_squash.txt"
+    ```
+
+1. Elimina la branca `canvis`.
+
+    ///> check | !branch('canvis') && commits('main') === 2
+
+    ```shellconsole
+    --8<-- "docs/files/avancat/stdout/exercici/estructura_squash_eliminar_branques.txt"
+    ```
+
+### Desfer un canvi publicat
+1. En la branca `main`, afig la línia `- Canvi D` al fitxer `README.md` i fes un _commit_.
+
+    ///> check | commits('main') === 3 && contains('README.md', 'Canvi D') && !dirty('README.md')
+
+    ```shellconsole
+    --8<-- "docs/files/avancat/stdout/exercici/estructura_canvi_d.txt"
+    ```
+
+1. Suposa que ja has publicat la branca `main` i que altres persones l'han descarregada.
+    Desfés el _commit_ anterior sense modificar la història.
+
+    ///> check | commits('main') === 4 && message('main').startsWith('Revert') && blob('main', 'README.md') === blob('main~2', 'README.md')
+    ///# error | commits('main') < 3 # Has eliminat el _commit_ de la història, però altres persones ja el tenen. Recupera'l amb `git reset --hard ORIG_HEAD` i desfés-lo amb un _commit_ nou.
+
+    ```shellconsole
+    --8<-- "docs/files/avancat/stdout/exercici/estructura_revert.txt"
+    ```
+
+    !!! question "Per què en aquest cas no és adequat eliminar el _commit_ de la història?"
+
+### Marcar l'estat final
+1. Crea en l'últim _commit_ de `main` una etiqueta anotada amb el nom `GitAvançat` i el missatge següent:
 
     ///> check | same('GitAvançat', 'main') && tagMessage('GitAvançat').startsWith('Estat final')
     ///# error | tag('GitAvançat') && !tagMessage('GitAvançat') # L'etiqueta `GitAvançat` no és anotada. Esborra-la amb `git tag -d GitAvançat` i torna-la a crear amb `git tag -a`.
@@ -110,12 +148,28 @@ Escriu les ordres en la terminal del navegador. Cada pas es marca automàticamen
     Estat final després de l'exercici de Git avançat
     ```
 
-    ```shellconsole
-    --8<-- "docs/files/avancat/stdout/exercici/estructura_squash.txt"
-    ```
-
-Finalment, també pots eliminar la branca `canvis`.
+## Estat final
+En acabar l'exercici, l'històric del repositori ha de tindre una estructura semblant a aquesta:
 
 ```shellconsole
---8<-- "docs/files/avancat/stdout/exercici/estructura_squash_eliminar_branques.txt"
+--8<-- "docs/files/avancat/stdout/exercici/estructura_final.txt"
 ```
+
+
+## Errors més comuns
+A continuació es recullen els errors que apareixen amb més freqüència en aquest exercici.
+
+### Eliminar les branques amb `git branch -d`
+Després de copiar els _commits_ amb `git cherry-pick` o de fusionar-los amb `git merge --squash`,
+Git no permet eliminar les branques amb `git branch -d`. Les còpies són _commits_ nous, amb un
+identificador diferent, i per a Git els _commits_ originals encara no s'han fusionat enlloc.
+
+Com que els canvis ja estan en la branca de destinació, pots eliminar-les amb `git branch -D`.
+
+### Desfer un canvi publicat amb `git reset`
+`git reset` elimina els _commits_ de la història de la branca. Si la branca ja s'ha publicat,
+la història local i la remota deixen de coincidir, i la resta de persones que l'han descarregada
+han de corregir el seu repositori a mà.
+
+`git revert`, en canvi, afig un _commit_ nou que desfà els canvis, de manera que la història
+publicada no canvia (vegeu [[revert]]).
