@@ -8,15 +8,18 @@
 .dgp { --c-b: #8a63b8; --c-n: #c25b7e; }
 [data-md-color-scheme="slate"] .dgp { --c-b: #b79ae0; --c-n: #e79ab4; }
 .dgp-diapo .dgp-svg { width: var(--dg-w, 58%); }
+.dgp-diapo .dgp-svg .msg { font-size: 16px; } .dgp-diapo .dgp-svg .hash { font-size: 14px; }
+.dgp-diapo .dgp-svg .n1 { font-size: 17px; } .dgp-diapo .dgp-svg .n2 { font-size: 15px; }
 section:has(.dgp-diapo) > h2 { font-size: 1.25em; margin: 0 0 .3em; }
 .dgp-interactiu.dgp-diapo .dgp-panell { font-size: 2rem; margin-top: .2em; }
 .dgp[data-pas="5"] [data-per="5"], .dgp[data-pas="6"] [data-per="6"] { visibility: visible; }
 .dgp-diapo .dgp-cmds { display: flex; flex-direction: column; align-items: center; gap: .15em; }
 .dgp-diapo .dgp-cmds code { font-size: .8em; font-weight: 500; padding: .1em .6em; }
 .dgp-diapo.dgp-lat .dgp-cmds { align-items: flex-start; }
+.dgp-diapo.dgp-lat .dgp-nav { left: .7em; right: auto; }
 .dgp-diapo.dgp-lat { position: relative; width: 100%; }
-.dgp-diapo.dgp-lat .dgp-svg { margin: 0 0 0 33%; }
-.dgp-interactiu.dgp-diapo.dgp-lat .dgp-panell { position: absolute; left: 1%; top: 38%; width: 25%; font-size: 1.7rem; text-align: left; }
+.dgp-diapo.dgp-lat .dgp-svg { margin: 0 0 0 28%; }
+.dgp-interactiu.dgp-diapo.dgp-lat .dgp-panell { position: absolute; left: 1%; top: 38%; width: 25%; font-size: 2rem; text-align: left; }
 .dgp-diapo.dgp-lat .dgp-text, .dgp-diapo.dgp-lat .dgp-text .dgp-titol { text-align: left; justify-content: flex-start; }
 figure:has(> .dgp-conj) { width: 100%; } .dgp-conj { width: 100%; }
 .dgp[data-esc="ini"][data-pas="0"] .br0 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }

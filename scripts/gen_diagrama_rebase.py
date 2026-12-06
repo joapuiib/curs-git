@@ -352,6 +352,14 @@ html.print-pdf .dg-diapo .dg-svg * { transition: none !important; }
     .dg-estatic .dg-svg * { transition: none !important; }
 }
 .dg-a .nota { font-size: 13.5px; fill: var(--c-note, #3f9170); }
+/* Mòbil: el diagrama ocupa tota l'amplada i el text del pas passa a sota (les notes del dibuix s'amaguen) */
+@media screen and (max-width: 44.9375em) {
+    .dg-figura { overflow: hidden; padding-bottom: 2.8em; }
+    .dg-svg { min-width: 0; }
+    .dg[data-esc] .dg-svg { width: 114%; margin-left: -8%; }
+    .dg-svg .n1, .dg-svg .n2 { display: none; }
+    .dg-interactiu:not(.dg-diapo) .dg-panell { display: grid; margin-top: .6em; }
+}
 .dg-a .anell { stroke: var(--c-hl); stroke-width: 3.5; }
 """
 

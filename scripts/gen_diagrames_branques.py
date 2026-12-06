@@ -77,6 +77,7 @@ class Scene:
     def __init__(self, key, steps, w, h, label, diapo_w=58, lateral=False):
         self.key, self.steps, self.w, self.h, self.label, self.diapo_w = key, steps, w, h, label, diapo_w
         self.lateral = lateral
+        self.crop = None          # (x, y, ample, alt) del requadre que es mostra a les transparències
         self.n = len(steps) - 1
         self.estats = list(range(len(steps)))
         self.cmds = None          # ordres que es mostren en lloc del títol a les transparències
@@ -87,6 +88,7 @@ class Scene:
         v = Scene(key, [self.steps[m] for m in estats], self.w, h or self.h, self.label,
                   diapo_w or self.diapo_w, self.lateral if lateral is None else lateral)
         v.els, v.estats = self.els, list(estats)
+        v.crop = self.crop
         if self.cmds:
             v.cmds = [self.cmds[m] for m in estats]
         return v
@@ -100,8 +102,9 @@ class Scene:
         self.add(f'<text class="n1 n1-2" x="{x}" y="{y}">{escape(l1)}</text>'
                  f'<text class="n2" x="{x}" y="{y+19}">{escape(l2)}</text>', vis={step}, nota=True)
 
-    def svg(self):
-        o = [f'<svg class="dg-svg" viewBox="0 0 {self.w} {self.h}" role="img" aria-label="{escape(self.label)}" '
+    def svg(self, diapo=False):
+        vb = self.crop if diapo and self.crop else (0, 0, self.w, self.h)
+        o = [f'<svg class="dg-svg" viewBox="{vb[0]} {vb[1]} {vb[2]} {vb[3]}" role="img" aria-label="{escape(self.label)}" '
              f'xmlns="http://www.w3.org/2000/svg">']
         for e in self.els:
             o.append(f'<g class="xel {e["cls"]}">{e["svg"]}</g>')
@@ -184,7 +187,7 @@ class Scene:
         frags = '<span class="fragment dg-frag"></span>' * self.n
         return R.pref(
             f'<div class="dg dg-a dg-interactiu dg-diapo{" dg-lat" if self.lateral else ""}" data-esc="{self.key}" data-pas="0" data-passos="{self.n}" '
-            f'style="--dg-w: {self.diapo_w}%"><div class="dg-figura">{self.svg()}{self.nav()}</div>'
+            f'style="--dg-w: {self.diapo_w}%"><div class="dg-figura">{self.svg(True)}{self.nav()}</div>'
             f'{self.panel(True)}{frags}</div>\n')
 
 
@@ -225,7 +228,7 @@ def escena_branques():
             ['git commit -m "Neteja"'],
             ["git switch main", "git checkout main"],
             ["git branch -D neteja"]]
-    s = Scene("br", steps, 640, 435, "Diagrama de les branques d'un repositori: main, menjar, beguda i neteja", diapo_w=62, lateral=True)
+    s = Scene("br", steps, 640, 435, "Diagrama de les branques d'un repositori: main, menjar, beguda i neteja", diapo_w=70, lateral=True)
     names = ["main", "menjar", "beguda", "neteja"]
     widths = [tw(n) for n in names]
     total = sum(widths) + 8 * 3
@@ -306,7 +309,7 @@ def escena_ff():
         ("Després de la fusió directa",
          "`main` avança fins al _commit_ de `menjar`. No es crea cap _commit_ nou."),
     ]
-    s = Scene("ff", steps, 640, 225, "Diagrama d'una fusió directa de la branca menjar en main", diapo_w=72)
+    s = Scene("ff", steps, 640, 225, "Diagrama d'una fusió directa de la branca menjar en main", diapo_w=84)
     w1, w2 = tw("menjar"), tw("main")
     c1, c2 = M1X - 6 - w1 / 2, M1X + 6 + w2 / 2
     top = Y - HH - 2
@@ -337,7 +340,7 @@ def escena_dv():
         ("Fusió amb un commit de fusió",
          "Git crea un _commit_ de fusió amb dos pares, un per branca. `main` avança fins a ell."),
     ]
-    s = Scene("dv", steps, 640, 340, "Diagrama d'una fusió de branques divergents: beguda en main", diapo_w=58)
+    s = Scene("dv", steps, 640, 340, "Diagrama d'una fusió de branques divergents: beguda en main", diapo_w=84)
     w1, w2 = tw("menjar"), tw("main")
     c1, c2 = M1X - 6 - w1 / 2, M1X + 6 + w2 / 2
     top = Y - HH - 2
@@ -371,6 +374,11 @@ SECCIONS = [("ini", (0,), 185), ("cr", (0, 1), 220), ("sw", (1, 2), 220), ("cc",
 # les escenes baixes ocupen l'amplada de la diapositiva i el text va a sota; les altes duen el text al costat
 AMPLE = {"ini": (74, False), "cr": (74, False), "sw": (74, False)}
 SCENES = [_BR.vista(k, e, h, *AMPLE.get(k, (None, None))) for k, e, h in SECCIONS] + [escena_ff(), escena_dv()]
+# requadre de les transparències: sense el marge buit, perquè el dibuix i el text es vegen més grans
+CROPS = {"ini": (60, 0, 580, 185), "cr": (60, 0, 580, 220), "sw": (60, 0, 580, 220),
+         "cc": (60, 6, 580, 395), "del": (60, 6, 580, 395), "ff": (60, 0, 640, 225), "dv": (30, 0, 700, 340)}
+for _s in SCENES:
+    _s.crop = CROPS[_s.key]
 
 
 def main():
@@ -384,15 +392,18 @@ def main():
            ".dg { --c-b: #8a63b8; --c-n: #c25b7e; }",
            '[data-md-color-scheme="slate"] .dg { --c-b: #b79ae0; --c-n: #e79ab4; }',
            ".dg-diapo .dg-svg { width: var(--dg-w, 58%); }",
+           ".dg-diapo .dg-svg .msg { font-size: 16px; } .dg-diapo .dg-svg .hash { font-size: 14px; }",
+           ".dg-diapo .dg-svg .n1 { font-size: 17px; } .dg-diapo .dg-svg .n2 { font-size: 15px; }",
            "section:has(.dg-diapo) > h2 { font-size: 1.25em; margin: 0 0 .3em; }",
            ".dg-interactiu.dg-diapo .dg-panell { font-size: 2rem; margin-top: .2em; }",
            '.dg[data-pas="5"] [data-per="5"], .dg[data-pas="6"] [data-per="6"] { visibility: visible; }',
            ".dg-diapo .dg-cmds { display: flex; flex-direction: column; align-items: center; gap: .15em; }",
            ".dg-diapo .dg-cmds code { font-size: .8em; font-weight: 500; padding: .1em .6em; }",
            ".dg-diapo.dg-lat .dg-cmds { align-items: flex-start; }",
+           ".dg-diapo.dg-lat .dg-nav { left: .7em; right: auto; }",
            ".dg-diapo.dg-lat { position: relative; width: 100%; }",
-           ".dg-diapo.dg-lat .dg-svg { margin: 0 0 0 33%; }",
-           ".dg-interactiu.dg-diapo.dg-lat .dg-panell { position: absolute; left: 1%; top: 38%; width: 25%; font-size: 1.7rem; text-align: left; }",
+           ".dg-diapo.dg-lat .dg-svg { margin: 0 0 0 28%; }",
+           ".dg-interactiu.dg-diapo.dg-lat .dg-panell { position: absolute; left: 1%; top: 38%; width: 25%; font-size: 2rem; text-align: left; }",
            ".dg-diapo.dg-lat .dg-text, .dg-diapo.dg-lat .dg-text .dg-titol { text-align: left; justify-content: flex-start; }",
            "figure:has(> .dg-conj) { width: 100%; } .dg-conj { width: 100%; }"]
     for sc in SCENES:
