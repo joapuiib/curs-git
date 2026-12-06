@@ -1,0 +1,439 @@
+/* Escenes dels diagrames de branques (generat per scripts/gen_diagrames_branques.py). */
+.dgp-svg .xel { opacity: 0; transition: opacity .5s, transform .9s ease-in-out; }
+.dgp-a .n-b { fill: var(--c-b); } .dgp-a .e-b { stroke: var(--c-b); } .dgp-a .t-b { fill: var(--c-b); }
+.dgp-a .n-n { fill: var(--c-n); } .dgp-a .e-n { stroke: var(--c-n); } .dgp-a .t-n { fill: var(--c-n); }
+.dgp { --c-b: #8a63b8; --c-n: #c25b7e; }
+[data-md-color-scheme="slate"] .dgp { --c-b: #b79ae0; --c-n: #e79ab4; }
+.dgp-diapo .dgp-svg { width: var(--dg-w, 58%); }
+section:has(.dgp-diapo) > h2 { font-size: 1.25em; margin: 0 0 .3em; }
+.dgp-interactiu.dgp-diapo .dgp-panell { font-size: 2rem; margin-top: .2em; }
+.dgp[data-pas="5"] [data-per="5"], .dgp[data-pas="6"] [data-per="6"] { visibility: visible; }
+.dgp-diapo .dgp-cmds { display: flex; flex-direction: column; align-items: center; gap: .15em; }
+.dgp-diapo .dgp-cmds code { font-size: .8em; font-weight: 500; padding: .1em .6em; }
+.dgp-diapo.dgp-lat .dgp-cmds { align-items: flex-start; }
+.dgp-diapo.dgp-lat { position: relative; width: 100%; }
+.dgp-diapo.dgp-lat .dgp-svg { margin: 0 0 0 33%; }
+.dgp-interactiu.dgp-diapo.dgp-lat .dgp-panell { position: absolute; left: 1%; top: 38%; width: 25%; font-size: 1.7rem; text-align: left; }
+.dgp-diapo.dgp-lat .dgp-text, .dgp-diapo.dgp-lat .dgp-text .dgp-titol { text-align: left; justify-content: flex-start; }
+figure:has(> .dgp-conj) { width: 100%; } .dgp-conj { width: 100%; }
+.dgp[data-esc="ini"][data-pas="0"] .br0 { opacity: 1; }
+.dgp[data-esc="ini"][data-pas="0"] .br1 { opacity: 1; transform: translate(96.6px, 0.0px); }
+.dgp[data-esc="ini"][data-pas="0"] .br2 { opacity: 1; }
+.dgp[data-esc="ini"][data-pas="0"] .br3 { opacity: 0; }
+.dgp[data-esc="ini"][data-pas="0"] .br4 { opacity: 0; }
+.dgp[data-esc="ini"][data-pas="0"] .br5 { opacity: 0; }
+.dgp[data-esc="ini"][data-pas="0"] .br6 { opacity: 0; }
+.dgp[data-esc="ini"][data-pas="0"] .br7 { opacity: 0; }
+.dgp[data-esc="ini"][data-pas="0"] .br8 { opacity: 0; }
+.dgp[data-esc="ini"][data-pas="0"] .br9 { opacity: 0; }
+.dgp[data-esc="ini"][data-pas="0"] .br10 { opacity: 0; }
+.dgp[data-esc="ini"][data-pas="0"] .br11 { opacity: 0; }
+.dgp[data-esc="ini"][data-pas="0"] .br12 { opacity: 0; }
+.dgp[data-esc="ini"][data-pas="0"] .br13 { opacity: 0; }
+.dgp[data-esc="ini"][data-pas="0"] .br14 { opacity: 0; }
+.dgp[data-esc="ini"][data-pas="0"] .br15 { opacity: 0; }
+.dgp[data-esc="ini"][data-pas="0"] .br16 { opacity: 1; transform: translate(96.6px, 0.0px); }
+.dgp[data-esc="ini"][data-pas="0"] .br17 { opacity: 0; }
+.dgp[data-esc="ini"][data-pas="0"] .br18 { opacity: 1; }
+.dgp[data-esc="ini"][data-pas="0"] .br19 { opacity: 0; }
+.dgp[data-esc="ini"][data-pas="0"] .br20 { opacity: 0; }
+.dgp[data-esc="ini"][data-pas="0"] .br21 { opacity: 0; }
+.dgp[data-esc="ini"][data-pas="0"] .br22 { opacity: 0; }
+.dgp[data-esc="ini"][data-pas="0"] .br23 { opacity: 0; }
+.dgp[data-esc="ini"][data-pas="0"] .br24 { opacity: 0; }
+.dgp[data-esc="ini"][data-pas="0"] .br25 { opacity: 0; }
+.dgp[data-esc="ini"][data-pas="0"] .br26 { opacity: 0; }
+.dgp[data-esc="ini"][data-pas="0"] .br27 { opacity: 0; }
+.dgp[data-esc="cr"][data-pas="0"] .br0 { opacity: 1; }
+.dgp[data-esc="cr"][data-pas="1"] .br0 { opacity: 1; }
+.dgp[data-esc="cr"][data-pas="0"] .br1 { opacity: 1; transform: translate(96.6px, 0.0px); }
+.dgp[data-esc="cr"][data-pas="1"] .br1 { opacity: 1; }
+.dgp[data-esc="cr"][data-pas="0"] .br2 { opacity: 1; }
+.dgp[data-esc="cr"][data-pas="1"] .br2 { opacity: 0; }
+.dgp[data-esc="cr"][data-pas="0"] .br3 { opacity: 0; }
+.dgp[data-esc="cr"][data-pas="1"] .br3 { opacity: 1; }
+.dgp[data-esc="cr"][data-pas="0"] .br4 { opacity: 0; }
+.dgp[data-esc="cr"][data-pas="1"] .br4 { opacity: 1; }
+.dgp[data-esc="cr"][data-pas="0"] .br5 { opacity: 0; }
+.dgp[data-esc="cr"][data-pas="1"] .br5 { opacity: 1; }
+.dgp[data-esc="cr"][data-pas="0"] .br6 { opacity: 0; }
+.dgp[data-esc="cr"][data-pas="1"] .br6 { opacity: 0; }
+.dgp[data-esc="cr"][data-pas="0"] .br7 { opacity: 0; }
+.dgp[data-esc="cr"][data-pas="1"] .br7 { opacity: 1; }
+.dgp[data-esc="cr"][data-pas="0"] .br8 { opacity: 0; }
+.dgp[data-esc="cr"][data-pas="1"] .br8 { opacity: 1; }
+.dgp[data-esc="cr"][data-pas="0"] .br9 { opacity: 0; }
+.dgp[data-esc="cr"][data-pas="1"] .br9 { opacity: 0; }
+.dgp[data-esc="cr"][data-pas="0"] .br10 { opacity: 0; }
+.dgp[data-esc="cr"][data-pas="1"] .br10 { opacity: 1; }
+.dgp[data-esc="cr"][data-pas="0"] .br11 { opacity: 0; }
+.dgp[data-esc="cr"][data-pas="1"] .br11 { opacity: 1; }
+.dgp[data-esc="cr"][data-pas="0"] .br12 { opacity: 0; }
+.dgp[data-esc="cr"][data-pas="1"] .br12 { opacity: 0; }
+.dgp[data-esc="cr"][data-pas="0"] .br13 { opacity: 0; }
+.dgp[data-esc="cr"][data-pas="1"] .br13 { opacity: 0; }
+.dgp[data-esc="cr"][data-pas="0"] .br14 { opacity: 0; }
+.dgp[data-esc="cr"][data-pas="1"] .br14 { opacity: 0; }
+.dgp[data-esc="cr"][data-pas="0"] .br15 { opacity: 0; }
+.dgp[data-esc="cr"][data-pas="1"] .br15 { opacity: 0; }
+.dgp[data-esc="cr"][data-pas="0"] .br16 { opacity: 1; transform: translate(96.6px, 0.0px); }
+.dgp[data-esc="cr"][data-pas="1"] .br16 { opacity: 1; }
+.dgp[data-esc="cr"][data-pas="0"] .br17 { opacity: 0; }
+.dgp[data-esc="cr"][data-pas="1"] .br17 { opacity: 0; }
+.dgp[data-esc="cr"][data-pas="0"] .br18 { opacity: 1; }
+.dgp[data-esc="cr"][data-pas="1"] .br18 { opacity: 0; }
+.dgp[data-esc="cr"][data-pas="0"] .br19 { opacity: 0; }
+.dgp[data-esc="cr"][data-pas="1"] .br19 { opacity: 1; }
+.dgp[data-esc="cr"][data-pas="0"] .br20 { opacity: 0; }
+.dgp[data-esc="cr"][data-pas="1"] .br20 { opacity: 0; }
+.dgp[data-esc="cr"][data-pas="0"] .br21 { opacity: 0; }
+.dgp[data-esc="cr"][data-pas="1"] .br21 { opacity: 0; }
+.dgp[data-esc="cr"][data-pas="0"] .br22 { opacity: 0; }
+.dgp[data-esc="cr"][data-pas="1"] .br22 { opacity: 0; }
+.dgp[data-esc="cr"][data-pas="0"] .br23 { opacity: 0; }
+.dgp[data-esc="cr"][data-pas="1"] .br23 { opacity: 0; }
+.dgp[data-esc="cr"][data-pas="0"] .br24 { opacity: 0; }
+.dgp[data-esc="cr"][data-pas="1"] .br24 { opacity: 0; }
+.dgp[data-esc="cr"][data-pas="0"] .br25 { opacity: 0; }
+.dgp[data-esc="cr"][data-pas="1"] .br25 { opacity: 0; }
+.dgp[data-esc="cr"][data-pas="0"] .br26 { opacity: 0; }
+.dgp[data-esc="cr"][data-pas="1"] .br26 { opacity: 0; }
+.dgp[data-esc="cr"][data-pas="0"] .br27 { opacity: 0; }
+.dgp[data-esc="cr"][data-pas="1"] .br27 { opacity: 0; }
+.dgp[data-esc="sw"][data-pas="0"] .br0 { opacity: 1; }
+.dgp[data-esc="sw"][data-pas="1"] .br0 { opacity: 1; }
+.dgp[data-esc="sw"][data-pas="0"] .br1 { opacity: 1; }
+.dgp[data-esc="sw"][data-pas="1"] .br1 { opacity: 1; }
+.dgp[data-esc="sw"][data-pas="0"] .br2 { opacity: 0; }
+.dgp[data-esc="sw"][data-pas="1"] .br2 { opacity: 0; }
+.dgp[data-esc="sw"][data-pas="0"] .br3 { opacity: 1; }
+.dgp[data-esc="sw"][data-pas="1"] .br3 { opacity: 1; }
+.dgp[data-esc="sw"][data-pas="0"] .br4 { opacity: 1; }
+.dgp[data-esc="sw"][data-pas="1"] .br4 { opacity: 1; }
+.dgp[data-esc="sw"][data-pas="0"] .br5 { opacity: 1; }
+.dgp[data-esc="sw"][data-pas="1"] .br5 { opacity: 1; }
+.dgp[data-esc="sw"][data-pas="0"] .br6 { opacity: 0; }
+.dgp[data-esc="sw"][data-pas="1"] .br6 { opacity: 0; }
+.dgp[data-esc="sw"][data-pas="0"] .br7 { opacity: 1; }
+.dgp[data-esc="sw"][data-pas="1"] .br7 { opacity: 1; }
+.dgp[data-esc="sw"][data-pas="0"] .br8 { opacity: 1; }
+.dgp[data-esc="sw"][data-pas="1"] .br8 { opacity: 1; }
+.dgp[data-esc="sw"][data-pas="0"] .br9 { opacity: 0; }
+.dgp[data-esc="sw"][data-pas="1"] .br9 { opacity: 0; }
+.dgp[data-esc="sw"][data-pas="0"] .br10 { opacity: 1; }
+.dgp[data-esc="sw"][data-pas="1"] .br10 { opacity: 1; }
+.dgp[data-esc="sw"][data-pas="0"] .br11 { opacity: 1; }
+.dgp[data-esc="sw"][data-pas="1"] .br11 { opacity: 1; }
+.dgp[data-esc="sw"][data-pas="0"] .br12 { opacity: 0; }
+.dgp[data-esc="sw"][data-pas="1"] .br12 { opacity: 0; }
+.dgp[data-esc="sw"][data-pas="0"] .br13 { opacity: 0; }
+.dgp[data-esc="sw"][data-pas="1"] .br13 { opacity: 0; }
+.dgp[data-esc="sw"][data-pas="0"] .br14 { opacity: 0; }
+.dgp[data-esc="sw"][data-pas="1"] .br14 { opacity: 0; }
+.dgp[data-esc="sw"][data-pas="0"] .br15 { opacity: 0; }
+.dgp[data-esc="sw"][data-pas="1"] .br15 { opacity: 0; }
+.dgp[data-esc="sw"][data-pas="0"] .br16 { opacity: 1; }
+.dgp[data-esc="sw"][data-pas="1"] .br16 { opacity: 1; transform: translate(72.5px, 0.0px); }
+.dgp[data-esc="sw"][data-pas="0"] .br17 { opacity: 0; }
+.dgp[data-esc="sw"][data-pas="1"] .br17 { opacity: 0; }
+.dgp[data-esc="sw"][data-pas="0"] .br18 { opacity: 0; }
+.dgp[data-esc="sw"][data-pas="1"] .br18 { opacity: 0; }
+.dgp[data-esc="sw"][data-pas="0"] .br19 { opacity: 1; }
+.dgp[data-esc="sw"][data-pas="1"] .br19 { opacity: 0; }
+.dgp[data-esc="sw"][data-pas="0"] .br20 { opacity: 0; }
+.dgp[data-esc="sw"][data-pas="1"] .br20 { opacity: 1; }
+.dgp[data-esc="sw"][data-pas="0"] .br21 { opacity: 0; }
+.dgp[data-esc="sw"][data-pas="1"] .br21 { opacity: 0; }
+.dgp[data-esc="sw"][data-pas="0"] .br22 { opacity: 0; }
+.dgp[data-esc="sw"][data-pas="1"] .br22 { opacity: 0; }
+.dgp[data-esc="sw"][data-pas="0"] .br23 { opacity: 0; }
+.dgp[data-esc="sw"][data-pas="1"] .br23 { opacity: 0; }
+.dgp[data-esc="sw"][data-pas="0"] .br24 { opacity: 0; }
+.dgp[data-esc="sw"][data-pas="1"] .br24 { opacity: 0; }
+.dgp[data-esc="sw"][data-pas="0"] .br25 { opacity: 0; }
+.dgp[data-esc="sw"][data-pas="1"] .br25 { opacity: 0; }
+.dgp[data-esc="sw"][data-pas="0"] .br26 { opacity: 0; }
+.dgp[data-esc="sw"][data-pas="1"] .br26 { opacity: 0; }
+.dgp[data-esc="sw"][data-pas="0"] .br27 { opacity: 0; }
+.dgp[data-esc="sw"][data-pas="1"] .br27 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="0"] .br0 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="1"] .br0 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="2"] .br0 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="3"] .br0 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="4"] .br0 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="5"] .br0 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="0"] .br1 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="1"] .br1 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="2"] .br1 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="3"] .br1 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="4"] .br1 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="5"] .br1 { opacity: 1; transform: translate(96.6px, 0.0px); }
+.dgp[data-esc="cc"][data-pas="0"] .br2 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="1"] .br2 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="2"] .br2 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="3"] .br2 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="4"] .br2 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="5"] .br2 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="0"] .br3 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="1"] .br3 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="2"] .br3 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="3"] .br3 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="4"] .br3 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="5"] .br3 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="0"] .br4 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="1"] .br4 { opacity: 1; transform: translate(154.1px, 129.0px); }
+.dgp[data-esc="cc"][data-pas="2"] .br4 { opacity: 1; transform: translate(154.1px, 129.0px); }
+.dgp[data-esc="cc"][data-pas="3"] .br4 { opacity: 1; transform: translate(154.1px, 129.0px); }
+.dgp[data-esc="cc"][data-pas="4"] .br4 { opacity: 1; transform: translate(154.1px, 129.0px); }
+.dgp[data-esc="cc"][data-pas="5"] .br4 { opacity: 1; transform: translate(154.1px, 129.0px); }
+.dgp[data-esc="cc"][data-pas="0"] .br5 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="1"] .br5 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="2"] .br5 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="3"] .br5 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="4"] .br5 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="5"] .br5 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="0"] .br6 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="1"] .br6 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="2"] .br6 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="3"] .br6 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="4"] .br6 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="5"] .br6 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="0"] .br7 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="1"] .br7 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="2"] .br7 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="3"] .br7 { opacity: 1; transform: translate(74.5px, 199.0px); }
+.dgp[data-esc="cc"][data-pas="4"] .br7 { opacity: 1; transform: translate(74.5px, 199.0px); }
+.dgp[data-esc="cc"][data-pas="5"] .br7 { opacity: 1; transform: translate(74.5px, 199.0px); }
+.dgp[data-esc="cc"][data-pas="0"] .br8 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="1"] .br8 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="2"] .br8 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="3"] .br8 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="4"] .br8 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="5"] .br8 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="0"] .br9 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="1"] .br9 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="2"] .br9 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="3"] .br9 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="4"] .br9 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="5"] .br9 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="0"] .br10 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="1"] .br10 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="2"] .br10 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="3"] .br10 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="4"] .br10 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="5"] .br10 { opacity: 1; transform: translate(-3.0px, 269.0px); }
+.dgp[data-esc="cc"][data-pas="0"] .br11 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="1"] .br11 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="2"] .br11 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="3"] .br11 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="4"] .br11 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="5"] .br11 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="0"] .br12 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="1"] .br12 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="2"] .br12 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="3"] .br12 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="4"] .br12 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="5"] .br12 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="0"] .br13 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="1"] .br13 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="2"] .br13 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="3"] .br13 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="4"] .br13 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="5"] .br13 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="0"] .br14 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="1"] .br14 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="2"] .br14 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="3"] .br14 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="4"] .br14 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="5"] .br14 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="0"] .br15 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="1"] .br15 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="2"] .br15 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="3"] .br15 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="4"] .br15 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="5"] .br15 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="0"] .br16 { opacity: 1; transform: translate(72.5px, 0.0px); }
+.dgp[data-esc="cc"][data-pas="1"] .br16 { opacity: 0; transform: translate(72.5px, 0.0px); }
+.dgp[data-esc="cc"][data-pas="2"] .br16 { opacity: 1; transform: translate(152.1px, 0.0px); }
+.dgp[data-esc="cc"][data-pas="3"] .br16 { opacity: 0; transform: translate(152.1px, 0.0px); }
+.dgp[data-esc="cc"][data-pas="4"] .br16 { opacity: 1; transform: translate(229.6px, 0.0px); }
+.dgp[data-esc="cc"][data-pas="5"] .br16 { opacity: 0; transform: translate(229.6px, 0.0px); }
+.dgp[data-esc="cc"][data-pas="0"] .br17 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="1"] .br17 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="2"] .br17 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="3"] .br17 { opacity: 1; transform: translate(1.4px, 70.0px); }
+.dgp[data-esc="cc"][data-pas="4"] .br17 { opacity: 0; transform: translate(1.4px, 70.0px); }
+.dgp[data-esc="cc"][data-pas="5"] .br17 { opacity: 1; transform: translate(-2.2px, 140.0px); }
+.dgp[data-esc="cc"][data-pas="0"] .br18 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="1"] .br18 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="2"] .br18 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="3"] .br18 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="4"] .br18 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="5"] .br18 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="0"] .br19 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="1"] .br19 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="2"] .br19 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="3"] .br19 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="4"] .br19 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="5"] .br19 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="0"] .br20 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="1"] .br20 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="2"] .br20 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="3"] .br20 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="4"] .br20 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="5"] .br20 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="0"] .br21 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="1"] .br21 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="2"] .br21 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="3"] .br21 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="4"] .br21 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="5"] .br21 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="0"] .br22 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="1"] .br22 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="2"] .br22 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="3"] .br22 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="4"] .br22 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="5"] .br22 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="0"] .br23 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="1"] .br23 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="2"] .br23 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="3"] .br23 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="4"] .br23 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="5"] .br23 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="0"] .br24 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="1"] .br24 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="2"] .br24 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="3"] .br24 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="4"] .br24 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="5"] .br24 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="0"] .br25 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="1"] .br25 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="2"] .br25 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="3"] .br25 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="4"] .br25 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="5"] .br25 { opacity: 1; }
+.dgp[data-esc="cc"][data-pas="0"] .br26 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="1"] .br26 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="2"] .br26 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="3"] .br26 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="4"] .br26 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="5"] .br26 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="0"] .br27 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="1"] .br27 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="2"] .br27 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="3"] .br27 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="4"] .br27 { opacity: 0; }
+.dgp[data-esc="cc"][data-pas="5"] .br27 { opacity: 0; }
+.dgp[data-esc="del"][data-pas="0"] .br0 { opacity: 1; }
+.dgp[data-esc="del"][data-pas="1"] .br0 { opacity: 1; }
+.dgp[data-esc="del"][data-pas="0"] .br1 { opacity: 1; transform: translate(96.6px, 0.0px); }
+.dgp[data-esc="del"][data-pas="1"] .br1 { opacity: 1; transform: translate(96.6px, 0.0px); }
+.dgp[data-esc="del"][data-pas="0"] .br2 { opacity: 1; }
+.dgp[data-esc="del"][data-pas="1"] .br2 { opacity: 1; }
+.dgp[data-esc="del"][data-pas="0"] .br3 { opacity: 0; }
+.dgp[data-esc="del"][data-pas="1"] .br3 { opacity: 0; }
+.dgp[data-esc="del"][data-pas="0"] .br4 { opacity: 1; transform: translate(154.1px, 129.0px); }
+.dgp[data-esc="del"][data-pas="1"] .br4 { opacity: 1; transform: translate(154.1px, 129.0px); }
+.dgp[data-esc="del"][data-pas="0"] .br5 { opacity: 0; }
+.dgp[data-esc="del"][data-pas="1"] .br5 { opacity: 0; }
+.dgp[data-esc="del"][data-pas="0"] .br6 { opacity: 1; }
+.dgp[data-esc="del"][data-pas="1"] .br6 { opacity: 1; }
+.dgp[data-esc="del"][data-pas="0"] .br7 { opacity: 1; transform: translate(74.5px, 199.0px); }
+.dgp[data-esc="del"][data-pas="1"] .br7 { opacity: 1; transform: translate(74.5px, 199.0px); }
+.dgp[data-esc="del"][data-pas="0"] .br8 { opacity: 0; }
+.dgp[data-esc="del"][data-pas="1"] .br8 { opacity: 0; }
+.dgp[data-esc="del"][data-pas="0"] .br9 { opacity: 1; }
+.dgp[data-esc="del"][data-pas="1"] .br9 { opacity: 1; }
+.dgp[data-esc="del"][data-pas="0"] .br10 { opacity: 1; transform: translate(-3.0px, 269.0px); }
+.dgp[data-esc="del"][data-pas="1"] .br10 { opacity: 0; transform: translate(-3.0px, 269.0px); }
+.dgp[data-esc="del"][data-pas="0"] .br11 { opacity: 0; }
+.dgp[data-esc="del"][data-pas="1"] .br11 { opacity: 0; }
+.dgp[data-esc="del"][data-pas="0"] .br12 { opacity: 1; }
+.dgp[data-esc="del"][data-pas="1"] .br12 { opacity: 0; }
+.dgp[data-esc="del"][data-pas="0"] .br13 { opacity: 1; }
+.dgp[data-esc="del"][data-pas="1"] .br13 { opacity: 1; }
+.dgp[data-esc="del"][data-pas="0"] .br14 { opacity: 1; }
+.dgp[data-esc="del"][data-pas="1"] .br14 { opacity: 1; }
+.dgp[data-esc="del"][data-pas="0"] .br15 { opacity: 1; }
+.dgp[data-esc="del"][data-pas="1"] .br15 { opacity: 0.38; }
+.dgp[data-esc="del"][data-pas="1"] .br15 .edge { stroke-dasharray: 5 5; }
+.dgp[data-esc="del"][data-pas="0"] .br16 { opacity: 1; transform: translate(96.6px, 0.0px); }
+.dgp[data-esc="del"][data-pas="1"] .br16 { opacity: 1; transform: translate(96.6px, 0.0px); }
+.dgp[data-esc="del"][data-pas="0"] .br17 { opacity: 0; transform: translate(-2.2px, 140.0px); }
+.dgp[data-esc="del"][data-pas="1"] .br17 { opacity: 0; transform: translate(-2.2px, 140.0px); }
+.dgp[data-esc="del"][data-pas="0"] .br18 { opacity: 0; }
+.dgp[data-esc="del"][data-pas="1"] .br18 { opacity: 0; }
+.dgp[data-esc="del"][data-pas="0"] .br19 { opacity: 0; }
+.dgp[data-esc="del"][data-pas="1"] .br19 { opacity: 0; }
+.dgp[data-esc="del"][data-pas="0"] .br20 { opacity: 0; }
+.dgp[data-esc="del"][data-pas="1"] .br20 { opacity: 0; }
+.dgp[data-esc="del"][data-pas="0"] .br21 { opacity: 0; }
+.dgp[data-esc="del"][data-pas="1"] .br21 { opacity: 0; }
+.dgp[data-esc="del"][data-pas="0"] .br22 { opacity: 0; }
+.dgp[data-esc="del"][data-pas="1"] .br22 { opacity: 0; }
+.dgp[data-esc="del"][data-pas="0"] .br23 { opacity: 0; }
+.dgp[data-esc="del"][data-pas="1"] .br23 { opacity: 0; }
+.dgp[data-esc="del"][data-pas="0"] .br24 { opacity: 0; }
+.dgp[data-esc="del"][data-pas="1"] .br24 { opacity: 0; }
+.dgp[data-esc="del"][data-pas="0"] .br25 { opacity: 0; }
+.dgp[data-esc="del"][data-pas="1"] .br25 { opacity: 0; }
+.dgp[data-esc="del"][data-pas="0"] .br26 { opacity: 1; }
+.dgp[data-esc="del"][data-pas="1"] .br26 { opacity: 0; }
+.dgp[data-esc="del"][data-pas="0"] .br27 { opacity: 0; }
+.dgp[data-esc="del"][data-pas="1"] .br27 { opacity: 1; }
+.dgp[data-esc="ff"][data-pas="0"] .ff0 { opacity: 1; }
+.dgp[data-esc="ff"][data-pas="1"] .ff0 { opacity: 0; }
+.dgp[data-esc="ff"][data-pas="0"] .ff1 { opacity: 0; }
+.dgp[data-esc="ff"][data-pas="1"] .ff1 { opacity: 1; }
+.dgp[data-esc="ff"][data-pas="0"] .ff2 { opacity: 1; }
+.dgp[data-esc="ff"][data-pas="1"] .ff2 { opacity: 1; }
+.dgp[data-esc="ff"][data-pas="0"] .ff3 { opacity: 1; transform: translate(-195.4px, 0.0px); }
+.dgp[data-esc="ff"][data-pas="1"] .ff3 { opacity: 1; }
+.dgp[data-esc="ff"][data-pas="0"] .ff4 { opacity: 1; }
+.dgp[data-esc="ff"][data-pas="1"] .ff4 { opacity: 0; }
+.dgp[data-esc="ff"][data-pas="0"] .ff5 { opacity: 0; }
+.dgp[data-esc="ff"][data-pas="1"] .ff5 { opacity: 1; }
+.dgp[data-esc="ff"][data-pas="0"] .ff6 { opacity: 1; transform: translate(41.1px, 0.0px); }
+.dgp[data-esc="ff"][data-pas="1"] .ff6 { opacity: 0; }
+.dgp[data-esc="ff"][data-pas="0"] .ff7 { opacity: 0; transform: translate(41.1px, 0.0px); }
+.dgp[data-esc="ff"][data-pas="1"] .ff7 { opacity: 1; }
+.dgp[data-esc="ff"][data-pas="0"] .ff8 { opacity: 1; }
+.dgp[data-esc="ff"][data-pas="1"] .ff8 { opacity: 0; }
+.dgp[data-esc="ff"][data-pas="0"] .ff9 { opacity: 0; }
+.dgp[data-esc="ff"][data-pas="1"] .ff9 { opacity: 1; }
+.dgp[data-esc="ff"][data-pas="0"] .ff10 { opacity: 1; transform: translate(-195.4px, 0.0px); }
+.dgp[data-esc="ff"][data-pas="1"] .ff10 { opacity: 1; }
+.dgp[data-esc="ff"][data-pas="0"] .ff11 { opacity: 1; }
+.dgp[data-esc="ff"][data-pas="1"] .ff11 { opacity: 0; }
+.dgp[data-esc="ff"][data-pas="0"] .ff12 { opacity: 0; }
+.dgp[data-esc="ff"][data-pas="1"] .ff12 { opacity: 1; }
+.dgp[data-esc="dv"][data-pas="0"] .dv0 { opacity: 1; }
+.dgp[data-esc="dv"][data-pas="1"] .dv0 { opacity: 1; }
+.dgp[data-esc="dv"][data-pas="0"] .dv1 { opacity: 1; }
+.dgp[data-esc="dv"][data-pas="1"] .dv1 { opacity: 1; }
+.dgp[data-esc="dv"][data-pas="0"] .dv2 { opacity: 1; }
+.dgp[data-esc="dv"][data-pas="1"] .dv2 { opacity: 1; }
+.dgp[data-esc="dv"][data-pas="0"] .dv3 { opacity: 0; }
+.dgp[data-esc="dv"][data-pas="1"] .dv3 { opacity: 1; }
+.dgp[data-esc="dv"][data-pas="0"] .dv4 { opacity: 1; }
+.dgp[data-esc="dv"][data-pas="1"] .dv4 { opacity: 1; transform: translate(41.1px, 0.0px); }
+.dgp[data-esc="dv"][data-pas="0"] .dv5 { opacity: 1; }
+.dgp[data-esc="dv"][data-pas="1"] .dv5 { opacity: 0; }
+.dgp[data-esc="dv"][data-pas="0"] .dv6 { opacity: 0; }
+.dgp[data-esc="dv"][data-pas="1"] .dv6 { opacity: 1; }
+.dgp[data-esc="dv"][data-pas="0"] .dv7 { opacity: 1; }
+.dgp[data-esc="dv"][data-pas="1"] .dv7 { opacity: 1; transform: translate(104.6px, 0.0px); }
+.dgp[data-esc="dv"][data-pas="0"] .dv8 { opacity: 1; }
+.dgp[data-esc="dv"][data-pas="1"] .dv8 { opacity: 0; }
+.dgp[data-esc="dv"][data-pas="0"] .dv9 { opacity: 0; }
+.dgp[data-esc="dv"][data-pas="1"] .dv9 { opacity: 1; }
+.dgp[data-esc="dv"][data-pas="0"] .dv10 { opacity: 1; }
+.dgp[data-esc="dv"][data-pas="1"] .dv10 { opacity: 1; transform: translate(104.6px, 0.0px); }
+.dgp[data-esc="dv"][data-pas="0"] .dv11 { opacity: 1; }
+.dgp[data-esc="dv"][data-pas="1"] .dv11 { opacity: 1; }
+.dgp[data-esc="dv"][data-pas="0"] .dv12 { opacity: 1; }
+.dgp[data-esc="dv"][data-pas="1"] .dv12 { opacity: 0; }
+.dgp[data-esc="dv"][data-pas="0"] .dv13 { opacity: 1; }
+.dgp[data-esc="dv"][data-pas="1"] .dv13 { opacity: 0; }
+.dgp[data-esc="dv"][data-pas="0"] .dv14 { opacity: 0; }
+.dgp[data-esc="dv"][data-pas="1"] .dv14 { opacity: 1; }

@@ -1,0 +1,133 @@
+/* Diagrames per passos (generats per scripts/gen_*_diagram.py).
+ * Estructura: .dg > .dg-figura (SVG) + .dg-controls (botons) + .dg-panell (text del pas).
+ * L'atribut data-pas del contenidor ("0" = inici, 1..N) decideix l'estat que es mostra. */
+
+figure:has(> .dg) { width: 100%; }
+
+.dg {
+    --dg-fg: var(--md-default-fg-color);
+    --dg-muted: var(--md-default-fg-color--light);
+    --dg-line: var(--md-default-fg-color--lighter);
+    --dg-soft: var(--md-default-fg-color--lightest);
+    --dg-bg: var(--md-default-bg-color);
+    --dg-f1: #0090ff;
+    --dg-f2: #8e4ec6;
+    --dg-f3: #f76b15;
+    --dg-f4: #30a46c;
+    width: 100%;
+    font-size: 0.75rem;
+    text-align: left;
+    margin: 1em 0;
+}
+.dg:focus { outline: none; }
+
+.dg-figura { border: 1px solid var(--dg-soft); border-radius: 0.6em; overflow: hidden; }
+.dg-svg { display: block; width: 100%; height: auto; font-family: var(--md-text-font-family, sans-serif); }
+.dg-svg text { text-anchor: middle; fill: var(--dg-fg); }
+.dg-svg .ct { font-size: 12px; font-style: italic; }
+.dg-svg .lt { font-size: 16px; font-weight: 700; }
+.dg-svg .nota { font-size: 14px; font-weight: 700; font-style: italic; fill: var(--dg-f1); }
+.dg-svg .aresta { fill: none; stroke: var(--dg-fg); stroke-width: 2; }
+.dg-svg .punta { fill: var(--dg-fg); }
+.dg-svg .c { fill: var(--dg-bg); stroke: var(--dg-muted); stroke-width: 2; }
+.dg-svg .n { fill: color-mix(in srgb, #f0a30a 28%, var(--dg-bg)); stroke: #f0a30a; stroke-width: 3; }
+.dg-svg .bl { fill: color-mix(in srgb, #3b82f6 22%, var(--dg-bg)); stroke: #6c8ebf; stroke-width: 2; }
+.dg-svg .mn { fill: color-mix(in srgb, #4caf50 22%, var(--dg-bg)); stroke: #82b366; stroke-width: 2; }
+.dg-svg .hd { fill: var(--dg-bg); stroke: var(--dg-muted); stroke-width: 2; }
+.dg-svg .anell { fill: none; stroke: var(--dg-f1); stroke-width: 3; }
+
+/* Transicions */
+.dg-svg .el, .dg-svg .orig, .dg-svg .nou, .dg-svg .paella, .dg-svg .marca {
+    transition: opacity 0.5s, transform 0.9s ease-in-out, fill 0.5s, stroke 0.5s;
+}
+.dg-svg .el { opacity: 0; }
+
+/* Pas 1: avantpassat comú i commit a aplicar */
+.dg[data-pas="1"] .pas1 { opacity: 1; }
+.dg[data-pas="1"] .marca { fill: color-mix(in srgb, #f0a30a 28%, var(--dg-bg)); stroke: #f0a30a; stroke-width: 3; }
+
+/* HEAD: unit a paella (0,1) -> detached a main (2) -> a la còpia (3) -> unit a paella nova (4) */
+.dg[data-pas="0"] .head-a, .dg[data-pas="1"] .head-a { opacity: 1; }
+.dg[data-pas="2"] .head-b { opacity: 1; }
+.dg[data-pas="3"] .head-c { opacity: 1; }
+.dg[data-pas="4"] .head-d { opacity: 1; }
+
+/* Pas 3: la còpia surt de l'original i llisca fins a la nova base */
+.dg-svg .nou { opacity: 0; transform: translate(-170px, 170px); }
+.dg[data-pas="3"] .nou, .dg[data-pas="4"] .nou { opacity: 1; transform: none; }
+
+/* Pas 4: l'etiqueta paella es mou al nou commit i l'original s'atenua */
+.dg[data-pas="4"] .paella { transform: translate(170px, -167px); }
+.dg[data-pas="4"] .orig { opacity: 0.35; }
+.dg[data-pas="4"] .orig .c { stroke-dasharray: 6 5; }
+.dg[data-pas="4"] .pas4 { opacity: 1; }
+
+/* ------------------------------------------------------------ Controls */
+.dg-controls { margin-top: 0.8em; }
+.dg-passos { display: flex; gap: 0.35em; flex-wrap: wrap; }
+.dg-controls button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    padding: 0.3em 0.75em 0.3em 0.35em;
+    border: 1px solid var(--dg-line);
+    border-radius: 0.4em;
+    background: var(--dg-bg);
+    color: var(--dg-fg);
+    font: inherit;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.dg-controls button:hover { border-color: var(--c, var(--dg-muted)); }
+.dg-controls button:focus-visible { outline: 2px solid var(--c, var(--md-accent-fg-color)); outline-offset: 2px; }
+.dg-controls .dg-play { margin-left: auto; padding-left: 0.75em; }
+.dg-num {
+    display: inline-grid;
+    place-items: center;
+    width: 1.6em;
+    height: 1.6em;
+    border-radius: 50%;
+    background: var(--c, var(--dg-muted));
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.9em;
+}
+.dg[data-pas="0"] [data-pas="0"], .dg[data-pas="1"] [data-pas="1"], .dg[data-pas="2"] [data-pas="2"],
+.dg[data-pas="3"] [data-pas="3"], .dg[data-pas="4"] [data-pas="4"] {
+    background: var(--c, var(--dg-muted));
+    border-color: var(--c, var(--dg-muted));
+    color: #fff;
+}
+.dg-controls button[aria-selected="true"] .dg-num { background: rgba(255, 255, 255, 0.25); }
+
+/* ------------------------------------------------------------ Panell */
+.dg-panell {
+    margin-top: 0.8em;
+    padding: 0.8em 1em 0.9em;
+    border-radius: 0.4em;
+    border: 1px solid var(--dg-soft);
+    border-left: 3px solid var(--c, var(--dg-line));
+    display: grid; /* tots els textos en la mateixa cel·la: l'altura no balla */
+}
+.dg-panell p { margin: 0 0 0.4em; }
+.dg-titol { display: flex; align-items: center; gap: 0.5em; font-weight: 700; font-size: 1.05em; }
+.dg-text { grid-area: 1 / 1; visibility: hidden; }
+.dg[data-pas="0"] [data-per="0"], .dg[data-pas="1"] [data-per="1"], .dg[data-pas="2"] [data-per="2"],
+.dg[data-pas="3"] [data-per="3"], .dg[data-pas="4"] [data-per="4"] { visibility: visible; }
+.dg[data-pas="1"] .dg-panell { --c: var(--dg-f1); }
+.dg[data-pas="2"] .dg-panell { --c: var(--dg-f2); }
+.dg[data-pas="3"] .dg-panell { --c: var(--dg-f3); }
+.dg[data-pas="4"] .dg-panell { --c: var(--dg-f4); }
+
+@media screen and (max-width: 44.9375em) {
+    .dg-figura { overflow-x: auto; }
+    .dg-svg { min-width: 560px; }
+    .dg-panell { display: block; }
+    .dg-text { display: none; }
+    .dg[data-pas="0"] [data-per="0"], .dg[data-pas="1"] [data-per="1"], .dg[data-pas="2"] [data-per="2"],
+    .dg[data-pas="3"] [data-per="3"], .dg[data-pas="4"] [data-per="4"] { display: block; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dg-svg * { transition: none !important; }
+}
