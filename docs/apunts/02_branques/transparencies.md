@@ -3,6 +3,7 @@ template: slides.html
 title: "Transparències: Branques"
 icon: lucide/presentation
 alias: branques-slides
+transition: fade
 ---
 
 <div class="slide-header-logos">

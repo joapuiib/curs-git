@@ -98,7 +98,16 @@ figure:has(> .dgp) { width: 100%; }
 
 .dgp-svg .el { opacity: 0; }
 .dgp-svg .el, .dgp-svg .orig, .dgp-svg .nou, .dgp-svg .paella, .dgp-svg .marca * {
-    transition: opacity .5s, transform .9s ease-in-out, fill .4s, stroke .4s, r .4s;
+    transition: opacity .15s, transform .6s cubic-bezier(.4, 0, .2, 1), fill .4s, stroke .4s, r .4s;
+}
+/* el que ja hi era es mou primer, després apareix el nou i al final la nota */
+.dgp[data-pas="1"] .pas1, .dgp[data-pas="2"] .pas2, .dgp[data-pas="3"] .pas3, .dgp[data-pas="4"] .pas4, .dgp[data-pas="5"] .pas5,
+.dgp[data-pas="0"] .head-a, .dgp[data-pas="1"] .head-a, .dgp[data-pas="2"] .head-b, .dgp[data-pas="3"] .head-c,
+.dgp[data-pas="4"] .head-d, .dgp[data-pas="5"] .head-d {
+    transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1);
+}
+.dgp[data-pas="2"] .pas2.nt, .dgp[data-pas="3"] .pas3.nt, .dgp[data-pas="4"] .pas4.nt, .dgp[data-pas="5"] .pas5.nt {
+    transition-delay: .6s, 0s;
 }
 .dgp[data-pas="1"] .pas1, .dgp[data-pas="2"] .pas2, .dgp[data-pas="3"] .pas3, .dgp[data-pas="4"] .pas4,
 .dgp[data-pas="5"] .pas5 { opacity: 1; }
@@ -117,6 +126,11 @@ figure:has(> .dgp) { width: 100%; }
 .dgp[data-pas="5"] .paella { transform: translate(101.4px, -176px); }
 .dgp[data-pas="5"] .paella-st, .dgp[data-pas="5"] .main-st { opacity: 0; }
 .dgp[data-pas="5"] .main-t { transform: translate(140.0px, 0); }
+.dgp-svg .head-t { transition: transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-pas="2"] .head-t { transform: translate(54.6px, -88px); }
+.dgp[data-pas="3"] .head-t { transform: translate(194.6px, -88px); }
+.dgp[data-pas="4"] .head-t { transform: translate(140px, -176px); }
+.dgp[data-pas="5"] .head-t { transform: translate(175.4px, -176px); }
 .dgp[data-pas="5"] .head-d { transform: translate(35.4px, 0); }
 .dgp[data-pas="5"] .nou .nd { fill: var(--c-main); }
 .dgp[data-pas="5"] .nou .edge { stroke: var(--c-main); }

@@ -77,7 +77,7 @@ class Style:
     def final_note(self):
         o = []
         for n, (l1, l2) in self.NOTES.items():
-            o.append(f'<g class="el pas{n}"><text class="n1 n1-{n}" x="{X["new"]}" y="198">{l1}</text>'
+            o.append(f'<g class="el pas{n} nt"><text class="n1 n1-{n}" x="{X["new"]}" y="198">{l1}</text>'
                      f'<text class="n2" x="{X["new"]}" y="217">{l2}</text></g>')
         return "".join(o)
 
@@ -142,16 +142,20 @@ class Style:
         o.append(f'<g class="orig">{self.edge(P("orig", ORIG_Y), P("merge", MAIN_Y), "p", True)}'
                  f'{self.node("orig", "p", "marca")}</g>')
         o.append(f'<g class="el pas1">{self.to_apply()}</g>')
-        # HEAD a
-        o.append(f'<g class="el head-a">{self.tag(x["orig"], HEADY2, "HEAD", "h")}{self.stem(x["orig"], HEADY2 + 13, TAGY2 - 13)}</g>')
+        # HEAD: una sola etiqueta que es mou; només els pals que la lliguen apareixen i desapareixen
+        w = self.tagw("HEAD")
+        def lateral(k):
+            cx = x[k] + self.hw + 12 + w / 2
+            return f'<path class="stem" d="M{x[k]+self.hw+3},{MAIN_Y} L{cx-w/2},{MAIN_Y}"/>'
+        o.append(f'<g class="el head-a">{self.stem(x["orig"], HEADY2 + 13, TAGY2 - 13)}</g>')
         o.append(f'<g class="paella">{self.tag(x["orig"], TAGY2, "paella", "p")}</g>')
         o.append(f'<g class="paella-st">{self.stem(x["orig"], TAGY2 + 13, ORIG_Y - self.hh - 2)}</g>')
-        # HEAD detached
-        o.append(f'<g class="el head-b">{self.hstem("beg")}</g>')
+        o.append(f'<g class="el head-b">{lateral("beg")}</g>')
         # nou
         o.append(f'<g class="nou">{self.edge(P("new", MAIN_Y), P("beg", MAIN_Y), "p")}{self.node("new", "p")}</g>')
-        o.append(f'<g class="el head-c">{self.hstem("new")}</g>')
-        o.append(f'<g class="el head-d">{self.tag(x["new"], HEADY1, "HEAD", "h")}{self.stem(x["new"], HEADY1 + 13, TAGY - 13)}</g>')
+        o.append(f'<g class="el head-c">{lateral("new")}</g>')
+        o.append(f'<g class="el head-d">{self.stem(x["new"], HEADY1 + 13, TAGY - 13)}</g>')
+        o.append(f'<g class="head-t">{self.tag(x["orig"], HEADY2, "HEAD", "h")}</g>')
         o.append(self.final_note())
         o.append("</g></svg>")
         return "".join(o)
@@ -212,7 +216,16 @@ TITLES = {"a": "A · Rails — línies de branca gruixudes i etiquetes de color"
 CSS_STATE = """
 .dg-svg .el { opacity: 0; }
 .dg-svg .el, .dg-svg .orig, .dg-svg .nou, .dg-svg .paella, .dg-svg .marca * {
-    transition: opacity .5s, transform .9s ease-in-out, fill .4s, stroke .4s, r .4s;
+    transition: opacity .15s, transform .6s cubic-bezier(.4, 0, .2, 1), fill .4s, stroke .4s, r .4s;
+}
+/* el que ja hi era es mou primer, després apareix el nou i al final la nota */
+.dg[data-pas="1"] .pas1, .dg[data-pas="2"] .pas2, .dg[data-pas="3"] .pas3, .dg[data-pas="4"] .pas4, .dg[data-pas="5"] .pas5,
+.dg[data-pas="0"] .head-a, .dg[data-pas="1"] .head-a, .dg[data-pas="2"] .head-b, .dg[data-pas="3"] .head-c,
+.dg[data-pas="4"] .head-d, .dg[data-pas="5"] .head-d {
+    transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1);
+}
+.dg[data-pas="2"] .pas2.nt, .dg[data-pas="3"] .pas3.nt, .dg[data-pas="4"] .pas4.nt, .dg[data-pas="5"] .pas5.nt {
+    transition-delay: .6s, 0s;
 }
 .dg[data-pas="1"] .pas1, .dg[data-pas="2"] .pas2, .dg[data-pas="3"] .pas3, .dg[data-pas="4"] .pas4,
 .dg[data-pas="5"] .pas5 { opacity: 1; }
@@ -231,6 +244,11 @@ CSS_STATE = """
 .dg[data-pas="5"] .paella { transform: translate(DXPpx, -176px); }
 .dg[data-pas="5"] .paella-st, .dg[data-pas="5"] .main-st { opacity: 0; }
 .dg[data-pas="5"] .main-t { transform: translate(DXMpx, 0); }
+.dg-svg .head-t { transition: transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dg[data-pas="2"] .head-t { transform: translate(HT2); }
+.dg[data-pas="3"] .head-t { transform: translate(HT3); }
+.dg[data-pas="4"] .head-t { transform: translate(HT4); }
+.dg[data-pas="5"] .head-t { transform: translate(HT5); }
 .dg[data-pas="5"] .head-d { transform: translate(DXHpx, 0); }
 .dg[data-pas="5"] .nou .nd { fill: var(--c-main); }
 .dg[data-pas="5"] .nou .edge { stroke: var(--c-main); }
@@ -401,6 +419,11 @@ def main():
     dxm = X["new"] + 6 + a.tagw("main") / 2 - c2
     dxp = 140 - (6 + a.tagw("paella") / 2)
     cs = CSS_STATE.replace("DXPpx", f"{dxp:.1f}px").replace("DXMpx", f"{dxm:.1f}px").replace("DXHpx", f"{6 + a.tagw('main') / 2:.1f}px")
+    w = a.tagw("HEAD")
+    ht = lambda k: f"{X[k] + a.hw + 12 + w / 2 - X['orig']:.1f}px, {MAIN_Y - HEADY2}px"
+    cs = (cs.replace("HT2", ht("beg")).replace("HT3", ht("new"))
+          .replace("HT4", f"{X['new'] - X['orig']}px, {HEADY1 - HEADY2}px")
+          .replace("HT5", f"{X['new'] - X['orig'] + 6 + a.tagw('main') / 2:.1f}px, {HEADY1 - HEADY2}px"))
     body = (base + vars_ + controls + cs + COMMON).replace(":root[data-theme=dark]", '[data-md-color-scheme="slate"]')
     out_css = "/* Diagrama de rebase (generat per scripts/gen_diagrama_rebase.py). No s'edita a mà. */\n" + pref(body)
     (ROOT / "docs/stylesheets/diagrama.css").write_text(out_css, encoding="utf-8")

@@ -19,6 +19,8 @@ A = R.A()
 HW = HH = 11
 GAP = 7
 RAD = 18
+MOVE = "cubic-bezier(.4, 0, .2, 1)"
+POP = "cubic-bezier(.3, 1.5, .6, 1)"
 LANES = {"main": "m", "menjar": "p", "beguda": "b", "neteja": "n"}
 
 
@@ -49,14 +51,14 @@ def node(x, y, lane, msg, h, side="below"):
 
 def edge_h(child, parent, lane):
     (cx, cy), (px, py) = child, parent
-    return f'<path class="edge e-{lane}" d="M{cx-HW},{cy} L{px+HW+GAP},{py}"/>'
+    return f'<path class="edge e-{lane}" pathLength="100" d="M{cx-HW},{cy} L{px+HW+GAP},{py}"/>'
 
 
 def edge_down(child, px, end_y, lane):
     """Branca que ix cap avall: horitzontal des del fill, corba i vertical fins a `end_y`."""
     cx, cy = child
     d = f"M{cx-HW},{cy} L{px+RAD},{cy} Q{px},{cy} {px},{cy-RAD} L{px},{end_y}"
-    return f'<path class="edge e-{lane}" d="{d}"/>'
+    return f'<path class="edge e-{lane}" pathLength="100" d="{d}"/>'
 
 
 def edge_merge(src, dst, lane):
@@ -64,7 +66,7 @@ def edge_merge(src, dst, lane):
     sx, sy = src
     dx, dy = dst
     d = f"M{sx+HW+GAP},{sy} L{dx-RAD},{sy} Q{dx},{sy} {dx},{sy-RAD} L{dx},{dy+HH+GAP}"
-    return f'<path class="edge e-{lane}" d="{d}"/>'
+    return f'<path class="edge e-{lane}" pathLength="100" d="{d}"/>'
 
 
 def ring(x, y):
@@ -89,14 +91,14 @@ class Scene:
             v.cmds = [self.cmds[m] for m in estats]
         return v
 
-    def add(self, svg, vis="all", move=None, dim=()):
+    def add(self, svg, vis="all", move=None, dim=(), nota=False, recolor=None):
         i = len(self.els)
         self.els.append(dict(cls=f"{self.key}{i}", svg=svg, vis=set(range(self.n + 1)) if vis == "all" else set(vis),
-                             move=move or {}, dim=set(dim)))
+                             move=move or {}, dim=set(dim), nota=nota, recolor=recolor or {}))
 
     def note(self, step, l1, l2, x, y):
         self.add(f'<text class="n1 n1-2" x="{x}" y="{y}">{escape(l1)}</text>'
-                 f'<text class="n2" x="{x}" y="{y+19}">{escape(l2)}</text>', vis={step})
+                 f'<text class="n2" x="{x}" y="{y+19}">{escape(l2)}</text>', vis={step}, nota=True)
 
     def svg(self):
         o = [f'<svg class="dg-svg" viewBox="0 0 {self.w} {self.h}" role="img" aria-label="{escape(self.label)}" '
@@ -116,13 +118,36 @@ class Scene:
                 if m not in self.estats:
                     continue
                 n = self.estats.index(m)
-                op = (.38 if m in e["dim"] else 1) if m in e["vis"] else 0
-                rule = f'.dg[data-esc="{self.key}"][data-pas="{n}"] .{e["cls"]} {{ opacity: {op};'
+                visible = m in e["vis"]
+                op = (.38 if m in e["dim"] else 1) if visible else 0
+                sel = f'.dg[data-esc="{self.key}"][data-pas="{n}"] .{e["cls"]}'
+                # ordre: primer es mou el que ja hi era, després apareix el nou i al final la nota
+                retard = ".6s" if e["nota"] else ".3s"
+                if visible:
+                    trans = f"opacity .35s ease {retard}, transform .6s {MOVE}"
+                else:
+                    trans = f"opacity .15s ease, transform .6s {MOVE}"
+                rule = f'{sel} {{ opacity: {op}; transition: {trans};'
                 if dx or dy:
                     rule += f' transform: translate({dx:.1f}px, {dy:.1f}px);'
                 out.append(rule + " }")
+                if 'class="edge' in e["svg"]:      # les línies es dibuixen i els commits creixen
+                    if visible:
+                        out.append(f'{sel} .edge {{ stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }}')
+                    else:
+                        out.append(f'{sel} .edge {{ stroke-dashoffset: 100; transition: stroke-dashoffset 0s .2s, stroke .5s; }}')
+                if 'class="nd' in e["svg"]:
+                    if visible:
+                        out.append(f'{sel} .nd {{ transform: scale(1); transition: transform .45s {POP} .3s, fill .5s; }}')
+                    else:
+                        out.append(f'{sel} .nd {{ transform: scale(.3); transition: transform 0s .2s, fill .5s; }}')
                 if m in e["dim"]:
-                    out.append(f'.dg[data-esc="{self.key}"][data-pas="{n}"] .{e["cls"]} .edge {{ stroke-dasharray: 5 5; }}')
+                    out.append(f'{sel} .edge {{ stroke-dasharray: 3 3; }}')
+                if m in e["recolor"]:             # canvi de color sense amagar l'element
+                    c = e["recolor"][m]
+                    tn = {"m": "main", "p": "feat"}[c]
+                    out.append(f'{sel} .nd {{ fill: var(--c-{tn}); }} {sel} .edge {{ stroke: var(--c-{tn}); }} '
+                               f'{sel} .tg {{ fill: var(--c-{tn}-t); }}')
         return "\n".join(out)
 
     def nav(self):
@@ -236,26 +261,25 @@ def escena_branques():
         bx, by = side[n]
         s.add(edge_down((bx, by), C0X, ends[n], LANES[n]) + node(bx, by, LANES[n], *msgs[n], "right"),
               vis=range(first[n], 10), dim={9} if n == "neteja" else ())
-    # HEAD damunt de les etiquetes (passos 0-2 i 6)
+    # HEAD: una sola etiqueta que es mou (damunt de les etiquetes o al costat del commit);
+    # només els pals que la lliguen canvien amb un fonedís
     wh = tw("HEAD")
-    head_top = (tag(row["main"], HEADY, "HEAD", "h") + stem(row["main"], HEADY + 13, row["main"], TAGY - 13))
-    s.add(head_top, vis={0, 1, 2, 4, 6, 8, 9},
-          move={0: (C0X - row["main"], 0), 1: (0, 0), 2: (row["menjar"] - row["main"], 0),
-                4: (row["beguda"] - row["main"], 0), 6: (row["neteja"] - row["main"], 0), 8: (C0X - row["main"], 0)})
-    # HEAD al costat de l'etiqueta del commit (passos 3-5)
+
     def head_side(n):
         bx, by = side[n]
-        w = tw(n)
-        hx = bx + w / 2 + 12 + wh / 2
-        return hx, by - 34
-    hx0, hy0 = head_side("menjar")
+        return bx + tw(n) / 2 + 12 + wh / 2, by - 34
+    hx = {n: head_side(n) for n in names[1:]}
+    mv_top = {0: (C0X - row["main"], 0), 1: (0, 0), 2: (row["menjar"] - row["main"], 0),
+              4: (row["beguda"] - row["main"], 0), 6: (row["neteja"] - row["main"], 0), 8: (C0X - row["main"], 0)}
+    mv_tag = dict(mv_top)
+    for st, n in ((3, "menjar"), (5, "beguda"), (7, "neteja")):
+        mv_tag[st] = (hx[n][0] - row["main"], hx[n][1] - HEADY)
+    s.add(stem(row["main"], HEADY + 13, row["main"], TAGY - 13), vis={0, 1, 2, 4, 6, 8, 9}, move=mv_top)
+    x0, y0 = hx["menjar"]
     sx = side["menjar"][0] + tw("menjar") / 2
-    base = tag(hx0, hy0, "HEAD", "h") + stem(sx + 1, hy0, hx0 - wh / 2, hy0)
-    mv = {3: (0, 0)}
-    for st, n in ((5, "beguda"), (7, "neteja")):
-        hx, hy = head_side(n)
-        mv[st] = (hx - hx0, hy - hy0)
-    s.add(base, vis={3, 5, 7}, move=mv)
+    mv_st = {st: (hx[n][0] - x0, hx[n][1] - y0) for st, n in ((3, "menjar"), (5, "beguda"), (7, "neteja"))}
+    s.add(stem(sx + 1, y0, x0 - wh / 2, y0), vis={3, 5, 7}, move=mv_st)
+    s.add(tag(row["main"], HEADY, "HEAD", "h"), move=mv_tag)
     # missatges
     nx, ny = 520, MAIN + 4
     s.cmds = cmds
@@ -287,15 +311,13 @@ def escena_ff():
     c1, c2 = M1X - 6 - w1 / 2, M1X + 6 + w2 / 2
     top = Y - HH - 2
     # menjar conserva el seu color fins que es fusiona i passa al de main
-    s.add(edge_h((M1X, Y), (C0X, Y), "p") + node(M1X, Y, "p", "Menjar", "5e3a1c9", "below"), vis={0})
-    s.add(edge_h((M1X, Y), (C0X, Y), "m") + node(M1X, Y, "m", "Menjar", "5e3a1c9", "below"), vis={1})
+    s.add(edge_h((M1X, Y), (C0X, Y), "p") + node(M1X, Y, "p", "Menjar", "5e3a1c9", "below"), recolor={1: "m"})
     s.add(node(C0X, Y, "m", "Commit inicial", "8d2f6a4", "below"))
     # main: abans damunt del commit inicial i després al costat de menjar
     s.add(tag(c2, TAGY, "main", "m"), move={0: (C0X - c2, 0), 1: (0, 0)})
     s.add(stem(C0X, TAGY + 13, C0X, top), vis={0})
     s.add(stem(M1X + 28, TAGY + 12, M1X, top), vis={1})
-    s.add(tag(c1, TAGY, "menjar", "p"), vis={0}, move={0: (M1X - c1, 0), 1: (0, 0)})
-    s.add(tag(c1, TAGY, "menjar", "m"), vis={1}, move={0: (M1X - c1, 0), 1: (0, 0)})
+    s.add(tag(c1, TAGY, "menjar", "p"), move={0: (M1X - c1, 0), 1: (0, 0)}, recolor={1: "m"})
     s.add(stem(M1X, TAGY + 13, M1X, top), vis={0})
     s.add(stem(M1X - 28, TAGY + 12, M1X, top), vis={1})
     s.add(tag(c2, HEADY, "HEAD", "h") + stem(c2, HEADY + 13, c2, TAGY - 13), move={0: (C0X - c2, 0), 1: (0, 0)})
@@ -353,7 +375,10 @@ SCENES = [_BR.vista(k, e, h, *AMPLE.get(k, (None, None))) for k, e, h in SECCION
 
 def main():
     css = ["/* Escenes dels diagrames de branques (generat per scripts/gen_diagrames_branques.py). */",
-           ".dg-svg .xel { opacity: 0; transition: opacity .5s, transform .9s ease-in-out; }",
+           ".dg-svg .xel { opacity: 0; transition: opacity .15s, transform .6s cubic-bezier(.4, 0, .2, 1); }",
+           ".dg-svg .xel .edge { stroke-dasharray: 100; stroke-dashoffset: 100; }",
+           ".dg-svg .xel .tg { transition: fill .5s; }",
+           ".dg-svg .xel .nd { transform-box: fill-box; transform-origin: center; transform: scale(.3); }",
            ".dg-a .n-b { fill: var(--c-b); } .dg-a .e-b { stroke: var(--c-b); } .dg-a .t-b { fill: var(--c-b); }",
            ".dg-a .n-n { fill: var(--c-n); } .dg-a .e-n { stroke: var(--c-n); } .dg-a .t-n { fill: var(--c-n); }",
            ".dg { --c-b: #8a63b8; --c-n: #c25b7e; }",
