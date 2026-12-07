@@ -185,7 +185,7 @@ Per a fer canvis en una branca, cal seguir aquests passos:
 2. Fer els canvis desitjats.
 3. Confirmar els canvis amb `git commit`.
 
-Quan es fa un _commit_ en una branca, el punter de la branca actual (`HEAD`) avança al nou _commit_.
+Quan es fa un _commit_ en una branca, el punter de la branca actual avança al nou _commit_.
 
 ??? example "Exemple: Canvis en la branca `menjar`"
     S'afigen dos productes al fitxer `menjar.txt` en la branca `menjar`.
@@ -304,9 +304,11 @@ La __fusió de branques__ (_merge_) és el procés de combinar els canvis d'una 
 Aquest procés es fa amb l'ordre:
 
 ```bash
-git merge <branca>
+git merge [--ff-only | --no-ff] <branca>
 ```
 
+- `[--ff-only]`: (opcional) només fa la fusió si pot ser una [fusió directa](#fusio-directa).
+- `[--no-ff]`: (opcional) crea sempre un _commit_ de fusió, encara que la fusió puga ser directa.
 - `<branca>`: nom de la branca que es vol fusionar amb la __branca actual__.
 
 !!! important "La __fusió de branques__ sempre incorpora els canvis de la branca indicada sobre la __branca actual__ (on es troba el `HEAD`)."
@@ -321,12 +323,12 @@ o amb un [__commit de fusió__](#fusio-de-branques-divergents) (_merge commit_).
 
 
 ### Fusió directa
-La __fusió directa__ (_fast-forward_) es produeix quan la branca actual (`HEAD`) no té cap _commit_ nou
-des que es va crear la branca que es vol fusionar. És a dir, la branca actual està __darrere__
-de la branca que es vol fusionar i la història és __lineal__.
+La __fusió directa__ (_fast-forward_) es produeix quan la branca actual no té cap _commit_ que
+no estiga també en la branca que es vol fusionar. És a dir, només està __endarrerida__ i la història
+és __lineal__.
 
-Aquesta fusió consisteix a avançar el punter de la branca actual (`HEAD`)
-fins on es troba la branca que es vol fusionar.
+En aquest cas, Git no ha de combinar res: n'hi ha prou amb avançar el punter de la branca actual
+fins al _commit_ de l'altra branca, sense crear cap _commit_ nou.
 
 /// html | div.dgp-llista[data-diagrama=escena-ff-1 data-base="0"]
 
@@ -341,9 +343,9 @@ fins on es troba la branca que es vol fusionar.
 
 !!! important "La __fusió directa__ és la manera més senzilla i neta de fusionar branques, ja que no crea cap _commit_ addicional i manté una __història lineal__ i fàcil de seguir."
 
-!!! info "Per a assegurar que la fusió és directa, es pot utilitzar l'opció `--ff-only`."
+!!! info "Per a assegurar que la fusió és directa, es pot utilitzar `git merge --ff-only <branca>`."
     Si la fusió no pot ser directa, Git mostra un error i no la fa.
-    També es pot configurar Git perquè només faça fusions directes:
+    També es pot configurar Git perquè, per defecte, només faça fusions directes:
 
     ```bash
     git config --global merge.ff only
@@ -393,8 +395,8 @@ Si no se n'especifica cap, s'obri l'editor de text configurat per defecte
 
 !!! warning "Aquest tipus de fusió no és tan neta com la __fusió directa__ (_fast-forward_), ja que la història del projecte es torna més complexa i __no lineal__."
 
-!!! info "Per a forçar que la fusió es faça amb un __commit de fusió__, es pot utilitzar l'opció `--no-ff`."
-    També es pot configurar Git perquè sempre utilitze aquesta opció:
+!!! info "Per a forçar que la fusió es faça amb un __commit de fusió__, es pot utilitzar `git merge --no-ff <branca>`."
+    També es pot configurar Git perquè, per defecte, sempre cree un _commit_ de fusió:
 
     ```bash
     git config --global merge.ff no
@@ -407,15 +409,17 @@ Si no se n'especifica cap, s'obri l'editor de text configurat per defecte
     --8<-- "docs/files/branques/stdout/branques/before_no_ff.txt"
     ```
 
-    A continuació, es fusiona la branca `beguda` en la branca `main`.
+    A continuació, es fusiona la branca `beguda` en la branca `main`. Primer s'intenta amb l'opció
+    `--ff-only`, per a veure què passa quan la fusió directa no és possible.
 
     ```shellconsole
     --8<-- "docs/files/branques/stdout/branques/after_no_ff.txt"
     ```
 
-    1. L'opció `-m` permet indicar el missatge del _commit_ de fusió.
+    1. Les branques han divergit, de manera que Git mostra un error i no fa la fusió.
+    2. L'opció `-m` permet indicar el missatge del _commit_ de fusió.
         Si no s'especifica, s'obri l'editor de text per a escriure'l.
-    2. Igual que abans, s'han incorporat els canvis de la branca `beguda` en la branca `main`.
+    3. Igual que abans, s'han incorporat els canvis de la branca `beguda` en la branca `main`.
 
     El repositori queda amb un __commit de fusió__ que incorpora els canvis de la branca `beguda`
     en la branca `main` (pas 2 de la [@figure-no-ff]).
@@ -520,7 +524,7 @@ git rebase <nova_base> [<branca>]
 
 - `<nova_base>`: nom de la branca que es vol utilitzar com a nova base.
 - `[<branca>]`: (opcional) nom de la branca a la qual es vol canviar la base.
-    Si no s'especifica, es canvia la base de la branca actual (`HEAD`).
+    Si no s'especifica, es canvia la base de la branca actual.
     Si s'especifica, l'operació fa automàticament un `git checkout <branca>` abans de començar.
 
 !!! docs "Documentació oficial de :simple-git: Git"

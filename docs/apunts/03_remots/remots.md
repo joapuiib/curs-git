@@ -257,7 +257,7 @@ git push [-u | --set-upstream] [<remot> [<branca>]]
 - `[<remot>]`: (opcional) àlies del repositori remot.
     Si no s'especifica, s'utilitza el remot associat prèviament amb `--set-upstream`.
 - `[<branca>]`: (opcional) nom de la branca local que es vol publicar.
-    Si no s'especifica, s'utilitza la branca actual (`HEAD`).
+    Si no s'especifica, s'utilitza la branca actual.
 
 !!! docs "Documentació oficial: [:lucide-external-link: `git push`](https://git-scm.com/docs/git-push) – :simple-git: Git"
 

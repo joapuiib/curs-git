@@ -41,7 +41,7 @@ Per a canviar de branca, hi ha dues ordres equivalents:
 ## Fusió de branques locals
 La fusió incorpora els canvis d'una branca en la branca actual:
 
-- __`git merge <nom_branca>`__: fusiona la branca especificada en la branca actual (`HEAD`).
+- __`git merge <nom_branca>`__: fusiona la branca especificada en la branca actual.
     Per defecte, intenta fer una fusió _fast-forward_ i, si no és possible, crea un _commit_ de fusió.
     Si hi ha conflictes, el repositori entra en l'estat `MERGING` i cal resoldre'ls.
 
@@ -54,7 +54,7 @@ La fusió incorpora els canvis d'una branca en la branca actual:
 ## Canvi de base
 El canvi de base permet integrar canvis de branques divergents mantenint una història lineal:
 
-- __`git rebase <nom_branca>`__: canvia la base de la branca actual (`HEAD`) a la branca especificada.
+- __`git rebase <nom_branca>`__: canvia la base de la branca actual a la branca especificada.
     Si hi ha conflictes, el repositori entra en l'estat `REBASING` i cal resoldre'ls.
 
 - __`git rebase --continue`__: en l'estat `REBASING`, continua el procés de canvi de base
