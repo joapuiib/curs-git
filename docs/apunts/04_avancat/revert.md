@@ -1,7 +1,7 @@
 ---
 template: document.html
 title: "Revert"
-icon: material/book-open-variant
+icon: lucide/book-open
 alias: revert
 comments: true
 tags:
@@ -23,7 +23,7 @@ git revert <ref>
 
 - `<ref>`: referència del _commit_ que es vol desfer.
 
-!!! docs "Documentació oficial: [:octicons-link-external-16: `git revert`](https://git-scm.com/docs/git-revert) – :simple-git: Git"
+!!! docs "Documentació oficial: [:lucide-external-link: `git revert`](https://git-scm.com/docs/git-revert) – :simple-git: Git"
 
 ![Funcionament de git revert](img/revert/revert.light.png#only-light)
 ![Funcionament de git revert](img/revert/revert.dark.png#only-dark)
@@ -62,7 +62,7 @@ Aquest procés posa el repositori en l'estat `REVERTING` i afig els canvis a l'_
 (_Staging Area_). En aquest punt, es poden revertir més _commits_ o finalitzar el procés
 amb `git revert --continue`.
 
-!!! info "Més informació: [:octicons-link-external-16: How can I revert multiple Git commits?](https://stackoverflow.com/questions/1463340/how-can-i-revert-multiple-git-commits) – :simple-stackoverflow: StackOverflow"
+!!! info "Més informació: [:lucide-external-link: How can I revert multiple Git commits?](https://stackoverflow.com/questions/1463340/how-can-i-revert-multiple-git-commits) – :simple-stackoverflow: StackOverflow"
 
 ??? example "Exemple: Revertir diversos _commits_"
     Es desfan diversos _commits_ i es crea un únic _commit_ amb tots els canvis.

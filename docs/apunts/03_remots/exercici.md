@@ -1,7 +1,7 @@
 ---
 template: document.html
 title: "Exercici: Remots"
-icon: material/pencil-outline
+icon: lucide/pencil
 alias: remots-exercici
 ---
 
@@ -359,14 +359,14 @@ A continuació es recullen els errors que apareixen amb més freqüència en aqu
 
 ### No incorporar els canvis remots amb un canvi de base
 Executar directament `git pull` crea un __commit de fusió__, i la història del repositori deixa de ser lineal
-(vegeu [:material-book-open-variant: Remots - Incorporació de canvis][pull-rebase]).
+(vegeu [:lucide-book-open: Remots - Incorporació de canvis][pull-rebase]).
 
 [pull-rebase]: remots.md#git-pull-rebase
 
 ### Concloure el `rebase` amb un _commit_
 Després de resoldre els conflictes d'un `rebase`, cal concloure el procés amb `git add`
 i `git rebase --continue` (vegeu
-[:material-book-open-variant: Branques - Resolució de conflictes en un canvi de base][rebase]).
+[:lucide-book-open: Branques - Resolució de conflictes en un canvi de base][rebase]).
 
 [rebase]: ../02_branques/branques.md#resolucio-de-conflictes-en-un-canvi-de-base
 
@@ -381,12 +381,12 @@ i `git rebase --continue` (vegeu
     ```
 
 
-## :material-rocket-launch-outline:{ style="color: var(--md-admonition-color--extension)" } Ampliacions
+## :lucide-rocket:{ style="color: var(--md-admonition-color--extension)" } Ampliacions
 
 Si has acabat l'exercici, pots aprofundir amb aquesta proposta:
 
 - Configura `git pull` perquè només permeta incorporar els canvis amb una
-    [:material-book-open-variant: fusió directa][fusio-directa]. Després, comprova'n el funcionament
+    [:lucide-book-open: fusió directa][fusio-directa]. Després, comprova'n el funcionament
     executant `git pull` en una situació que requerisca una fusió de branques divergents.
 
 [fusio-directa]: ../02_branques/branques.md#fusio-directa

@@ -1,7 +1,7 @@
 ---
 template: document.html
 title: "Exercici: Branques"
-icon: material/pencil-outline
+icon: lucide/pencil
 alias: branques-exercici
 ---
 

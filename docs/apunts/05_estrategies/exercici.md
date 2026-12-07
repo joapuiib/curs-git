@@ -1,7 +1,7 @@
 ---
 template: document.html
 title: "Exercici: Estratègies de ramificació"
-icon: material/pencil-outline
+icon: lucide/pencil
 alias: estrategies-exercici
 ---
 
@@ -108,7 +108,7 @@ Escriu les ordres en la terminal del navegador. Cada pas es marca automàticamen
     ///# error | ahead((branch('dev') ? 'dev' : 'develop'), 'main') > 0 # Has fet _commits_ en la branca `develop`, però en aquest pas només es fan en les branques de funcionalitat. Des de `develop`, elimina'ls amb `git reset --hard main` i fes-los en la branca que toca.
     ///# error | ahead('main', (branch('dev') ? 'dev' : 'develop')) > 0 # Has fet _commits_ en la branca `main`, però en aquest pas només es fan en les branques de funcionalitat. Des de `main`, elimina'ls amb `git reset --hard develop` i fes-los en la branca que toca.
 
-    > Cada pel·lícula ha d'estar en un :octicons-git-commit-16: _commit_ diferent.
+    > Cada pel·lícula ha d'estar en un :lucide-git-commit-horizontal: _commit_ diferent.
 
 7. Fes el mateix en la branca `feature/pelicules-genere-2`, amb pel·lícules del seu gènere.
 
@@ -123,7 +123,7 @@ Escriu les ordres en la terminal del navegador. Cada pas es marca automàticamen
     ///# error | ahead((branch('dev') ? 'dev' : 'develop'), 'main') > 0 # Has fet _commits_ en la branca `develop`, però en aquest pas només es fan en les branques de funcionalitat. Des de `develop`, elimina'ls amb `git reset --hard main` i fes-los en la branca que toca.
     ///# error | ahead('main', (branch('dev') ? 'dev' : 'develop')) > 0 # Has fet _commits_ en la branca `main`, però en aquest pas només es fan en les branques de funcionalitat. Des de `main`, elimina'ls amb `git reset --hard develop` i fes-los en la branca que toca.
 
-    > Cada sèrie ha d'estar en un :octicons-git-commit-16: _commit_ diferent.
+    > Cada sèrie ha d'estar en un :lucide-git-commit-horizontal: _commit_ diferent.
 
 9. Fes el mateix en la branca `feature/series-genere-4`, amb sèries del seu gènere.
 
@@ -177,7 +177,7 @@ jpuigcerver@fp:~/bloc5_exercici (main) $ git lga
 * ec0e2bd - (5 seconds ago) Commit inicial - Joan Puigcerver
 ```
 
-## :material-rocket-launch-outline:{ style="color: var(--md-admonition-color--extension)" } Ampliacions
+## :lucide-rocket:{ style="color: var(--md-admonition-color--extension)" } Ampliacions
 
 Si has acabat l'exercici, pots aprofundir amb aquesta proposta, que no és necessària per a superar l'activitat:
 

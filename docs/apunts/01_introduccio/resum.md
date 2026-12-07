@@ -1,7 +1,7 @@
 ---
 template: document.html
 title: "Introducció a Git: Resum d'ordres"
-icon: material/file-eye
+icon: lucide/file-search
 alias: introduccio-resum
 comments: true
 ---
@@ -79,4 +79,4 @@ Aquestes són les claus de configuració utilitzades en aquest bloc:
 - __`init.defaultBranch`__: nom per defecte de la branca principal quan s'inicialitza
     un nou _Repositori local_ amb `git init`.
 
-!!! docs "Documentació: [:octicons-link-external-16: 8.1 Customizing Git - Git Configuration](https://git-scm.com/book/en/v2/Customizing-Git-Git-Configuration) – :simple-git: Pro Git Book"
+!!! docs "Documentació: [:lucide-external-link: 8.1 Customizing Git - Git Configuration](https://git-scm.com/book/en/v2/Customizing-Git-Git-Configuration) – :simple-git: Pro Git Book"

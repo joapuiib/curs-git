@@ -17,30 +17,30 @@ Curs Formació per al Professorat
 Control de versions amb :simple-git: __Git__, gestió de projectes col·laboratius amb :simple-github: __GitHub__ i automatització de tasques amb :octicons-play-16: __GitHub Actions__ aplicats a l'aula.
 { .subtitle }
 
-[:octicons-arrow-right-24: Comença el curs](apunts/01_introduccio/index.md){ .md-button .md-button--primary } [:fontawesome-brands-github: GitHub](https://github.com/joapuiib/curs-git){ .md-button }
+[:lucide-arrow-right: Comença el curs](apunts/01_introduccio/index.md){ .md-button .md-button--primary } [:fontawesome-brands-github: GitHub](https://github.com/joapuiib/curs-git){ .md-button }
 { .actions }
 ///
 
 /// html | div.grid.cards
-- :octicons-calendar-16:{ .lg .middle } __Temporització__
+- :lucide-calendar:{ .lg .middle } __Temporització__
 
     ---
 
     Del 4 de maig al 28 de juny de 2026.
 
-- :material-laptop:{ .lg .middle } __Modalitat__
+- :lucide-laptop:{ .lg .middle } __Modalitat__
 
     ---
 
     En línia.
 
-- :octicons-clock-16:{ .lg .middle } __Durada__
+- :lucide-clock:{ .lg .middle } __Durada__
 
     ---
 
     40 hores.
 
-- :material-account-school:{ .lg .middle } __Dirigit a__
+- :lucide-graduation-cap:{ .lg .middle } __Dirigit a__
 
     ---
 
@@ -74,7 +74,7 @@ Control de versions amb :simple-git: __Git__, gestió de projectes col·laborati
     - Inicialització d'un repositori.
     - Realització de canvis: `add` i `commit`.
 
-- :material-source-branch:{ .lg .middle } __[[branques-index]]__
+- :lucide-git-branch:{ .lg .middle } __[[branques-index]]__
 
     ---
 
@@ -85,7 +85,7 @@ Control de versions amb :simple-git: __Git__, gestió de projectes col·laborati
     - Canvi de base: `rebase`.
     - Resolució de conflictes.
 
-- :octicons-repo-16:{ .lg .middle } __[[remots-index]]__
+- :lucide-folder-git-2:{ .lg .middle } __[[remots-index]]__
 
     ---
 
@@ -96,7 +96,7 @@ Control de versions amb :simple-git: __Git__, gestió de projectes col·laborati
     - Associació entre branques locals i remotes.
     - Publicació i incorporació de canvis.
 
-- :material-tools:{ .lg .middle } __[[avancat-index]]__
+- :lucide-wrench:{ .lg .middle } __[[avancat-index]]__
 
     ---
 
@@ -106,7 +106,7 @@ Control de versions amb :simple-git: __Git__, gestió de projectes col·laborati
     - Còpia de canvis: `cherry-pick`.
     - Fusió de canvis en un sol _commit_: `squash`.
 
-- :material-sitemap:{ .lg .middle } __[[estrategies-index]]__
+- :lucide-network:{ .lg .middle } __[[estrategies-index]]__
 
     ---
 
@@ -114,7 +114,7 @@ Control de versions amb :simple-git: __Git__, gestió de projectes col·laborati
     - Branques de propòsit únic.
     - Tècniques d'integració de branques de funcionalitat.
 
-- :octicons-project-16:{ .lg .middle } __[[projectes-index]]__
+- :lucide-kanban:{ .lg .middle } __[[projectes-index]]__
 
     ---
 
@@ -125,7 +125,7 @@ Control de versions amb :simple-git: __Git__, gestió de projectes col·laborati
     - Forks.
     - Pull Requests.
 
-- :material-school:{ .lg .middle } __[[educativa-index]]__
+- :lucide-school:{ .lg .middle } __[[educativa-index]]__
 
     ---
 
@@ -133,7 +133,7 @@ Control de versions amb :simple-git: __Git__, gestió de projectes col·laborati
     - Organitzacions i equips a GitHub.
     - Estratègies per a l'ús de Git i GitHub a l'aula.
 
-- :octicons-play-16:{ .lg .middle } __[[actions-index]]__
+- :lucide-circle-play:{ .lg .middle } __[[actions-index]]__
 
     ---
 

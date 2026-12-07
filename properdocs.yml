@@ -63,7 +63,7 @@ theme:
       scheme: default
       toggle:
         # icon: material/toggle-switch
-        icon: material/weather-sunny
+        icon: lucide/sun
         name: Canvia a mode fosc
 
     # Palette toggle for dark mode
@@ -72,7 +72,7 @@ theme:
       scheme: slate
       toggle:
         # icon: material/toggle-switch-off-outline
-        icon: material/weather-night
+        icon: lucide/moon
         name: Canvia a mode clar
 
 plugins:
@@ -92,6 +92,7 @@ plugins:
       load_file:
         files_dir: files
   - material-joapuiib/sectionicons
+  - material-joapuiib/xref
   - i18n:
       languages:
         - locale: ca

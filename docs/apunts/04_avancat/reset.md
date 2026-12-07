@@ -1,7 +1,7 @@
 ---
 template: document.html
 title: "Reset"
-icon: material/book-open-variant
+icon: lucide/book-open
 alias: reset
 comments: true
 tags:
@@ -40,7 +40,7 @@ Com es gestionen aquests canvis depén del mode amb què s'executa l'ordre `git 
 /// figure-caption | #figure-resum-reset : Resum de la ferramenta `git reset`.
 
 A més, aquesta ordre pot provocar que alguns _commits_ perden totes les referències i que,
-per tant, el __recol·lector de fem__ de Git els esborre. Per exemple, en la [Figura 1](#figure-reset),
+per tant, el __recol·lector de fem__ de Git els esborre. Per exemple, en la [@figure-reset],
 els _commits_ __Canvi B__ i __Canvi C__ s'esborraran perquè han perdut totes les referències.
 
 ??? prep "Preparació del repositori"
@@ -67,7 +67,7 @@ git reset [--soft | --mixed | --hard | --keep] <ref>
     Per defecte, `--mixed`.
 - `<ref>`: referència a la qual es mou la branca. Pot ser l'identificador d'un _commit_, una branca o una etiqueta.
 
-!!! docs "Documentació oficial: [:octicons-link-external-16: `git reset`](https://git-scm.com/docs/git-reset) – :simple-git: Git"
+!!! docs "Documentació oficial: [:lucide-external-link: `git reset`](https://git-scm.com/docs/git-reset) – :simple-git: Git"
 
 
 ## Soft
@@ -154,5 +154,5 @@ git reset --keep <ref>
 
 
 ## Bibliografia
-- [:octicons-link-external-16: What's the difference between git reset --mixed, --soft, and --hard?](https://stackoverflow.com/questions/3528245/whats-the-difference-between-git-reset-mixed-soft-and-hard) – :simple-stackoverflow: StackOverflow
-- [:octicons-link-external-16: `git reset`](https://git-scm.com/docs/git-reset) – :simple-git: Git
+- [:lucide-external-link: What's the difference between git reset --mixed, --soft, and --hard?](https://stackoverflow.com/questions/3528245/whats-the-difference-between-git-reset-mixed-soft-and-hard) – :simple-stackoverflow: StackOverflow
+- [:lucide-external-link: `git reset`](https://git-scm.com/docs/git-reset) – :simple-git: Git

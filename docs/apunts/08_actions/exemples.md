@@ -1,7 +1,7 @@
 ---
 template: document.html
 title: "Exemples de fluxos de treball"
-icon: material/file-check-outline
+icon: lucide/file-check
 alias: actions-exemples
 ---
 
@@ -77,10 +77,10 @@ quan es modifiquen altres fitxers.
 
 ## Execució de proves unitàries i d'integració en un projecte Java amb Maven
 !!! success "Repositori d'exemple: [`tasklist-api`][tasklist-api]"
-    Pots observar-ne el comportament en la :octicons-git-pull-request-16: _Pull Request_
+    Pots observar-ne el comportament en la :lucide-git-pull-request: _Pull Request_
     [feature: tasks can be marked as favorites (#1)][pr]:
 
-    1. En el :octicons-git-commit-16: _commit_ [`2ca7024` – feature: tasks can be marked as favorites][pr-skip]
+    1. En el :lucide-git-commit-horizontal: _commit_ [`2ca7024` – feature: tasks can be marked as favorites][pr-skip]
         no s'han executat les proves, perquè la _Pull Request_ encara estava marcada com a esborrany.
     2. En els _commits_ posteriors, una vegada marcada la _Pull Request_ com a llesta per a revisió,
         sí que s'han executat les proves.
@@ -125,8 +125,8 @@ Aquest flux de treball compila i publica les distribucions d'un paquet de Python
 a [PyPI](https://pypi.org/) cada vegada que es publica una etiqueta (`tag`) nova en el repositori.
 
 !!! docs "Documentació oficial de PyPI"
-    - [:octicons-link-external-16: Publishing to PyPI with a Trusted Publisher](https://docs.pypi.org/trusted-publishers/)
-    - [:octicons-link-external-16: Publishing with a Trusted Publisher](https://docs.pypi.org/trusted-publishers/using-a-publisher/)
+    - [:lucide-external-link: Publishing to PyPI with a Trusted Publisher](https://docs.pypi.org/trusted-publishers/)
+    - [:lucide-external-link: Publishing with a Trusted Publisher](https://docs.pypi.org/trusted-publishers/using-a-publisher/)
 
 
 Els passos que fa són:
@@ -146,11 +146,11 @@ Els passos que fa són:
 Aquest exemple crea una imatge de Docker a partir d'un repositori de GitHub
 i la publica a [Docker Hub](https://hub.docker.com/), seguint el tutorial següent:
 
-!!! info "[:octicons-link-external-16: Using GitHub Actions to automatically build Docker images][tutorial-docker-build] – :simple-medium: Medium"
+!!! info "[:lucide-external-link: Using GitHub Actions to automatically build Docker images][tutorial-docker-build] – :simple-medium: Medium"
 
 !!! example "Repositori d'exemple: [`tasklist-api`][tasklist-api]"
-    Quan s'ha publicat [l'etiqueta :octicons-tag-16: `v0.1.0`][tag] en el
-    [_commit_ :octicons-git-commit-16: `d42ed1e` – Primera versió del projecte][tag-commit],
+    Quan s'ha publicat [l'etiqueta :lucide-tag: `v0.1.0`][tag] en el
+    [_commit_ :lucide-git-commit-horizontal: `d42ed1e` – Primera versió del projecte][tag-commit],
     el flux de treball s'ha executat correctament i ha publicat la imatge de Docker
     en el [repositori __`joapuiib/tasklist-api`__ de Docker Hub][docker-hub-repo].
 
@@ -162,7 +162,7 @@ i la publica a [Docker Hub](https://hub.docker.com/), seguint el tutorial següe
 [docker-hub-repo]: https://hub.docker.com/repository/docker/joapuiib/tasklist-api/general
 
 
-Aquest flux de treball s'executa cada vegada que es publica en el repositori una :octicons-tag-16: etiqueta
+Aquest flux de treball s'executa cada vegada que es publica en el repositori una :lucide-tag: etiqueta
 nova amb el format `v*.*.*`. També es pot executar manualment, ja que està configurat amb `workflow_dispatch`.
 
 Consisteix en una única tasca que fa els passos següents:

@@ -6,7 +6,7 @@ hide:
 ---
 
 ## Bloc 3: Remots
-En aquest bloc es treballa amb __:material-cloud-sync: repositoris remots__:
+En aquest bloc es treballa amb __:lucide-cloud-sync: repositoris remots__:
 com es creen i com s'allotgen en __[:simple-github: GitHub][github]__.
 
 [github]: https://github.com/

@@ -1,7 +1,7 @@
 ---
 template: document.html
 title: "Reserva de canvis (stash)"
-icon: material/book-open-variant
+icon: lucide/book-open
 alias: stash
 comments: true
 tags:
@@ -60,8 +60,8 @@ git stash [-m <missatge>]
 - `[-m <missatge>]`: (opcional) missatge que identifica els canvis guardats.
 
 !!! docs "Documentació oficial de :simple-git: Git"
-    - [:octicons-link-external-16: `git stash`](https://git-scm.com/docs/git-stash)
-    - [:octicons-link-external-16: Capítol 7.3 Git Tools – Stashing and Cleaning](https://git-scm.com/book/en/v2/Git-Tools-Stashing-and-Cleaning)
+    - [:lucide-external-link: `git stash`](https://git-scm.com/docs/git-stash)
+    - [:lucide-external-link: Capítol 7.3 Git Tools – Stashing and Cleaning](https://git-scm.com/book/en/v2/Git-Tools-Stashing-and-Cleaning)
         – [:simple-git: Pro Git Book](https://git-scm.com/book/en/v2)
 
 Els canvis s'emmagatzemen temporalment en una __pila__, de manera que:

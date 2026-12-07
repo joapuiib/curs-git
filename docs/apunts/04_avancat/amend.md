@@ -1,7 +1,7 @@
 ---
 template: document.html
 title: "Commit amend"
-icon: material/book-open-variant
+icon: lucide/book-open
 alias: amend
 comments: true
 tags:
@@ -33,7 +33,7 @@ git commit --amend [-m <missatge>] [--no-edit]
 - `[-m <missatge>]`: (opcional) missatge nou per al _commit_.
 - `[--no-edit]`: (opcional) manté el missatge del _commit_ original.
 
-!!! docs "Documentació oficial: [:octicons-link-external-16: `git commit --amend`](https://git-scm.com/docs/git-commit#Documentation/git-commit.txt-code--amendcode) – :simple-git: Git"
+!!! docs "Documentació oficial: [:lucide-external-link: `git commit --amend`](https://git-scm.com/docs/git-commit#Documentation/git-commit.txt-code--amendcode) – :simple-git: Git"
 
 ??? prep "Preparació del repositori"
     El repositori dels exemples es prepara amb les ordres següents:
@@ -66,5 +66,5 @@ git commit --amend [-m <missatge>] [--no-edit]
     2. L'opció `--no-edit` manté el missatge del _commit_ original.
 
 ## Bibliografia
-- [:octicons-link-external-16: Capítol 7.6 – Rewriting History](https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History) – [:simple-git: Pro Git Book](https://git-scm.com/book/en/v2)
-- [:octicons-link-external-16: `git commit --amend`](https://git-scm.com/docs/git-commit#Documentation/git-commit.txt-code--amendcode) – :simple-git: Git
+- [:lucide-external-link: Capítol 7.6 – Rewriting History](https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History) – [:simple-git: Pro Git Book](https://git-scm.com/book/en/v2)
+- [:lucide-external-link: `git commit --amend`](https://git-scm.com/docs/git-commit#Documentation/git-commit.txt-code--amendcode) – :simple-git: Git

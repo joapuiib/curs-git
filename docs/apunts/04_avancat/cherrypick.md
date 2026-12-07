@@ -1,7 +1,7 @@
 ---
 template: document.html
 title: "Cherry-pick"
-icon: material/book-open-variant
+icon: lucide/book-open
 alias: cherrypick
 comments: true
 tags:
@@ -22,7 +22,7 @@ git cherry-pick <ref>
 
 - `<ref>`: referència del _commit_ que es vol aplicar.
 
-!!! docs "Documentació oficial: [:octicons-link-external-16: `git cherry-pick`](https://git-scm.com/docs/git-cherry-pick) – :simple-git: Git"
+!!! docs "Documentació oficial: [:lucide-external-link: `git cherry-pick`](https://git-scm.com/docs/git-cherry-pick) – :simple-git: Git"
 
 ![Funcionament de git cherry-pick](img/cherrypick/cherrypick.light.png#only-light)
 ![Funcionament de git cherry-pick](img/cherrypick/cherrypick.dark.png#only-dark)

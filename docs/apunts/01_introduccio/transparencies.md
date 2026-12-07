@@ -1,7 +1,7 @@
 ---
 template: slides.html
 title: "Transparències: Introducció a Git"
-icon: material/presentation
+icon: lucide/presentation
 alias: introduccio-slides
 ---
 

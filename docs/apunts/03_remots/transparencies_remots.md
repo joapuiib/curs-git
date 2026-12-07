@@ -1,7 +1,7 @@
 ---
 template: slides.html
 title: "Transparències: Remots"
-icon: material/presentation
+icon: lucide/presentation
 alias: remots-slides
 ---
 

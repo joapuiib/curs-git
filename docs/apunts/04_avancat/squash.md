@@ -1,7 +1,7 @@
 ---
 template: document.html
 title: "Merge squash"
-icon: material/book-open-variant
+icon: lucide/book-open
 alias: squash
 comments: true
 tags:
@@ -30,7 +30,7 @@ git merge --squash <branca>
 
 - `<branca>`: branca els canvis de la qual es volen incorporar en la branca actual.
 
-!!! docs "Documentació oficial: [:octicons-link-external-16: `git merge --squash`](https://git-scm.com/docs/git-merge#Documentation/git-merge.txt---squash) – :simple-git: Git"
+!!! docs "Documentació oficial: [:lucide-external-link: `git merge --squash`](https://git-scm.com/docs/git-merge#Documentation/git-merge.txt---squash) – :simple-git: Git"
 
 ![Funcionament de git merge --squash](img/squash/squash.light.png#only-light)
 ![Funcionament de git merge --squash](img/squash/squash.dark.png#only-dark)

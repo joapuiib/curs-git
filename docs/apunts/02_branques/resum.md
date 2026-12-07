@@ -1,7 +1,7 @@
 ---
 template: document.html
 title: "Branques: Resum d'ordres"
-icon: material/file-eye
+icon: lucide/file-search
 alias: branques-resum
 comments: true
 ---
@@ -92,4 +92,4 @@ Aquestes claus de configuració modifiquen el comportament per defecte de `git m
     ff = only
 ```
 
-!!! docs "Documentació oficial: [:octicons-link-external-16: `merge` config](https://git-scm.com/docs/merge-config) – :simple-git: Git"
+!!! docs "Documentació oficial: [:lucide-external-link: `merge` config](https://git-scm.com/docs/merge-config) – :simple-git: Git"

@@ -1,7 +1,7 @@
 ---
 template: document.html
 title: "Exercici: Git avançat"
-icon: material/pencil-outline
+icon: lucide/pencil
 alias: avancat-exercici
 ---
 

@@ -1,7 +1,7 @@
 ---
 template: document.html
 title: "Remots"
-icon: material/book-open-variant
+icon: lucide/book-open
 alias: remots
 comments: true
 tags:
@@ -108,9 +108,9 @@ Alguns dels més coneguts són:
     projectes de codi obert opten per allotjar-se a Codeberg com a alternativa a les plataformes propietàries.
 
 !!! info "Més informació"
-    - [:octicons-link-external-16: GitLab vs. GitHub: Which is Better in 2025?](https://prismic.io/blog/gitlab-vs-github#similarities-between-github-and-gitlab) – :simple-prismic: prismic Blog
+    - [:lucide-external-link: GitLab vs. GitHub: Which is Better in 2025?](https://prismic.io/blog/gitlab-vs-github#similarities-between-github-and-gitlab) – :simple-prismic: prismic Blog
       { .spell-ignore }
-    - [:octicons-link-external-16: Give Up GitHub](https://sfconservancy.org/GiveUpGitHub/) – Software Freedom Conservancy
+    - [:lucide-external-link: Give Up GitHub](https://sfconservancy.org/GiveUpGitHub/) – Software Freedom Conservancy
       { .spell-ignore }
 
 
@@ -152,7 +152,7 @@ A GitHub, es fa seguint aquests passos:
     ![Repositori buit creat a GitHub](img/github_empty_repository.png)
     /// shadow-figure-caption | #figure-create-github-repo : Repositori buit creat a GitHub.
 
-    La [Figura 4](#figure-create-github-repo) mostra els passos per a enllaçar el repositori local
+    La [@figure-create-github-repo] mostra els passos per a enllaçar el repositori local
     amb el repositori remot creat a GitHub. Els apartats següents expliquen aquestes ordres amb més detall.
 
 
@@ -172,7 +172,7 @@ git remote [add | rename | remove | show] [<options>]
 - `[show]`: (opcional) mostra informació detallada d'un repositori remot.
 - `[<options>]`: (opcional) opcions i arguments propis de cada subordre.
 
-!!! docs "Documentació oficial: [:octicons-link-external-16: `git remote`](https://git-scm.com/docs/git-remote) – :simple-git: Git"
+!!! docs "Documentació oficial: [:lucide-external-link: `git remote`](https://git-scm.com/docs/git-remote) – :simple-git: Git"
 
 ### Afegir un repositori remot
 Per a afegir un repositori remot, s'utilitza l'ordre `git remote add`:
@@ -243,7 +243,7 @@ git push [-u | --set-upstream] [<remot> [<branca>]]
 - `[<branca>]`: (opcional) nom de la branca local que es vol publicar.
     Si no s'especifica, s'utilitza la branca actual (`HEAD`).
 
-!!! docs "Documentació oficial: [:octicons-link-external-16: `git push`](https://git-scm.com/docs/git-push) – :simple-git: Git"
+!!! docs "Documentació oficial: [:lucide-external-link: `git push`](https://git-scm.com/docs/git-push) – :simple-git: Git"
 
 ![Publicació d'una branca local en una branca remota](img/push.light.png#only-light)
 ![Publicació d'una branca local en una branca remota](img/push.dark.png#only-dark)
@@ -325,7 +325,7 @@ git clone <url> [<directori>]
 - `[<directori>]`: (opcional) nom del directori on es copia el repositori.
     Per defecte, es crea un directori amb el nom del repositori remot.
 
-!!! docs "Documentació oficial: [:octicons-link-external-16: `git clone`](https://git-scm.com/docs/git-clone) – :simple-git: Git"
+!!! docs "Documentació oficial: [:lucide-external-link: `git clone`](https://git-scm.com/docs/git-clone) – :simple-git: Git"
 
 ![Clonació d'un repositori remot](img/clone.light.png#only-light)
 ![Clonació d'un repositori remot](img/clone.dark.png#only-dark)
@@ -354,7 +354,7 @@ git fetch [<options>] [<remot>]
 - `[<options>]`: (opcional) opcions de l'ordre.
 - `[<remot>]`: (opcional) àlies del repositori remot. Per defecte, s'utilitza `origin`.
 
-!!! docs "Documentació oficial: [:octicons-link-external-16: `git fetch`](https://git-scm.com/docs/git-fetch) – :simple-git: Git"
+!!! docs "Documentació oficial: [:lucide-external-link: `git fetch`](https://git-scm.com/docs/git-fetch) – :simple-git: Git"
 
 ![Sincronització entre repositoris amb git fetch](img/fetch.light.png#only-light)
 ![Sincronització entre repositoris amb git fetch](img/fetch.dark.png#only-dark)
@@ -445,7 +445,7 @@ git pull [<options>] [<remot> [<branca>]]
 
 [associada]: #associacio-amb-una-branca-remota-upstream
 
-!!! docs "Documentació oficial: [:octicons-link-external-16: `git pull`](https://git-scm.com/docs/git-pull) – :simple-git: Git"
+!!! docs "Documentació oficial: [:lucide-external-link: `git pull`](https://git-scm.com/docs/git-pull) – :simple-git: Git"
 
 !!! warning "La fusió (`merge`) implícita de `git pull` pot ser una [[branques#fusio-directa]] o una [[branques#fusio-de-branques-divergents]], si la branca local i la remota han divergit."
     En el cas d'una fusió de branques divergents:
@@ -560,10 +560,10 @@ git pull [<options>] [<remot> [<branca>]]
 /// html | div.spell-ignore
 ## Recursos addicionals
 - [:simple-youtube: Curs de Git des de zero](https://www.youtube.com/watch?v=3GymExBkKjE&ab_channel=MoureDevbyBraisMoure) per [Moure Dev](https://www.youtube.com/@mouredev)
-- [:octicons-link-external-16: Learn `git` concepts, not commands](https://github.com/UnseenWizzard/git_training) per [@UnseenWizzard](https://github.com/UnseenWizzard)
+- [:lucide-external-link: Learn `git` concepts, not commands](https://github.com/UnseenWizzard/git_training) per [@UnseenWizzard](https://github.com/UnseenWizzard)
 
 
 ## Bibliografia
-- [:octicons-link-external-16: :simple-git: Pro Git Book](https://git-scm.com/book/en/v2)
-- [:octicons-link-external-16: Learn `git` concepts, not commands](https://github.com/UnseenWizzard/git_training) per [@UnseenWizzard](https://github.com/UnseenWizzard)
+- [:lucide-external-link: :simple-git: Pro Git Book](https://git-scm.com/book/en/v2)
+- [:lucide-external-link: Learn `git` concepts, not commands](https://github.com/UnseenWizzard/git_training) per [@UnseenWizzard](https://github.com/UnseenWizzard)
 ///

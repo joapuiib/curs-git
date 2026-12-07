@@ -1,7 +1,7 @@
 ---
 template: document.html
 title: "Exercici: Col·laboració amb Pull Requests"
-icon: material/pencil-outline
+icon: lucide/pencil
 alias: projectes-exercici
 ---
 
@@ -29,13 +29,13 @@ El repositori [Filmoteca] conté diversos directoris amb informació sobre llibr
 La tasca d'aquest bloc consisteix a fer una aportació a aquest repositori. Per fer-ho, segueix aquests passos:
 
 /// html | div.steps
-1. Fes una :material-source-fork: bifurcació (_fork_) del repositori [Filmoteca].
+1. Fes una :lucide-git-fork: bifurcació (_fork_) del repositori [Filmoteca].
 1. Clona el teu _fork_ en el teu dispositiu.
 1. __Tria el tipus d'aportació que vols fer__, que pot ser una de les opcions següents:
 
     !!! warning "Tingues en compte les consideracions de l'apartat [[#format-de-les-contribucions]]."
 
-    === ":material-bookshelf: Llibre"
+    === ":lucide-library: Llibre"
         - Crea una branca `llibre/titol-del-llibre`, indicant el títol del llibre.
         - Crea un fitxer dins del directori `llibres` amb el nom `titol-del-llibre.md`.
         - Afig la informació del llibre al fitxer creat seguint el format:
@@ -54,7 +54,7 @@ La tasca d'aquest bloc consisteix a fer una aportació a aquest repositori. Per 
             - ...
             ```
 
-    === ":material-movie-open: Pel·lícula"
+    === ":lucide-clapperboard: Pel·lícula"
         - Crea una branca `pelicula/titol-de-la-pelicula`, indicant el títol de la pel·lícula.
         - Crea un fitxer dins del directori `pelicules` amb el nom `titol-de-la-pelicula.md`.
         - Afig la informació de la pel·lícula al fitxer creat seguint el format:
@@ -74,7 +74,7 @@ La tasca d'aquest bloc consisteix a fer una aportació a aquest repositori. Per 
             [Directors, actrius i actors principals.]
             ```
 
-    === ":material-television-play: Sèrie"
+    === ":lucide-tv: Sèrie"
         - Crea una branca `serie/titol-de-la-serie`, indicant el títol de la sèrie.
         - Crea un fitxer dins del directori `series` amb el nom `titol-de-la-serie.md`.
         - Afig la informació de la sèrie al fitxer creat seguint el format:
@@ -104,7 +104,7 @@ La tasca d'aquest bloc consisteix a fer una aportació a aquest repositori. Per 
 
 
 1. Publica la branca amb els canvis en el teu repositori.
-1. Crea una :material-source-pull: _Pull Request_ per a incorporar els canvis en la branca `main` del repositori original.
+1. Crea una :lucide-git-pull-request: _Pull Request_ per a incorporar els canvis en la branca `main` del repositori original.
     - Afig un títol amb el format `Llibre/Pel·lícula/Sèrie: Títol de la contribució`.
     - Afig una descripció detallada de la teua aportació.
 ///
@@ -112,7 +112,7 @@ La tasca d'aquest bloc consisteix a fer una aportació a aquest repositori. Per 
 !!! important "A partir d'aquest punt, __estigues atent o atenta__ a la teua _Pull Request_."
     Revisaré les sol·licituds d'incorporació i és possible que t'indique que cal fer alguna modificació.
 
-    __La tasca es considerarà superada quan la teua :material-source-pull: _Pull Request_ siga acceptada i fusionada al repositori principal.__
+    __La tasca es considerarà superada quan la teua :lucide-git-pull-request: _Pull Request_ siga acceptada i fusionada al repositori principal.__
 
 
 ## Format de les contribucions
@@ -139,15 +139,15 @@ per a cada tipus d'aportació. A més, tingues en compte les consideracions seg�
 
 
 ## Revisió de les aportacions
-Una vegada creada la teua :material-source-pull: _Pull Request_, cal esperar que es revise.
+Una vegada creada la teua :lucide-git-pull-request: _Pull Request_, cal esperar que es revise.
 Durant la revisió, es poden fer comentaris i suggeriments per a millorar la teua aportació.
 
 Si es demana alguna modificació, fes els canvis indicats en la branca que has creat i publica'ls
-en el teu repositori. La :material-source-pull: _Pull Request_ s'actualitza automàticament
-amb els :octicons-git-commit-24: _commits_ nous de la branca.
+en el teu repositori. La :lucide-git-pull-request: _Pull Request_ s'actualitza automàticament
+amb els :lucide-git-commit-horizontal: _commits_ nous de la branca.
 
 
-## :material-rocket-launch-outline:{ style="color: var(--md-admonition-color--extension)" } Ampliacions
+## :lucide-rocket:{ style="color: var(--md-admonition-color--extension)" } Ampliacions
 
 Si has acabat l'exercici, pots aprofundir amb aquesta proposta:
 
