@@ -73,6 +73,11 @@ def ring(x, y):
     return f'<circle class="anell" cx="{x}" cy="{y}" r="21"/>'
 
 
+def es_pal(svg):
+    """Un element que només té pals, sense etiqueta ni commit."""
+    return 'class="stem' in svg and 'class="tg' not in svg and 'class="nd' not in svg
+
+
 class Scene:
     def __init__(self, key, steps, w, h, label, diapo_w=58, lateral=False):
         self.key, self.steps, self.w, self.h, self.label, self.diapo_w = key, steps, w, h, label, diapo_w
@@ -95,9 +100,19 @@ class Scene:
         return v
 
     def add(self, svg, vis="all", move=None, dim=(), nota=False, recolor=None):
-        i = len(self.els)
-        self.els.append(dict(cls=f"{self.key}{i}", svg=svg, vis=set(range(self.n + 1)) if vis == "all" else set(vis),
-                             move=move or {}, dim=set(dim), nota=nota, recolor=recolor or {}))
+        vis = set(range(self.n + 1)) if vis == "all" else set(vis)
+        trossos = [(vis, move or {})]
+        if es_pal(svg) and move:
+            # un pal no llisca mai: n'hi ha un per posició, i s'apaga en una i apareix en l'altra
+            posicions, pos = {}, (0, 0)
+            for m in range(max(vis | set(move), default=0) + 1):
+                pos = move.get(m, pos)
+                if m in vis:
+                    posicions.setdefault(pos, set()).add(m)
+            trossos = [(estats, {0: pos}) for pos, estats in posicions.items()]
+        for estats, mou in trossos:
+            self.els.append(dict(cls=f"{self.key}{len(self.els)}", svg=svg, vis=estats,
+                                 move=mou, dim=set(dim), nota=nota, recolor=recolor or {}))
 
     def note(self, step, l1, l2, x, y):
         def linia(text):
@@ -134,7 +149,8 @@ class Scene:
                 op = (.38 if m in e["dim"] else 1) if visible else 0
                 sel = f'.dg[data-esc="{self.key}"][data-pas="{n}"] .{e["cls"]}'
                 # ordre: primer es mou el que ja hi era, després apareix el nou i al final la nota
-                retard = ".6s" if e["nota"] else ".3s"
+                # els pals sols esperen que l'etiqueta haja arribat (el moviment dura .6s)
+                retard = ".6s" if e["nota"] or es_pal(e["svg"]) else ".3s"
                 if visible:
                     trans = f"opacity .35s ease {retard}, transform .6s {MOVE}"
                 else:

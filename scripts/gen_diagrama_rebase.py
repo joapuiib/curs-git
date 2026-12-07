@@ -158,12 +158,14 @@ class Style:
             return f'<path class="stem" d="M{x[k]+self.hw+3},{MAIN_Y} L{cx-w/2},{MAIN_Y}"/>'
         o.append(f'<g class="el head-a">{self.stem(x["orig"], HEADY2 + 13, TAGY2 - 13)}</g>')
         o.append(f'<g class="paella">{self.tag(x["orig"], TAGY2, "paella", "p")}</g>')
-        o.append(f'<g class="paella-st">{self.stem(x["orig"], TAGY2 + 13, ORIG_Y - self.hh - 2)}</g>')
+        o.append(f'<g class="el paella-a">{self.stem(x["orig"], TAGY2 + 13, ORIG_Y - self.hh - 2)}</g>')
         o.append(f'<g class="el head-b">{lateral("beg")}</g>')
         # nou
         o.append(f'<g class="nou">{self.edge(P("new", MAIN_Y), P("beg", MAIN_Y), "p")}{self.node("new", "p")}</g>')
         o.append(f'<g class="el head-c">{lateral("new")}</g>')
         o.append(f'<g class="el head-d">{self.stem(x["new"], HEADY1 + 13, TAGY - 13)}</g>')
+        o.append(f'<g class="el head-e">{self.stem(x["new"] + 6 + self.tagw("main") / 2, HEADY1 + 13, TAGY - 13)}</g>')
+        o.append(f'<g class="el paella-d">{self.stem(x["new"], TAGY + 13, MAIN_Y - self.hh - 2)}</g>')
         o.append(f'<g class="head-t">{self.tag(x["orig"], HEADY2, "HEAD", "h")}</g>')
         o.append(self.final_note())
         o.append("</g></svg>")
@@ -230,9 +232,17 @@ CSS_STATE = """
 /* el que ja hi era es mou primer, després apareix el nou i al final la nota */
 .dg[data-pas="1"] .pas1, .dg[data-pas="2"] .pas2, .dg[data-pas="3"] .pas3, .dg[data-pas="4"] .pas4, .dg[data-pas="5"] .pas5,
 .dg[data-pas="0"] .head-a, .dg[data-pas="1"] .head-a, .dg[data-pas="2"] .head-b, .dg[data-pas="3"] .head-c,
-.dg[data-pas="4"] .head-d, .dg[data-pas="5"] .head-d {
+.dg[data-pas="4"] .head-d, .dg[data-pas="5"] .head-e,
+.dg[data-pas="0"] .paella-a, .dg[data-pas="1"] .paella-a, .dg[data-pas="2"] .paella-a, .dg[data-pas="3"] .paella-a,
+.dg[data-pas="4"] .paella-d {
     transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1);
 }
+/* els pals esperen que l'etiqueta haja arribat: .6s, o .9s en la de main */
+.dg[data-pas="0"] .head-a, .dg[data-pas="1"] .head-a, .dg[data-pas="2"] .head-b, .dg[data-pas="3"] .head-c,
+.dg[data-pas="4"] .head-d, .dg[data-pas="5"] .head-e,
+.dg[data-pas="0"] .paella-a, .dg[data-pas="1"] .paella-a, .dg[data-pas="2"] .paella-a, .dg[data-pas="3"] .paella-a,
+.dg[data-pas="4"] .paella-d { transition-delay: .6s, 0s; }
+.dg[data-pas="5"] .pas5:not(.nt), .dg[data-pas="5"] .head-e { transition-delay: .9s, 0s; }
 .dg[data-pas="2"] .pas2.nt, .dg[data-pas="3"] .pas3.nt, .dg[data-pas="4"] .pas4.nt, .dg[data-pas="5"] .pas5.nt {
     transition-delay: .6s, 0s;
 }
@@ -241,24 +251,28 @@ CSS_STATE = """
 .dg[data-pas="0"] .head-a, .dg[data-pas="1"] .head-a { opacity: 1; }
 .dg[data-pas="2"] .head-b { opacity: 1; }
 .dg[data-pas="3"] .head-c { opacity: 1; }
-.dg[data-pas="4"] .head-d, .dg[data-pas="5"] .head-d { opacity: 1; }
+.dg[data-pas="4"] .head-d, .dg[data-pas="5"] .head-e { opacity: 1; }
+/* com amb HEAD: l'etiqueta paella es mou i el pal desapareix i torna a aparéixer en el lloc nou */
+.dg[data-pas="0"] .paella-a, .dg[data-pas="1"] .paella-a, .dg[data-pas="2"] .paella-a, .dg[data-pas="3"] .paella-a,
+.dg[data-pas="4"] .paella-d { opacity: 1; }
 .dg-svg .nou { opacity: 0; transform: translate(-140px, 170px); }
 .dg[data-pas="3"] .nou, .dg[data-pas="4"] .nou, .dg[data-pas="5"] .nou { opacity: 1; transform: none; }
-.dg[data-pas="4"] .paella, .dg[data-pas="4"] .paella-st { transform: translate(140px, -176px); }
+.dg[data-pas="4"] .paella { transform: translate(140px, -176px); }
 .dg[data-pas="4"] .orig, .dg[data-pas="5"] .orig { opacity: .38; }
 .dg[data-pas="4"] .orig .edge, .dg[data-pas="5"] .orig .edge { stroke-dasharray: 5 5; }
 .dg[data-pas="4"] .pas4 { opacity: 1; }
-.dg-svg .paella-st, .dg-svg .main-t, .dg-svg .main-st { transition: opacity .5s, transform .9s ease-in-out; }
+.dg-svg .main-t, .dg-svg .main-st { transition: opacity .5s, transform .9s ease-in-out; }
 .dg-svg .nou *, .dg-svg .paella * { transition: fill .5s, stroke .5s; }
 .dg[data-pas="5"] .paella { transform: translate(DXPpx, -176px); }
-.dg[data-pas="5"] .paella-st, .dg[data-pas="5"] .main-st { opacity: 0; }
+.dg[data-pas="5"] .main-st { opacity: 0; }
 .dg[data-pas="5"] .main-t { transform: translate(DXMpx, 0); }
 .dg-svg .head-t { transition: transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dg[data-pas="2"] .head-t { transform: translate(HT2); }
 .dg[data-pas="3"] .head-t { transform: translate(HT3); }
 .dg[data-pas="4"] .head-t { transform: translate(HT4); }
 .dg[data-pas="5"] .head-t { transform: translate(HT5); }
-.dg[data-pas="5"] .head-d { transform: translate(DXHpx, 0); }
+/* en tornar del pas 5, el pal de main espera l'etiqueta */
+.dg:not([data-pas="5"]) .main-st { transition-delay: .9s, 0s; }
 .dg[data-pas="5"] .nou .nd { fill: var(--c-main); }
 .dg[data-pas="5"] .nou .edge { stroke: var(--c-main); }
 .dg[data-pas="5"] .paella .tg { fill: var(--c-main-t); }
@@ -434,7 +448,7 @@ def main():
     c2 = X["beg"] + 6 + a.tagw("main") / 2
     dxm = X["new"] + 6 + a.tagw("main") / 2 - c2
     dxp = 140 - (6 + a.tagw("paella") / 2)
-    cs = CSS_STATE.replace("DXPpx", f"{dxp:.1f}px").replace("DXMpx", f"{dxm:.1f}px").replace("DXHpx", f"{6 + a.tagw('main') / 2:.1f}px")
+    cs = CSS_STATE.replace("DXPpx", f"{dxp:.1f}px").replace("DXMpx", f"{dxm:.1f}px")
     w = a.tagw("HEAD")
     ht = lambda k: f"{X[k] + a.hw + 12 + w / 2 - X['orig']:.1f}px, {MAIN_Y - HEADY2}px"
     cs = (cs.replace("HT2", ht("beg")).replace("HT3", ht("new"))

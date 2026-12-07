@@ -103,9 +103,17 @@ figure:has(> .dgp) { width: 100%; }
 /* el que ja hi era es mou primer, després apareix el nou i al final la nota */
 .dgp[data-pas="1"] .pas1, .dgp[data-pas="2"] .pas2, .dgp[data-pas="3"] .pas3, .dgp[data-pas="4"] .pas4, .dgp[data-pas="5"] .pas5,
 .dgp[data-pas="0"] .head-a, .dgp[data-pas="1"] .head-a, .dgp[data-pas="2"] .head-b, .dgp[data-pas="3"] .head-c,
-.dgp[data-pas="4"] .head-d, .dgp[data-pas="5"] .head-d {
+.dgp[data-pas="4"] .head-d, .dgp[data-pas="5"] .head-e,
+.dgp[data-pas="0"] .paella-a, .dgp[data-pas="1"] .paella-a, .dgp[data-pas="2"] .paella-a, .dgp[data-pas="3"] .paella-a,
+.dgp[data-pas="4"] .paella-d {
     transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1);
 }
+/* els pals esperen que l'etiqueta haja arribat: .6s, o .9s en la de main */
+.dgp[data-pas="0"] .head-a, .dgp[data-pas="1"] .head-a, .dgp[data-pas="2"] .head-b, .dgp[data-pas="3"] .head-c,
+.dgp[data-pas="4"] .head-d, .dgp[data-pas="5"] .head-e,
+.dgp[data-pas="0"] .paella-a, .dgp[data-pas="1"] .paella-a, .dgp[data-pas="2"] .paella-a, .dgp[data-pas="3"] .paella-a,
+.dgp[data-pas="4"] .paella-d { transition-delay: .6s, 0s; }
+.dgp[data-pas="5"] .pas5:not(.nt), .dgp[data-pas="5"] .head-e { transition-delay: .9s, 0s; }
 .dgp[data-pas="2"] .pas2.nt, .dgp[data-pas="3"] .pas3.nt, .dgp[data-pas="4"] .pas4.nt, .dgp[data-pas="5"] .pas5.nt {
     transition-delay: .6s, 0s;
 }
@@ -114,24 +122,28 @@ figure:has(> .dgp) { width: 100%; }
 .dgp[data-pas="0"] .head-a, .dgp[data-pas="1"] .head-a { opacity: 1; }
 .dgp[data-pas="2"] .head-b { opacity: 1; }
 .dgp[data-pas="3"] .head-c { opacity: 1; }
-.dgp[data-pas="4"] .head-d, .dgp[data-pas="5"] .head-d { opacity: 1; }
+.dgp[data-pas="4"] .head-d, .dgp[data-pas="5"] .head-e { opacity: 1; }
+/* com amb HEAD: l'etiqueta paella es mou i el pal desapareix i torna a aparéixer en el lloc nou */
+.dgp[data-pas="0"] .paella-a, .dgp[data-pas="1"] .paella-a, .dgp[data-pas="2"] .paella-a, .dgp[data-pas="3"] .paella-a,
+.dgp[data-pas="4"] .paella-d { opacity: 1; }
 .dgp-svg .nou { opacity: 0; transform: translate(-140px, 170px); }
 .dgp[data-pas="3"] .nou, .dgp[data-pas="4"] .nou, .dgp[data-pas="5"] .nou { opacity: 1; transform: none; }
-.dgp[data-pas="4"] .paella, .dgp[data-pas="4"] .paella-st { transform: translate(140px, -176px); }
+.dgp[data-pas="4"] .paella { transform: translate(140px, -176px); }
 .dgp[data-pas="4"] .orig, .dgp[data-pas="5"] .orig { opacity: .38; }
 .dgp[data-pas="4"] .orig .edge, .dgp[data-pas="5"] .orig .edge { stroke-dasharray: 5 5; }
 .dgp[data-pas="4"] .pas4 { opacity: 1; }
-.dgp-svg .paella-st, .dgp-svg .main-t, .dgp-svg .main-st { transition: opacity .5s, transform .9s ease-in-out; }
+.dgp-svg .main-t, .dgp-svg .main-st { transition: opacity .5s, transform .9s ease-in-out; }
 .dgp-svg .nou *, .dgp-svg .paella * { transition: fill .5s, stroke .5s; }
 .dgp[data-pas="5"] .paella { transform: translate(101.4px, -176px); }
-.dgp[data-pas="5"] .paella-st, .dgp[data-pas="5"] .main-st { opacity: 0; }
+.dgp[data-pas="5"] .main-st { opacity: 0; }
 .dgp[data-pas="5"] .main-t { transform: translate(140.0px, 0); }
 .dgp-svg .head-t { transition: transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-pas="2"] .head-t { transform: translate(54.6px, -88px); }
 .dgp[data-pas="3"] .head-t { transform: translate(194.6px, -88px); }
 .dgp[data-pas="4"] .head-t { transform: translate(140px, -176px); }
 .dgp[data-pas="5"] .head-t { transform: translate(175.4px, -176px); }
-.dgp[data-pas="5"] .head-d { transform: translate(35.4px, 0); }
+/* en tornar del pas 5, el pal de main espera l'etiqueta */
+.dgp:not([data-pas="5"]) .main-st { transition-delay: .9s, 0s; }
 .dgp[data-pas="5"] .nou .nd { fill: var(--c-main); }
 .dgp[data-pas="5"] .nou .edge { stroke: var(--c-main); }
 .dgp[data-pas="5"] .paella .tg { fill: var(--c-main-t); }
