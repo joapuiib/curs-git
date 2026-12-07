@@ -12,6 +12,7 @@ import gen_diagrames_branques as B
 
 IMG = B.ROOT / "docs/apunts/03_remots/img"
 Scene, node, edge_h, stem, tag, tw = B.Scene, B.node, B.edge_h, B.stem, B.tag, B.tw
+HH = B.HH
 URL = "git@github.com:joapuiib/git_remots.git"
 W = 640
 BX, BW, BH = 14, 612, 148
@@ -32,10 +33,10 @@ CSS = [
     ".dg-a .bt tspan.bu { fill-opacity: .8; }",
     ".dg-a .cx { fill: var(--dg-bg); stroke: color-mix(in srgb, var(--c-main) 55%, transparent); stroke-width: 1.5; }",
     ".dg-a .cxt { font-size: 14px; font-weight: 700; text-anchor: middle; }",
-    ".dg-a .cxs { font-size: 12.5px; font-style: italic; text-anchor: middle; opacity: .65; }",
     ".dg-a .bv { font-size: 14px; font-style: italic; opacity: .6; }",
     ".dg-a .lk { fill: none; stroke: color-mix(in srgb, var(--dg-fg) 45%, transparent); stroke-width: 2; stroke-dasharray: 5 4; }",
     ".dg-a .ar { fill: none; stroke: var(--c-feat); stroke-width: 3; stroke-linecap: round; }",
+    ".dg-a .cxs { font-size: 12.5px; font-style: italic; text-anchor: middle; opacity: .65; }",
     ".dg-a .ah { fill: var(--c-feat); }",
     ".dg-a .al { font-size: 13px; font-weight: 700; font-family: var(--mono); fill: var(--c-feat); text-anchor: start; }",
     ".dg-a .tg.t-o { fill: var(--dg-bg); stroke: var(--c-main); stroke-width: 2; stroke-dasharray: 4 3; }",
@@ -134,6 +135,8 @@ def escena_remot():
     pila(s, LRP, [{C0: dos}, {C0: dos}, {C0: tres}, {C0: tres}, {C0: dos, C1: ["origin/main"]}, {C1: tres}])
     # fletxes de transferència
     gy1, gy2 = RY + RBH + 3, LY - 3
+    # el vincle: discontínua perquè només s'anota on és el remot, no es transfereix res
+    s.add(arrow(C0, gy2, gy1, "origin").replace('class="ar"', 'class="ar vincle" style="stroke-dasharray: 4 3"'), vis=(1,))
     s.add(arrow(C0, gy2, gy1, "git push"), vis=(2,))
     s.add(arrow(C1, gy1, gy2, "git fetch"), vis=(4,))
     s.add(f'<text class="al" x="{C1+14}" y="{(gy1+gy2)/2+5}">git fetch + git merge</text>', vis=(5,))
@@ -148,64 +151,43 @@ def escena_remot():
     return s
 
 
-# ============================================================================ clonar
-def escena_clone():
+# ============================================================================ pull amb branques divergents
+def escena_pull_divergent():
+    Y, C0X, M1X, MGX, Y2 = 125, 165, 295, 435, 235
+    TAGY, HEADY = Y - 58, Y - 92
+    BAIX = Y2 - 34 - TAGY                    # baixada de main i HEAD fins al carril d'origin/main
     steps = [
-        ("Només existeix el remot", "El repositori remot ja té història. En local encara no hi ha res."),
-        ("Es clona el repositori", "`git clone` crea el repositori local amb tota la història i les branques del remot. "
-                                   "`main` apunta al mateix _commit_ que `origin/main`."),
+        ("Les branques han divergit", "`main` i `origin/main` tenen cadascuna un _commit_ que l'altra no té."),
+        ("Fusió amb un commit de fusió", "`git pull --no-ff` crea un _commit_ de fusió amb dos pares."),
+        ("Canvi de base", "`git pull --rebase` torna a aplicar el _commit_ local després d'`origin/main`."),
     ]
-    s = Scene("rc", steps, W, HP, "Diagrama de la clonació d'un repositori remot")
-    s.cmds = [["# el remot ja existeix"], ["git clone <url>"]]
-    s.add(f'<rect class="band" x="{BX}" y="{RY}" width="{BW}" height="{RBH}" rx="14"/>')
-    s.add(capcalera(BX + 16, RY + 24, "Repositori remot", URL, "bt"), vis=(0,))
-    s.add(capcalera(BX + 16, RY + 24, "Repositori remot", f"origin · {URL}", "bt"), vis=(1,))
-    s.add(f'<rect class="band-v" x="{BX}" y="{LY}" width="{BW}" height="{BHP}" rx="14"/>'
-          f'<text class="bv" x="{W/2}" y="{LRP+5}">Repositori local inexistent</text>', vis=(0,))
-    s.add(band(BX, LY, BW, BHP, "Repositori local"), vis=(1,))
-    s.add(node(C0, RR, "m", "Commit inicial", HASH0, "below"))
-    s.add(edge_h((C1, RR), (C0, RR), "m") + node(C1, RR, "m", "Menjar", HASH1, "below"))
-    s.add(tag(C1, RR - 36, "main", "m") + stem(C1, RR - 24, C1, RR - 13))
-    s.add(node(C0, LRP, "m", "Commit inicial", HASH0, "below"), vis=(1,))
-    s.add(edge_h((C1, LRP), (C0, LRP), "m") + node(C1, LRP, "m", "Menjar", HASH1, "below"), vis=(1,))
-    pila(s, LRP, [{}, {C1: ["HEAD", "main", "origin/main"]}])
-    s.add(arrow(C1, RY + RBH + 3, LY - 3, "git clone"), vis=(1,))
-    s.note(0, "Només existeix el remot", "El local encara no existeix", 525, LRP + 4)
-    s.note(1, "Còpia completa de la història", "main i origin/main coincideixen", 525, LRP + 4)
+    s = Scene("rp", steps, W, 293, "Diagrama de git pull amb branques divergents: commit de fusió o canvi de base")
+    s.cmds = [["git fetch"], ["git pull --no-ff"], ["git pull --rebase"]]
+    top = Y - HH - 2
+    s.add(node(C0X, Y, "m", "Menjar", "b460858", "left"))
+    s.add(edge_h((M1X, Y), (C0X, Y), "m") + node(M1X, Y, "m", "Beguda", "5894304", "below"), dim={2})
+    s.add(B.edge_down((M1X, Y2), C0X, Y + HH + B.GAP, "p") + node(M1X, Y2, "p", "Més menjar", "735c088", "below"))
+    # commit de fusió
+    s.add(edge_h((MGX, Y), (M1X, Y), "m") + B.edge_merge((M1X, Y2), (MGX, Y), "p")
+          + node(MGX, Y, "m", "Merge", "7ce09db", "right"), vis={1})
+    # commit tornat a aplicar
+    s.add(edge_h((MGX, Y2), (M1X, Y2), "m") + node(MGX, Y2, "m", "Beguda", "f8377ad", "below"), vis={2})
+    # etiquetes
+    mou = {1: (MGX - M1X, 0), 2: (MGX - M1X, BAIX)}
+    s.add(tag(M1X, TAGY, "main", "m"), move=mou)
+    s.add(stem(M1X, TAGY + 13, M1X, top), vis={0})
+    s.add(stem(MGX, TAGY + 13, MGX, top), vis={1})
+    s.add(stem(MGX, Y2 - 21, MGX, Y2 - 13), vis={2})
+    s.add(tag(M1X, HEADY, "HEAD", "h") + stem(M1X, HEADY + 13, M1X, TAGY - 13), move=mou)
+    s.add(tag(M1X, Y2 - 34, "origin/main", "o") + stem(M1X, Y2 - 21, M1X, Y2 - 13))
+    nx = 548
+    s.note(0, "Cada branca ha avançat", "No es pot fer una fusió directa", nx, 40)
+    s.note(1, "git pull --no-ff", "La història no és lineal", nx, 40)
+    s.note(2, "git pull --rebase", "Història lineal, hash nou", nx, 40)
     return s
 
 
 # ============================================================================ desenvolupament distribuït
-def escena_dist():
-    steps = [
-        ("Un repositori remot", "El repositori remot és el punt de trobada: guarda la història compartida."),
-        ("Un company o companya s'hi vincula", "Cada persona clona el repositori i treballa en el seu entorn local."),
-        ("Tot l'equip hi treballa", "Tants repositoris locals com calga estan vinculats al mateix remot, "
-                                   "i es sincronitzen a través d'ell."),
-    ]
-    s = Scene("rd", steps, W, H, "Diagrama d'un repositori remot vinculat a diversos repositoris locals")
-    s.cmds = [["git clone <url>"], ["git clone <url>"], ["git push", "git pull"]]
-    cols = [("El nostre entorn", 14), ("Pau", 224), ("Aina", 434)]
-    cw = 192
-    s.add(band(BX, RY, BW, RBH, "Repositori remot", URL))
-    s.add(node(C0, RR, "m", "Commit inicial", HASH0, "below"))
-    s.add(edge_h((C1, RR), (C0, RR), "m") + node(C1, RR, "m", "Menjar", HASH1, "below"))
-    s.add(tag(C1, RR - 36, "main", "m") + stem(C1, RR - 24, C1, RR - 13))
-    for i, (name, x) in enumerate(cols):
-        vis = range(i, 3)
-        cx = x + cw / 2
-        a, b = x + 58, x + 142
-        s.add(link(cx), vis=vis)
-        s.add(band(x, LY, cw, BH, name), vis=vis)
-        s.add(node(a, LR, "m", "Commit inicial", HASH0, "below")
-              + edge_h((b, LR), (a, LR), "m") + node(b, LR, "m", "Menjar", HASH1, "below"), vis=vis)
-        s.add(tag(b, LR - 36, "main", "m") + stem(b, LR - 24, b, LR - 13), vis=vis)
-    s.note(0, "Un únic remot compartit", "Un repositori local", 525, RR + 4)
-    s.note(1, "Un segon entorn local", "Mateix remot, altra còpia", 525, RR + 4)
-    s.note(2, "Tantes còpies com calga", "Tot passa pel remot", 525, RR + 4)
-    return s
-
-
 def caixa(x, y, titol, angles):
     return (f'<rect class="cx" x="{x}" y="{y}" width="184" height="60" rx="10"/>'
             f'<text class="cxt" x="{x+92}" y="{y+26}">{titol}</text><text class="cxs" x="{x+92}" y="{y+45}">{angles}</text>')
@@ -230,37 +212,29 @@ def estatic(s):
     return B.R.pref(apunts), B.R.pref(diapo)
 
 
-def escena_components():
-    s = Scene("rx", [("", "")], W, 260, "Esquema del repositori remot i de les tres àrees de l'entorn local")
-    s.add(band(BX, RY, BW, 112, "Servidor") + caixa(426, RY + 38, "Repositori remot", "Remote repository"))
-    s.add(entorn_local(140))
-    return s
-
-
-COMPONENTS = escena_components()
-_RM, _RC, _RD = escena_remot(), escena_clone(), escena_dist()
+_RM = escena_remot()
 # cada secció dels apunts: (clau, estats de l'escena principal, alçada)
 VISTES = [("rma", (0, 1)), ("rmp", (1, 2)), ("rmf", (3, 4)), ("rml", (3, 4, 5))]
-_PASSOS = [_RM.vista(k, e, HP, 66, False) for k, e in VISTES] + [_RC, _RD]
-SCENES = _PASSOS + [COMPONENTS]
+_PASSOS = [_RM.vista(k, e, HP, 66, False) for k, e in VISTES]
+SCENES = _PASSOS
 
 # en la secció de publicació, el primer pas explica què falta al remot, no com s'ha vinculat
 _rmp = _PASSOS[1]
-_rmp.els = [e for e in _rmp.els if not (e["nota"] and e["vis"] == {1})]
+_rmp.els = [e for e in _rmp.els if not (e["vis"] == {1} and (e["nota"] or "vincle" in e["svg"]))]
 _rmp.note(1, "El remot no té els canvis locals", "main només està en local", 505, RR + 4)
 _rmp.steps[0] = ("El remot no té els canvis locals",
                  "`origin` està vinculat, però encara està buit: el _commit_ de `main` només existeix en local.")
 _rmp.cmds[0] = ["# el remot encara és buit"]
+_RP = escena_pull_divergent()
+_PASSOS += [_RP.vista("rnf", (0, 1)), _RP.vista("rrb", (0, 2))]
 for _s in _PASSOS:
     _s.diapo_w = 66
     _s.crop = (0, 0, W, _s.h)
-FIGS = {"rma": range(2), "rmp": range(2), "rmf": range(2), "rml": range(3), "rc": range(2), "rd": range(3)}
+FIGS = {"rma": range(2), "rmp": range(2), "rmf": range(2), "rml": range(3), "rnf": range(2), "rrb": range(2)}
 EXTRA_CSS = CSS
 
 
 def write():
-    for sufix, html in zip(("", "_diapo"), estatic(COMPONENTS)):
-        (IMG / f"escena_rx{sufix}.html").write_text(html, encoding="utf-8")
     for sc in _PASSOS:
         for p in FIGS[sc.key]:
             (IMG / f"escena_{sc.key}_{p}.html").write_text(sc.figura(p), encoding="utf-8")

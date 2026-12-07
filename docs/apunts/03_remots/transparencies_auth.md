@@ -35,7 +35,7 @@ alias: auth-slides
 
 ## Repositori remot
 
---8<-- "docs/apunts/03_remots/img/escena_rx_diapo.html"
+--8<-- "docs/apunts/01_introduccio/img/escena_i1c_diapo.html"
 
 ---
 

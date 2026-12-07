@@ -438,12 +438,15 @@ def main():
            "figure:has(> .dg-conj) { width: 100%; } .dg-conj { width: 100%; }",
            # en la vista prèvia d'una referència no té sentit la pantalla completa: es tanca en moure el ratolí
            ".xref-tooltip .dg-fs { display: none; }",
+           # els esquemes sense passos es mostren a la mateixa mida que els interactius
+           "@media screen { .dg-conj > .dg:not(.dg-interactiu) { max-width: 780px; margin-inline: auto; } }",
            ".dg-svg tspan.codi { font-family: var(--mono); font-size: .95em; }",
            # espai per a la barra de passos: les escenes no han de deixar cap marge inferior per a ella
            "@media screen { .dg[data-esc].dg-interactiu:not(.dg-diapo):not([data-passos=\"0\"]) .dg-figura { padding-bottom: 2.8em; } }"]
     import gen_diagrames_remots as RM
     import gen_diagrames_forks as FK
-    css += RM.EXTRA_CSS + FK.EXTRA_CSS
+    import gen_diagrames_intro as IN
+    css += RM.EXTRA_CSS + FK.EXTRA_CSS + IN.EXTRA_CSS
     for key, (_, ample) in FINESTRES.items():
         sel = f'.dg[data-esc="{key}"]:not(.dg-diapo):not(:fullscreen)'
         # mateixa escala que les escenes de 640 d'ample, que ocupen la columna fins a 780 px (.dg-interactiu)
@@ -451,7 +454,7 @@ def main():
                    f"{sel} .dg-figura .dg-svg {{ width: 100%; margin-left: 0; }} }}")
         # en mòbil, tota l'amplada disponible, però sense passar d'escala 1
         css.append(f"@media screen and (max-width: 44.9375em) {{ {sel} {{ max-width: {ample}px; }} }}")
-    for sc in SCENES + RM.SCENES + FK.SCENES:
+    for sc in SCENES + RM.SCENES + FK.SCENES + IN.SCENES:
         css.append(sc.css())
     (ROOT / "docs/stylesheets/diagrama_escenes.css").write_text(R.pref("\n".join(css)) + "\n", encoding="utf-8")
     figs = {k: range(len(e)) for k, e, _ in SECCIONS}
@@ -462,6 +465,7 @@ def main():
         (IMG / f"escena_{sc.key}_diapo.html").write_text(sc.diapo(), encoding="utf-8")
     RM.write()
     FK.write()
+    IN.write()
     print("ok")
 
 

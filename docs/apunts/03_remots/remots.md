@@ -29,10 +29,13 @@ per a fer canvis. Tot i això, totes aquestes accions s'han fet sobre un reposit
 Aquest bloc se centra en els repositoris __remots__: repositoris __allotjats en un servidor__,
 que permeten l'accés d'altres persones i la col·laboració en el desenvolupament de projectes.
 
---8<-- "docs/apunts/03_remots/img/escena_rx.html"
+--8<-- "docs/apunts/01_introduccio/img/escena_i1c.html"
 /// figure-caption | #figure-components : Estructura d'un repositori local i remot.
 
 ??? prep "Preparació del repositori local"
+    :lucide-zap:{ style="color: var(--md-admonition-color--danger)" }
+    Crea el repositori __en una carpeta independent__ per evitar problemes amb els altres exemples i exercicis.
+
     En aquests apunts es treballa sobre un nou repositori local, que s'inicialitza amb les ordres següents:
 
     ```bash
@@ -51,8 +54,6 @@ que permeten l'accés d'altres persones i la col·laboració en el desenvolupame
     --8<-- "docs/files/remots/stdout/remots/README.txt"
     ```
 
-    !!! danger "Crea el repositori __en una carpeta independent__ per evitar problemes amb els altres exemples i exercicis."
-
 
 ## Què és un repositori remot?
 Un __repositori remot__ és una còpia d'un repositori de Git allotjada en un servidor
@@ -62,18 +63,7 @@ de la història del repositori, incloses totes les revisions i les branques.
 Els repositoris remots permeten col·laborar i fer el seguiment del desenvolupament del codi
 entre diverses persones, o bé treballar tu mateix des de diferents dispositius.
 
-/// html | div.dgp-llista[data-diagrama=escena-rd-2 data-base="0"]
-
-1. __Un repositori remot.__
-    El repositori remot és el punt de trobada: guarda la història compartida.
-2. __Un company o companya s'hi vincula.__
-    Cada persona clona el repositori i treballa en el seu entorn local.
-3. __Tot l'equip hi treballa.__
-    Tants repositoris locals com calga estan vinculats al mateix remot, i es sincronitzen a través
-    d'ell.
-///
-
---8<-- "docs/apunts/03_remots/img/escena_rd_2.html"
+--8<-- "docs/apunts/03_remots/img/escena_rd.html"
 /// figure-caption | #figure-multiple-local-repo : Repositori remot vinculat a diversos repositoris locals.
 
 Les principals finalitats dels repositoris remots són:
@@ -352,16 +342,7 @@ git clone <url> [<directori>]
 
 !!! docs "Documentació oficial: [:lucide-external-link: `git clone`](https://git-scm.com/docs/git-clone) – :simple-git: Git"
 
-/// html | div.dgp-llista[data-diagrama=escena-rc-1 data-base="0"]
-
-1. __Només existeix el remot.__
-    El repositori remot ja té història. En local encara no hi ha res.
-2. __Es clona el repositori.__
-    `git clone` crea el repositori local amb tota la història i les branques del remot. `main` apunta al
-    mateix _commit_ que `origin/main`.
-///
-
---8<-- "docs/apunts/03_remots/img/escena_rc_1.html"
+--8<-- "docs/apunts/03_remots/img/escena_rc.html"
 /// figure-caption | #figure-clone : Clonació d'un repositori remot.
 
 ??? example "Exemple: Clonació d'un repositori remot"
@@ -467,26 +448,19 @@ que fa dues accions:
 1. __`git fetch`__: actualitza en el repositori local la informació de les branques remotes.
 2. __`git merge origin/<branca>`__: incorpora els canvis de la branca remota en la branca local.
 
-/// html | div.dgp-llista[data-diagrama=escena-rml-2 data-base="0"]
-
-1. __Algú publica un canvi.__
-    El repositori remot té un _commit_ nou que el local encara no coneix: `origin/main` no s'ha mogut.
-2. __Es baixen els canvis.__
-    `git fetch` descarrega el _commit_ nou i `origin/main` avança. La branca `main` local no canvia.
-3. __S'integren els canvis.__
-    `git pull` fa un `fetch` i després un `merge`: `main` avança fins al _commit_ de `origin/main`.
-///
-
---8<-- "docs/apunts/03_remots/img/escena_rml_2.html"
-/// figure-caption | #figure-pull : Incorporació de canvis amb `git pull`.
-
 La sintaxi és:
 
 ```bash
-git pull [<options>] [<remot> [<branca>]]
+git pull [--ff-only | --no-ff | --rebase] [<remot> [<branca>]]
 ```
 
-- `[<options>]`: (opcional) opcions de l'ordre.
+- `[--ff-only]`: (opcional) incorpora els canvis només si es pot fer una
+    [[branques#fusio-directa]]. Si no és possible, mostra un error i la branca local no es modifica.
+- `[--no-ff]`: (opcional) crea sempre un _commit_ de fusió,
+    com en una [[branques#fusio-de-branques-divergents]], encara que es puga fer una fusió directa.
+- `[--rebase]`: (opcional) fa un [[branques#canvi-de-base-git-rebase]] en lloc d'una fusió,
+    és a dir, aplica els canvis de la branca local després dels canvis de la branca remota.
+    { #git-pull-rebase }
 - `[<remot>]`: (opcional) àlies del repositori remot.
     Per defecte, s'utilitza el [remot associat][associada] a la branca actual.
 - `[<branca>]`: (opcional) nom de la branca remota.
@@ -495,34 +469,6 @@ git pull [<options>] [<remot> [<branca>]]
 [associada]: #associacio-amb-una-branca-remota-upstream
 
 !!! docs "Documentació oficial: [:lucide-external-link: `git pull`](https://git-scm.com/docs/git-pull) – :simple-git: Git"
-
-!!! warning "La fusió (`merge`) implícita de `git pull` pot ser una [[branques#fusio-directa]] o una [[branques#fusio-de-branques-divergents]], si la branca local i la remota han divergit."
-    En el cas d'una fusió de branques divergents:
-
-    - __Es poden produir conflictes__, que cal resoldre manualment.
-    - Executar directament `git pull` __genera un _commit_ de fusió__,
-        que potser no és desitjable si es vol mantindre __una història lineal__.
-
-!!! tip "Per a evitar __la fusió de branques divergents__ en `git pull`, hi ha dues opcions:"
-    - __`git pull --ff-only`__: incorpora els canvis de la branca remota
-        __només si es pot fer una fusió directa (_fast-forward_)__.
-        Si no és possible, es mostra un error i no s'incorporen els canvis en la branca local.
-
-        Aquest comportament es pot configurar per defecte:
-
-        ```bash
-        git config --global pull.ff only
-        ```
-
-    - __`git pull --rebase`__: incorpora els canvis de la branca remota per mitjà d'un canvi de base (`rebase`),
-        és a dir, aplica els canvis de la branca local després dels canvis de la branca remota.
-        { #git-pull-rebase }
-
-        Aquest comportament també es pot configurar per defecte:
-
-        ```bash
-        git config --global pull.rebase true
-        ```
 
 ??? example "Exemple: Incorporació de canvis amb fusió directa (`pull --ff-only`)"
     El _commit_ `b460858` forma part de la branca remota `origin/main`, però no de la branca local `main`.
@@ -539,7 +485,38 @@ git pull [<options>] [<remot> [<branca>]]
 
     La branca local `main` ha avançat fins al mateix _commit_ que `origin/main`.
 
-??? prep "Preparació: Més canvis en el repositori remot"
+/// html | div.dgp-llista[data-diagrama=escena-rml-2 data-base="0"]
+
+1. __Algú publica un canvi.__
+    El repositori remot té un _commit_ nou que el local encara no coneix: `origin/main` no s'ha mogut.
+2. __Es baixen els canvis.__
+    `git fetch` descarrega el _commit_ nou i `origin/main` avança. La branca `main` local no canvia.
+3. __S'integren els canvis.__
+    `git pull` fa un `fetch` i després un `merge`: `main` avança fins al _commit_ de `origin/main`.
+///
+
+--8<-- "docs/apunts/03_remots/img/escena_rml_2.html"
+/// figure-caption | #figure-pull : Incorporació de canvis amb `git pull`.
+
+__Si la branca local i la remota han divergit__, Git no tria per si mateix com incorporar els canvis,
+i `git pull` sense opcions s'atura amb l'error `fatal: Need to specify how to reconcile divergent branches`.
+
+En aquest cas, cal indicar una de les opcions següents. Amb qualsevol de les dues es poden produir
+__conflictes__, que cal resoldre manualment.
+
+- __`--no-ff`__: fa una [[branques#fusio-de-branques-divergents]], que genera un _commit_ de fusió.
+- __`--rebase`__: fa un canvi de base, que manté una __història lineal__.
+
+Per a no haver d'indicar l'opció cada vegada, es pot configurar el comportament per defecte
+amb __una__ de les ordres següents:
+
+```bash
+git config --global pull.ff only       # només fusió directa
+git config --global pull.rebase true   # canvi de base
+git config --global pull.rebase false  # fusió
+```
+
+??? prep "Preparació: Branques local i remota divergents"
     Fes els canvis següents en el repositori remot directament a :simple-github: GitHub.
 
     1. Modifica el fitxer `menjar.txt` amb el contingut següent:
@@ -552,7 +529,6 @@ git pull [<options>] [<remot> [<branca>]]
 
     2. Crea un _commit_ amb el missatge __Més menjar__.
 
-??? example "Exemple: Incorporació de canvis amb fusió de branques divergents (`pull --no-ff` i `pull --rebase`)"
     Una de les situacions més habituals en què la branca local divergeix de la remota és
     fer canvis en la branca local sense haver-la sincronitzat abans amb la branca remota associada.
 
@@ -575,8 +551,8 @@ git pull [<options>] [<remot> [<branca>]]
 
     S'observa que `git push` recomana fer un `git pull` per a incorporar els canvis,
     ja que les dues branques __han divergit__.
-    No obstant això, `git pull` faria una fusió de branques divergents, que crearia un _commit_ de fusió
-    i donaria com a resultat una història no lineal.
+    No obstant això, si no s'ha configurat cap comportament per defecte, `git pull` sense opcions
+    s'atura amb l'error `fatal: Need to specify how to reconcile divergent branches`.
 
     Tampoc no es poden incorporar els canvis amb una fusió directa (`git pull --ff-only`):
 
@@ -584,26 +560,49 @@ git pull [<options>] [<remot> [<branca>]]
     --8<-- "docs/files/remots/stdout/remots/pull_ff_only_error.txt"
     ```
 
-    Per tant, els canvis s'han d'incorporar d'alguna de les dues maneres següents:
+    Per tant, cal triar com incorporar els canvis.
 
-    !!! warning "Amb un _commit_ de fusió: `git pull --no-ff`."
-        És el procés que segueix `git pull` si no s'indica cap opció addicional.
-        Crea un _commit_ de fusió, que no és desitjable si es vol mantindre una història lineal.
+??? example "Exemple: Incorporació de canvis amb fusió de branques divergents (`pull --no-ff`)"
+    Partint de les branques divergents, s'incorporen els canvis amb l'opció `--no-ff`, que crea
+    un _commit_ de fusió. No és desitjable si es vol mantindre una història lineal.
 
-        ```shellconsole
-        --8<-- "docs/files/remots/stdout/remots/pull_no_ff.txt"
-        ```
+    ```shellconsole
+    --8<-- "docs/files/remots/stdout/remots/pull_no_ff.txt"
+    ```
 
-        1. L'opció `--no-edit` indica que no es vol editar el missatge del _commit_ de fusió
-            i que es manté el missatge per defecte.
+    1. L'opció `--no-edit` indica que no es vol editar el missatge del _commit_ de fusió
+        i que es manté el missatge per defecte.
 
-    !!! recommend "Amb un canvi de base: `git pull --rebase`."
-        Aquesta opció aplica els canvis de la branca local després dels canvis de la branca remota,
-        de manera que es manté una història lineal.
+/// html | div.dgp-llista[data-diagrama=escena-rnf-1 data-base="0"]
 
-        ```shellconsole
-        --8<-- "docs/files/remots/stdout/remots/pull_rebase.txt"
-        ```
+1. __Les branques han divergit.__
+    `main` i `origin/main` tenen cadascuna un _commit_ que l'altra no té.
+2. __Es crea un _commit_ de fusió.__
+    El _commit_ nou té dos pares i `main` avança fins a ell.
+///
+
+--8<-- "docs/apunts/03_remots/img/escena_rnf_1.html"
+/// figure-caption | #figure-pull-rnf : Incorporació de canvis amb `git pull --no-ff`.
+
+??? example "Exemple: Incorporació de canvis amb un canvi de base (`pull --rebase`)"
+    Es parteix de la mateixa situació que en l'exemple anterior, amb les branques divergents.
+    L'opció `--rebase`, __la recomanada__ en aquest cas, aplica els canvis de la branca local
+    després dels canvis de la branca remota, de manera que es manté una història lineal.
+
+    ```shellconsole
+    --8<-- "docs/files/remots/stdout/remots/pull_rebase.txt"
+    ```
+
+/// html | div.dgp-llista[data-diagrama=escena-rrb-1 data-base="0"]
+
+1. __Les branques han divergit.__
+    `main` i `origin/main` tenen cadascuna un _commit_ que l'altra no té.
+2. __Es canvia la base.__
+    El _commit_ local es torna a aplicar després d'`origin/main`, amb un hash nou.
+///
+
+--8<-- "docs/apunts/03_remots/img/escena_rrb_1.html"
+/// figure-caption | #figure-pull-rrb : Incorporació de canvis amb `git pull --rebase`.
 
 
 /// html | div.spell-ignore
