@@ -44,7 +44,7 @@ git commit --amend [-m <missatge>] [--no-edit]
     --8<-- "docs/files/avancat/stdout/amend/setup_amend.txt"
     ```
 
-    !!! danger "Crea el nou repositori __en una carpeta independent__ per evitar problemes amb els exemples i exercicis anteriors."
+    !!! danger "Crea el repositori __en una carpeta independent__ per evitar problemes amb els altres exemples i exercicis."
 
 ??? example "Exemple: Canviar el missatge de l'últim _commit_"
     El missatge de l'últim _commit_, __Canvi C__, no és correcte i es vol canviar a __Canvi B__.

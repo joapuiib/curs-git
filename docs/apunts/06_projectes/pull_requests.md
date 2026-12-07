@@ -79,10 +79,10 @@ A més, es pot afegir informació addicional:
 Una vegada creada la PR, es pot sol·licitar a altres persones que revisen els canvis
 i fer les modificacions necessàries fins que s'accepte. Les PR poden estar en quatre estats diferents:
 
-- __:octicons-git-pull-request-draft-24:{ .pr-draft } Esborrany (_Draft_)__: creada, però no finalitzada.
-- __:octicons-git-pull-request-24:{ .pr-open } Oberta (_Open_)__: en procés de revisió i a punt per a ser fusionada.
-- __:octicons-git-merge-24:{ .pr-merged } Fusionada (_Merged_)__: acceptada i incorporada al repositori.
-- __:octicons-git-pull-request-closed-24:{ .pr-closed } Tancada (_Closed_)__: rebutjada o tancada sense incorporar-la.
+- __:octicons-git-pull-request-draft-16:{ .pr-draft } Esborrany (_Draft_)__: creada, però no finalitzada.
+- __:octicons-git-pull-request-16:{ .pr-open } Oberta (_Open_)__: en procés de revisió i a punt per a ser fusionada.
+- __:octicons-git-merge-16:{ .pr-merged } Fusionada (_Merged_)__: acceptada i incorporada al repositori.
+- __:octicons-git-pull-request-closed-16:{ .pr-closed } Tancada (_Closed_)__: rebutjada o tancada sense incorporar-la.
 
 
 ### Enllaçar incidències a una Pull Request
@@ -170,7 +170,7 @@ El flux de treball pot ser el següent:
     1. Revisa i debat els canvis amb les persones revisores.
     1. Actualitza la PR amb els canvis necessaris o amb l'estat més recent de la branca de destí.
     1. Incorpora els canvis al repositori principal.
-    1. Sincronitza (:octicons-sync-24: _Sync_) el _fork_ amb els canvis nous del repositori principal.
+    1. Sincronitza (:octicons-sync-16: _Sync_) el _fork_ amb els canvis nous del repositori principal.
 
 ## Protecció de branques
 Per a evitar canvis no desitjats en les branques principals i problemes deguts a una mala aplicació

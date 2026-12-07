@@ -51,7 +51,7 @@ que permeten l'accés d'altres persones i la col·laboració en el desenvolupame
     --8<-- "docs/files/remots/stdout/remots/README.txt"
     ```
 
-    !!! danger "Crea el nou repositori __en una carpeta independent__ per evitar problemes amb els exemples i exercicis anteriors."
+    !!! danger "Crea el repositori __en una carpeta independent__ per evitar problemes amb els altres exemples i exercicis."
 
 
 ## Què és un repositori remot?
@@ -118,14 +118,14 @@ A GitHub, es fa seguint aquests passos:
 
 1. Crea un compte a [:simple-github: GitHub](https://github.com/), si encara no en tens.
 2. Inicia la sessió amb el teu compte.
-3. Fes clic en el botó __[:octicons-repo-24: New](https://github.com/new)__ per a crear un repositori nou.
+3. Fes clic en el botó __[:octicons-repo-16: New](https://github.com/new)__ per a crear un repositori nou.
 4. Omple el formulari amb la informació del repositori:
     - __Nom__: nom del repositori, que ha de ser únic en el teu compte de GitHub.
     - __Descripció__: (opcional) descripció del repositori.
     - __Visibilitat__: indica qui pot vore el repositori.
-        - __:octicons-repo-24: Públic__: qualsevol persona pot vore el repositori,
+        - __:octicons-repo-16: Públic__: qualsevol persona pot vore el repositori,
             però només les persones autoritzades poden fer canvis.
-        - __:octicons-lock-24: Privat__: només tu i les persones que autoritzes podeu vore el repositori
+        - __:octicons-lock-16: Privat__: només tu i les persones que autoritzes podeu vore el repositori
             i fer canvis.
     - __README__: indica si vols afegir un fitxer `README` al repositori.
     - __.gitignore__: indica si vols afegir un fitxer `.gitignore` per a ignorar fitxers en el repositori.

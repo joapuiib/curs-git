@@ -94,8 +94,8 @@ La tasca d'aquest bloc consisteix a fer una aportació a aquest repositori. Per 
             [Nombre de temporades de la sèrie i títol de cada temporada.]
             ```
 
-    === ":octicons-issue-opened-24: Incidències"
-        Consulta les [:octicons-issue-opened-24: incidències del repositori](https://github.com/cursgit/filmoteca/issues)
+    === ":octicons-issue-opened-16: Incidències"
+        Consulta les [:octicons-issue-opened-16: incidències del repositori](https://github.com/cursgit/filmoteca/issues)
         i intenta resoldre'n alguna.
 
         El nom de la branca ha de descriure la incidència que vols resoldre, per exemple, `fix/...` o `issue/...`.
@@ -152,4 +152,4 @@ amb els :lucide-git-commit-horizontal: _commits_ nous de la branca.
 Si has acabat l'exercici, pots aprofundir amb aquesta proposta:
 
 - Revisa el repositori a la recerca d'errors i comunica'ls a través de l'apartat
-    [:octicons-issue-opened-24: Incidències](https://github.com/cursgit/filmoteca/issues).
+    [:octicons-issue-opened-16: Incidències](https://github.com/cursgit/filmoteca/issues).

@@ -15,7 +15,7 @@ per a mostrar com es combinen les opcions de GitHub Actions en casos reals.
 [curs-git]: {{ config.repo_url }}
 
 L'automatització següent permet __generar aquest lloc web__ amb [ProperDocs][properdocs]
-i __publicar-lo__ a [:octicons-browser-24: GitHub Pages][pages].
+i __publicar-lo__ a [:octicons-browser-16: GitHub Pages][pages].
 S'executa sempre que es publiquen canvis nous en la branca `main`, i també es pot executar manualment.
 
 Els passos que la componen són els següents:
@@ -28,7 +28,7 @@ Els passos que la componen són els següents:
     - Compila el lloc web amb l'ordre `properdocs build`.
     - Emmagatzema el directori amb la documentació generada (`site/`) com a artefacte per a la tasca
         següent, amb l'acció predefinida [`actions/upload-pages-artifact`][actions-upload-pages-artifact].
-2. __Publica el lloc web a :octicons-browser-24: GitHub Pages.__
+2. __Publica el lloc web a :octicons-browser-16: GitHub Pages.__
     - Només s'executa si la tasca anterior ha acabat correctament.
     - Publica l'artefacte generat en la tasca anterior amb l'acció predefinida [`actions/deploy-pages`][actions-deploy-pages].
 ///

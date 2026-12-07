@@ -95,8 +95,8 @@ Les incidències contenen la informació següent:
     [plantilles](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/configuring-issue-templates-for-your-repository)
     per a la creació d'incidències, que faciliten la recopilació d'aquesta informació.
 - __:lucide-circle-user: Assignació__: permet assignar la incidència a una o més persones del projecte.
-- __:octicons-tag-24: Etiquetes__: permeten classificar les incidències per a facilitar-ne la gestió.
-- __[:octicons-milestone-24: Fites](#fites)__: permeten agrupar les incidències per a complir un objectiu específic.
+- __:octicons-tag-16: Etiquetes__: permeten classificar les incidències per a facilitar-ne la gestió.
+- __[:octicons-milestone-16: Fites](#fites)__: permeten agrupar les incidències per a complir un objectiu específic.
 - __:lucide-external-link: Referències__: permeten relacionar la incidència amb altres incidències
     o consultar si altres incidències l'han referenciada.
 - __[:lucide-git-pull-request: Pull Requests][pr]__: indiquen si la incidència està relacionada amb alguna
@@ -183,7 +183,7 @@ Cada tasca conté la mateixa informació que una incidència, però a més es po
     /// shadow-figure-caption | #figure-exemple-tasca : Exemple de tasca en un projecte de GitHub.
 
 
-## :octicons-milestone-24: Fites
+## :octicons-milestone-16: Fites
 Les [__fites__][milestones] (_Milestones_) són un mecanisme per a agrupar
 [:octicons-issue-opened-16: incidències](#incidencies) i [:lucide-git-pull-request: _pull requests_][pr]
 dins d'un repositori. S'utilitzen per a __definir objectius específics__ en el desenvolupament del projecte.
@@ -197,7 +197,7 @@ Cada __fita__ conté la informació següent:
 - __Data de venciment__: (opcional) data límit per a assolir la fita.
 - __Percentatge de progrés__: es calcula a partir de les incidències obertes i tancades.
 
-Les fites són accessibles amb el botó __:octicons-milestone-24: Milestones__, des de la vista
+Les fites són accessibles amb el botó __:octicons-milestone-16: Milestones__, des de la vista
 __:octicons-issue-opened-16: Issues__ o __:lucide-git-pull-request: Pull Requests__ del repositori.
 
 ??? example "Exemple: Fites en aquest repositori"

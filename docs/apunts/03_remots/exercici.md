@@ -19,7 +19,8 @@ Aquest exercici permet practicar el treball amb repositoris remots. En acabar, h
 
 
 ## Lliurament
-Per a lliurar aquest exercici, tria una de les opcions següents:
+Per a lliurar aquest exercici, has de pujar dues coses: els passos que has fet, documentats en
+un PDF o en un vídeo, i els repositoris de Git resultants.
 
 === "Document PDF"
     Documenta els passos realitzats en un document de text.
@@ -40,54 +41,113 @@ Per a lliurar aquest exercici, tria una de les opcions següents:
 
     - La durada __màxima__ del vídeo és de 10 minuts.
 
-En qualsevol cas, lliura també la carpeta amb el repositori de Git que has creat durant l'exercici,
-comprimida en format `.zip` o `.tgz`.
+Els repositoris es lliuren de manera diferent segons on hages fet l'exercici:
+
+- __En el teu ordinador__: comprimeix les carpetes `bloc3_exercici` i `bloc3_exercici_clone`
+    en format `.zip` o `.tgz`.
+- __En el simulador__: descarrega els repositoris amb el botó :material-download: de la terminal.
 
 
 ## Exercici
 L'exercici simula el treball de dues persones sobre el mateix repositori remot,
 cadascuna amb el seu repositori local.
 
-!!! important annotate "Comprova l'estat del repositori amb `git status` i `git lga` (1) després de cada ordre per entendre els diferents estats dels fitxers."
+/// git-terminal | Exercici: Remots
+    id: remots
+    repo: ~/bloc3_exercici
+    repos: clone=~/bloc3_exercici_clone;github=/srv/github.com/alumne/bloc3_exercici.git
+__Practica aquest exercici en el simulador de Git__
 
-1. Revisa [[introduccio#historic-de-canvis-git-log]] per vore la configuració de l'àlies `git lga`.
+Escriu les ordres en la terminal del navegador. Cada pas es marca automàticament quan el repositori arriba a l'estat que demana l'enunciat.
+
+!!! warning "El simulador no substitueix un entorn de treball real. Et pot servir per fer l'exercici, però aprendràs més si el fas en el teu ordinador, amb Git i les teues ferramentes habituals."
+///
 
 ### Creació del repositori remot
 1. Crea un compte a [:simple-github: GitHub](https://github.com), si encara no en tens.
 2. Crea un repositori remot anomenat `bloc3_exercici` completament __buit__,
     sense cap fitxer (`README.md`, `LICENSE`, `.gitignore`, etc.).
 
+    ///> check | github.repo()
+
+!!! warning "Si decideixes treballar amb el simulador, no treballaràs com [[auth|configurar l'autenticació real del teu dispositiu amb GitHub]]"
+    __Aquest apartat és imprescindible per poder treballar amb els teus repositoris en un entorn real.__
+
+    El simulador també simula GitHub, per tant:
+
+    - No és necessari crear un compte de GitHub.
+    - Pots crear el repositori remot amb `gh repo create bloc3_exercici --public`. La seua URL és
+        `https://github.com/alumne/bloc3_exercici.git`.
+    - Pots consultar els fitxers i les branques del repositori remot amb `gh repo view bloc3_exercici`.
+
 ### Creació del repositori local
 
-!!! danger "Crea el nou repositori __en una carpeta independent__ per evitar problemes amb els exemples i exercicis anteriors."
+!!! danger "Crea el repositori __en una carpeta independent__ per evitar problemes amb els altres exemples i exercicis."
 
 1. Crea un directori anomenat `bloc3_exercici` en la teua carpeta de treball.
+
+    ///> check | exists()
+
 1. Inicialitza un repositori de Git en aquest directori.
-1. Crea un fitxer anomenat `llibres.txt` i afig tres llibres que t'agraden.
+
+    ///> check | repo()
+
+1. Crea un fitxer anomenat `llibres.txt` i afig tres llibres que t'agraden, un en cada línia.
+
+    ///> check | lines('llibres.txt') >= 3
+
 1. Fes un primer _commit_.
+
+    ///> check | inTree('HEAD', 'llibres.txt')
+    ///# error | commits() >= 1 && !inTree('HEAD', 'llibres.txt') # El _commit_ no inclou `llibres.txt`. Afig el fitxer a l'àrea de preparació amb `git add llibres.txt` i torna a fer el _commit_.
+
 1. Reanomena la branca principal a `main`.
+
+    ///> check | onBranch('main') && !branch('master')
 
 
 ### Enllaç amb el repositori remot
 1. Configura el repositori local per a afegir com a `origin` el repositori remot creat anteriorment.
+
+    ///> check | remoteIs('origin', 'alumne/bloc3_exercici')
+    ///# error | !!remoteUrl('origin') && !remoteIs('origin', 'alumne/bloc3_exercici') # El remot `origin` apunta a una altra URL. Corregeix-la amb `git remote set-url origin https://github.com/alumne/bloc3_exercici.git`.
+
 1. Publica la branca `main` al repositori remot, associant-la a la branca `origin/main`
     del repositori remot.
+
+    ///> check | upstream('main') === 'origin/main' && github.oid('main') === oid('main')
+    ///# error | !!oid('main') && github.oid('main') === oid('main') && upstream('main') !== 'origin/main' # Has publicat la branca `main`, però no l'has associada a `origin/main`. Associa-la amb `git push -u origin main`.
 
 !!! tip "Comprova a [:simple-github: GitHub](https://github.com) que el repositori remot conté el fitxer `llibres.txt`."
 
 
 ### Clonació del repositori remot
-!!! danger "Clona el repositori __en una carpeta independent__ per evitar problemes amb els exemples i exercicis anteriors."
+!!! danger "Clona el repositori __en una carpeta independent__ per evitar problemes amb els altres exemples i exercicis."
 
 1. Clona el repositori remot a un directori anomenat
     `bloc3_exercici_clone` en la teua carpeta de treball.
+
+    ///> check | clone.remoteIs('origin', 'alumne/bloc3_exercici')
+    ///# error | dir('bloc3_exercici') || dir('bloc3_exercici_clone') # Has clonat el repositori dins del directori `bloc3_exercici`. Esborra la còpia amb `rm -rf` i torna a clonar des de la carpeta de treball (`cd ..`).
+
 1. Comprova que el directori `bloc3_exercici_clone` conté el fitxer
     `llibres.txt`.
+
+    ///> check | clone.file('llibres.txt')
+
 1. Configura el repositori clonat per a fer _commits_ amb l'usuari següent:
     ```bash
     git config user.name "Brian"
     git config user.email "brian.cohen@example.com"
     ```
+
+    ///> check | clone.config('user.name') === 'Brian' && clone.config('user.email') === 'brian.cohen@example.com'
+    /// error | config('user.name') === 'Brian' || config('user.email') === 'brian.cohen@example.com'
+    L'usuari `Brian` també s'aplica en `bloc3_exercici`: l'has configurat amb `--global` o en el repositori que no toca. Per corregir-ho:
+
+    1. Torna a configurar el teu usuari global amb `git config --global user.name` i `git config --global user.email`.
+    1. Configura l'usuari `Brian` des de `bloc3_exercici_clone`, sense `--global`.
+    ///
 
 
 ### Publicació de canvis
@@ -98,8 +158,22 @@ cadascuna amb el seu repositori local.
 Des del repositori `bloc3_exercici_clone`:
 
 1. Afig la pel·lícula __La vida de Brian__ al fitxer `pelicules.txt`.
+
+    ///> check | clone.contains('pelicules.txt', 'Brian')
+    /// error | contains('pelicules.txt', 'Brian')
+    Has afegit la pel·lícula en `bloc3_exercici`, però aquest apartat es fa des de `bloc3_exercici_clone`. Per corregir-ho:
+
+    1. Desfés el canvi en `bloc3_exercici`: esborra el fitxer amb `rm pelicules.txt` o, si ja has fet el _commit_, desfés-lo amb `git reset --hard HEAD~1`.
+    1. Canvia al repositori clonat amb `cd ../bloc3_exercici_clone`.
+    ///
+
 1. Fes un _commit_.
+
+    ///> check | clone.inTree('main', 'pelicules.txt')
+
 1. Publica la branca `main` al repositori remot.
+
+    ///> check | github.inTree('main', 'pelicules.txt')
 
 !!! docs "Documenta l'estat del repositori amb `git lga` al final d'aquest apartat."
 
@@ -109,29 +183,57 @@ Des del repositori `bloc3_exercici_clone`:
 Des del repositori `bloc3_exercici`:
 
 1. Sincronitza el repositori local amb el repositori remot amb `git fetch`.
+
+    ///> check | inTree('origin/main', 'pelicules.txt')
+
 1. Observa el `log` de canvis.
 1. Incorpora els canvis de la branca `origin/main` a la branca `main` local.
+
+    ///> check | inTree('main', 'pelicules.txt')
 
 
 ### Incorporació de canvis amb fusió de branques divergents
 
 Des del repositori `bloc3_exercici`:
 
-1. Afig una pel·lícula a `pelicules.txt`.
+1. Afig una pel·lícula a `pelicules.txt`, en una línia nova.
+
+    ///> check | lines('pelicules.txt') >= 2 || commits('main') >= 3
+
 1. Fes un _commit_.
+
+    ///> check | commits('main') >= 3
+
 1. Publica la branca `main` al repositori remot.
+
+    ///> check | github.commits('main') >= 3 && github.includes('main', oid('main'))
 
 Des del repositori `bloc3_exercici_clone`:
 
 1. Afig la pel·lícula __Monty Python and the Holy Grail__ al fitxer `pelicules.txt`.
+
+    ///> check | clone.contains('pelicules.txt', 'Monty Python') || clone.commits('main') >= 3
+
 1. Fes un _commit_.
+
+    ///> check | clone.commits('main') >= 3
+
 1. Intenta publicar la branca `main` al repositori remot.
 
     !!! question "Per què no pots publicar la branca `main` al repositori remot?"
 
 1. Incorpora els canvis de la branca `origin/main` a la branca `main` local.
+
+    ///> check | clone.merging() || clone.merges('main') >= 1
+    ///# error | clone.rebasing() || clone.merges('main') === 0 && clone.includes('main', github.oid('main')) # Has incorporat els canvis amb un canvi de base, però en aquest apartat cal fer-ho amb una fusió. Cancel·la'l amb `git rebase --abort` o, si ja l'has acabat, fes clic en la icona d'un pas anterior per tornar-hi. Després, fusiona amb `git pull --no-rebase`.
+
 1. Resol els conflictes que puguen aparéixer.
+
+    ///> check | clone.merges('main') >= 1
+
 1. Publica la branca `main` al repositori remot.
+
+    ///> check | github.merges('main') >= 1
 
 !!! docs "Documenta l'estat del repositori amb `git lga` al final d'aquest apartat."
 
@@ -141,19 +243,48 @@ Des del repositori `bloc3_exercici_clone`:
 Des del repositori `bloc3_exercici`:
 
 1. Incorpora els canvis de la branca `origin/main` a la branca `main` local.
+
+    ///> check | merges('main') >= 1
+
 1. Afig una altra pel·lícula a `pelicules.txt`.
+
+    ///> check | dirty('pelicules.txt') || commits('main') >= 6
+
 1. Fes un _commit_.
+
+    ///> check | commits('main') >= 6
+
 1. Publica la branca `main` al repositori remot.
+
+    ///> check | github.commits('main') >= 6
 
 Des del repositori `bloc3_exercici_clone`:
 
 1. Sincronitza el repositori local amb el repositori remot (`git fetch`).
+
+    ///> check | clone.commits('origin/main') >= 6
+
 1. Afig la pel·lícula __El sentit de la vida__ al fitxer `pelicules.txt`.
+
+    ///> check | clone.contains('pelicules.txt', 'sentit de la vida') || clone.commits('main') >= 6
+
 1. Fes un _commit_.
+
+    ///> check | clone.commits('main') >= 6
+
 1. Incorpora els canvis de la branca `origin/main` a la branca `main` local
     amb un __canvi de base__.
+
+    ///> check | clone.rebasing() || clone.commits('main') >= 7 && clone.merges('main') === 1
+    ///# error | clone.merging() || clone.merges('main') >= 2 # Has incorporat els canvis amb una fusió, però en aquest apartat cal fer un canvi de base. Cancel·la-la amb `git merge --abort` o, si ja l'has acabada, desfés-la amb `git reset --hard HEAD~1`. Després, fes `git rebase origin/main`.
+
 1. Resol els conflictes que puguen aparéixer.
+
+    ///> check | !clone.rebasing() && clone.commits('main') >= 7 && clone.merges('main') === 1
+
 1. Publica la branca `main` al repositori remot.
+
+    ///> check | github.commits('main') >= 7
 
 !!! docs "Documenta l'estat del repositori amb `git lga` al final d'aquest apartat."
 
@@ -163,15 +294,41 @@ Des del repositori `bloc3_exercici_clone`:
 Des del repositori `bloc3_exercici`:
 
 1. Incorpora els canvis de la branca `origin/main` a la branca `main` local.
+
+    ///> check | commits('main') >= 7
+
 1. Crea una branca anomenada `musica`.
-1. Afig una cançó a `musica.txt`.
+
+    ///> check | branch('musica') || inTree('main', 'musica.txt')
+
+1. Afig una cançó a `musica.txt`, en una línia nova.
+
+    ///> check | file('musica.txt')
+
 1. Fes un _commit_.
+
+    ///> check | inTree('musica', 'musica.txt') || inTree('main', 'musica.txt')
+
 1. Publica la branca `musica` al repositori remot.
+
+    ///> check | github.branch('musica') || github.inTree('main', 'musica.txt')
+
 1. Comprova que la branca `musica` està publicada al repositori remot.
 1. Fusiona la branca `musica` amb la branca `main`.
+
+    ///> check | inTree('main', 'musica.txt')
+
 1. Publica la branca `main` al repositori remot.
+
+    ///> check | github.inTree('main', 'musica.txt')
+
 1. Elimina la branca local `musica`.
+
+    ///> check | !branch('musica')
+
 1. Elimina la branca remota `musica`.
+
+    ///> check | !github.branch('musica')
     
 !!! docs "Documenta l'estat del repositori amb `git lga` al final d'aquest apartat."
 

@@ -101,8 +101,8 @@ automatitzats. Alguns dels més habituals són:
 [aws-codepipeline]: https://aws.amazon.com/codepipeline/
 
 
-## :octicons-play-24: GitHub Actions
-[__:octicons-play-24: GitHub Actions__](https://github.com/features/actions) és una funcionalitat
+## :octicons-play-16: GitHub Actions
+[__:octicons-play-16: GitHub Actions__](https://github.com/features/actions) és una funcionalitat
 de :simple-github: GitHub que permet crear fluxos de treball sobre un repositori.
 Es gestionen des de l'apartat __:lucide-circle-play: Actions__, on es poden consultar
 les tasques d'automatització configurades i les seues execucions.
@@ -182,7 +182,7 @@ on:
 
 !!! docs "Documentació oficial: [:lucide-external-link: Events that trigger workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows) – :simple-github: GitHub"
 
-En la secció :octicons-play-24: Actions es poden consultar les execucions de les tasques d'automatització
+En la secció :octicons-play-16: Actions es poden consultar les execucions de les tasques d'automatització
 definides en el repositori.
 
 A més, una tasca es pot configurar perquè també es puga executar manualment,
@@ -283,7 +283,7 @@ GitHub Actions permet gestionar aquesta informació de manera segura amb els __:
 variables d'entorn que es poden utilitzar en les tasques d'automatització, però que no són visibles
 ni accessibles des dels fitxers de configuració.
 
-Per a configurar un secret, cal anar a la secció __:octicons-gear-24: Settings__ del repositori,
+Per a configurar un secret, cal anar a la secció __:octicons-gear-16: Settings__ del repositori,
 a l'apartat __:octicons-key-asterisk-16: Secrets and variables > Actions__.
 
 ![Configuració de secrets en GitHub Actions](img/cicd/secrets.png)
@@ -308,8 +308,8 @@ steps:
 
 !!! example "Exemple: [[actions-exemples#creacio-duna-imatge-de-docker]]"
 
-## :octicons-browser-24: GitHub Pages
-__[:octicons-browser-24: GitHub Pages][pages]__ és un servei de GitHub que permet publicar llocs web
+## :octicons-browser-16: GitHub Pages
+__[:octicons-browser-16: GitHub Pages][pages]__ és un servei de GitHub que permet publicar llocs web
 estàtics[^1] directament des d'un repositori de GitHub.
 
 [pages]: https://pages.github.com/
@@ -326,13 +326,13 @@ Aquest servei és útil per a publicar:
 - __Llocs web estàtics__: llocs generats amb ferramentes com [:simple-jekyll: Jekyll](https://jekyllrb.com/)
     o [MkDocs](https://www.mkdocs.org/).
 
-!!! success "Per exemple, aquest lloc web està publicat amb __:octicons-browser-24: GitHub Pages__."
+!!! success "Per exemple, aquest lloc web està publicat amb __:octicons-browser-16: GitHub Pages__."
 
 
 
 ### Configuració de GitHub Pages
-GitHub Pages s'habilita i es configura en la secció __:octicons-gear-24: Settings__ del repositori,
-dins de l'apartat __:octicons-browser-24: Pages__.
+GitHub Pages s'habilita i es configura en la secció __:octicons-gear-16: Settings__ del repositori,
+dins de l'apartat __:octicons-browser-16: Pages__.
 
 ![Configuració de GitHub Pages](./img/cicd/github-pages.png)
 /// shadow-figure-caption | #figure-github-pages : Configuració de GitHub Pages en aquest repositori.
