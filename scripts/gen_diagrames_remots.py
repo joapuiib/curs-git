@@ -140,7 +140,7 @@ def escena_remot():
     # notes
     nx = 525
     s.note(0, "Només hi ha el local", "Encara no coneix cap remot", nx, LRP + 4)
-    s.note(1, "origin apunta al remot", "El remot és buit", nx, RR + 4)
+    s.note(1, "git remote add origin URL", "origin fa referència al remot", 505, RR + 4)
     s.note(2, "El remot té la branca main", "origin/main ho recorda", nx, RR + 4)
     s.note(3, "El remot ha avançat un commit", "El local no ho sap encara", nx, RR + 4)
     s.note(4, "origin/main avança", "main no s'ha mogut", nx, LRP + 4)
@@ -243,6 +243,14 @@ _RM, _RC, _RD = escena_remot(), escena_clone(), escena_dist()
 VISTES = [("rma", (0, 1)), ("rmp", (1, 2)), ("rmf", (3, 4)), ("rml", (3, 4, 5))]
 _PASSOS = [_RM.vista(k, e, HP, 66, False) for k, e in VISTES] + [_RC, _RD]
 SCENES = _PASSOS + [COMPONENTS]
+
+# en la secció de publicació, el primer pas explica què falta al remot, no com s'ha vinculat
+_rmp = _PASSOS[1]
+_rmp.els = [e for e in _rmp.els if not (e["nota"] and e["vis"] == {1})]
+_rmp.note(1, "El remot no té els canvis locals", "main només està en local", 505, RR + 4)
+_rmp.steps[0] = ("El remot no té els canvis locals",
+                 "`origin` està vinculat, però encara està buit: el _commit_ de `main` només existeix en local.")
+_rmp.cmds[0] = ["# el remot encara és buit"]
 for _s in _PASSOS:
     _s.diapo_w = 66
     _s.crop = (0, 0, W, _s.h)

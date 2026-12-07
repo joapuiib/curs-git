@@ -263,8 +263,9 @@ git push [-u | --set-upstream] [<remot> [<branca>]]
 
 /// html | div.dgp-llista[data-diagrama=escena-rmp-1 data-base="0"]
 
-1. __Es vincula el remot.__
-    `git remote add` associa l'àlies `origin` amb la URL del repositori remot, que encara està buit.
+1. __El remot no té els canvis locals.__
+    El remot `origin` està vinculat, però encara està buit: el _commit_ de `main` només existeix
+    en local.
 2. __Es publica la branca.__
     `git push` envia els _commits_ de `main` al remot. El local desa `origin/main`, que recorda on es
     troba `main` al remot.

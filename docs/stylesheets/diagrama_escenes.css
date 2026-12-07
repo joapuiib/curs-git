@@ -791,8 +791,6 @@ figure:has(> .dgp-conj) { width: 100%; } .dgp-conj { width: 100%; }
 .dgp[data-esc="rmp"][data-pas="1"] .rm18 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rmp"][data-pas="0"] .rm19 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rmp"][data-pas="1"] .rm19 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="rmp"][data-pas="0"] .rm20 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="rmp"][data-pas="1"] .rm20 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rmp"][data-pas="0"] .rm21 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rmp"][data-pas="1"] .rm21 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rmp"][data-pas="0"] .rm22 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
@@ -801,6 +799,8 @@ figure:has(> .dgp-conj) { width: 100%; } .dgp-conj { width: 100%; }
 .dgp[data-esc="rmp"][data-pas="1"] .rm23 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rmp"][data-pas="0"] .rm24 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rmp"][data-pas="1"] .rm24 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rmp"][data-pas="0"] .rmp24 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rmp"][data-pas="1"] .rmp24 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rmf"][data-pas="0"] .rm0 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rmf"][data-pas="1"] .rm0 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rmf"][data-pas="0"] .rm1 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
