@@ -76,9 +76,9 @@ __:lucide-git-fork: Fork__, que apareix en la part superior dreta.
     /// shadow-figure-caption | #figure-fork-create : Creació d'un _fork_ del repositori :simple-materialformkdocs: Material for MkDocs.
 
 
-### :octicons-sync-24: Sincronització amb el repositori original
+### :octicons-sync-16: Sincronització amb el repositori original
 Si el repositori original té canvis nous des que es va crear el _fork_, pots incorporar-los al teu _fork_
-per a mantindre'l actualitzat amb el botó __:octicons-sync-24: Sync fork__.
+per a mantindre'l actualitzat amb el botó __:octicons-sync-16: Sync fork__.
 
 ??? example "Exemple: Sincronització amb el repositori original"
     El repositori original :simple-materialformkdocs: Material for MkDocs té canvis nous

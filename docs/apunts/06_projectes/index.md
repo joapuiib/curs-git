@@ -15,9 +15,9 @@ En aquest bloc es presenten les diferents ferramentes i funcionalitats que incor
 [[eines-gestio]]
 
 - [:octicons-comment-discussion-16: Debats][discussions]
-- [:octicons-issue-opened-24: Incidències][issues]
+- [:octicons-issue-opened-16: Incidències][issues]
 - [:octicons-table-16: Projectes][projects]
-- [:octicons-milestone-24: Fites][milestones]
+- [:octicons-milestone-16: Fites][milestones]
 - [:lucide-package: Llançaments][releases]
 ///
 

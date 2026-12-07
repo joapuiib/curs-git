@@ -60,8 +60,8 @@ Aquest lloc web està desenvolupat amb les ferramentes i biblioteques següents:
 - __[:lucide-code: Pygments](https://pygments.org/){:target="_blank"}__: ressaltat de sintaxi del codi per a Python.
 - __[:simple-git: Git](https://git-scm.com/){:target="_blank"}__: sistema de control de versions.
 - __[:simple-github: GitHub](https://github.com/){:target="_blank"}__: allotjament del codi font i la documentació.
-- __[:octicons-browser-24: GitHub Pages](https://pages.github.com/){:target="_blank"}__: servei de pàgines web estàtiques de :simple-github: GitHub.
-- __[:octicons-play-24: GitHub Actions](https://github.com/features/actions){:target="_blank"}__: automatització de tasques de :simple-github: GitHub.
+- __[:octicons-browser-16: GitHub Pages](https://pages.github.com/){:target="_blank"}__: servei de pàgines web estàtiques de :simple-github: GitHub.
+- __[:octicons-play-16: GitHub Actions](https://github.com/features/actions){:target="_blank"}__: automatització de tasques de :simple-github: GitHub.
 - __[:lucide-spell-check: PySpelling](https://facelessuser.github.io/pyspelling/){:target="_blank"}__: corrector ortogràfic.
 - __[:lucide-book-check: Diccionaris](https://github.com/Softcatala/catalan-dict-tools){:target="_blank"} de [:simple-softcatala: Softcatalà](https://www.softcatala.org/){:target="_blank"}__:
     diccionaris utilitzats per a la correcció ortogràfica dels textos.

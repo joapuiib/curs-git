@@ -84,7 +84,7 @@ Per a crear un token d'accés personal, segueix aquests passos:
 1. Inicia la sessió a [:simple-github: GitHub][github].
 2. Fes clic en la teua foto de perfil i selecciona __:octicons-gear-16: Settings__.
 3. En la barra lateral esquerra, fes clic en __:octicons-code-16: Developer settings__.
-4. En la barra lateral esquerra, fes clic en [__:octicons-key-24: Personal access tokens__](https://github.com/settings/tokens).
+4. En la barra lateral esquerra, fes clic en [__:octicons-key-16: Personal access tokens__](https://github.com/settings/tokens).
 5. Fes clic en __Generate new token__.
 
 Hi ha dos tipus de tokens d'accés personal:
@@ -201,7 +201,7 @@ Després, cal afegir la clau pública al teu compte de :simple-github: GitHub se
 
 1. Inicia la sessió a [:simple-github: GitHub][github].
 2. Fes clic en la teua foto de perfil i selecciona __:octicons-gear-16: Settings__.
-3. En la barra lateral esquerra, fes clic en [:octicons-key-24: __SSH and GPG keys__](https://github.com/settings/keys).
+3. En la barra lateral esquerra, fes clic en [:octicons-key-16: __SSH and GPG keys__](https://github.com/settings/keys).
 4. Fes clic en __New SSH key__.
 5. Indica un títol per a la clau SSH i enganxa el contingut de la clau pública en el camp __Key__.
 
