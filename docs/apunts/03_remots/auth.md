@@ -33,8 +33,7 @@ __servidor d'allotjament de repositoris remots__.
 En concret, aquests apunts expliquen com configurar els __mètodes d'autenticació__
 que permeten connectar-se al servidor de GitHub i gestionar els repositoris remots.
 
-![Estructura d'un repositori local i remot](../01_introduccio/img/components.light.png#only-light)
-![Estructura d'un repositori local i remot](../01_introduccio/img/components.dark.png#only-dark)
+--8<-- "docs/apunts/03_remots/img/escena_rx.html"
 /// figure-caption | #figure-components : Estructura d'un repositori local i remot.
 
 

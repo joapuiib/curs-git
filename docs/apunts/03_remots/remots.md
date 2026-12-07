@@ -29,8 +29,7 @@ per a fer canvis. Tot i això, totes aquestes accions s'han fet sobre un reposit
 Aquest bloc se centra en els repositoris __remots__: repositoris __allotjats en un servidor__,
 que permeten l'accés d'altres persones i la col·laboració en el desenvolupament de projectes.
 
-![Estructura d'un repositori local i remot](../01_introduccio/img/components.light.png#only-light)
-![Estructura d'un repositori local i remot](../01_introduccio/img/components.dark.png#only-dark)
+--8<-- "docs/apunts/03_remots/img/escena_rx.html"
 /// figure-caption | #figure-components : Estructura d'un repositori local i remot.
 
 ??? prep "Preparació del repositori local"

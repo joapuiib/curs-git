@@ -41,12 +41,8 @@ En el teu _fork_ pots fer qualsevol canvi, com ara:
 Un _fork_ sempre està enllaçat amb el repositori principal. Per tant, si el repositori principal canvia,
 pots decidir incorporar-ne els canvis al teu _fork_.
 
-![Estructura de treball amb forks i pull requests](./img/forks/fork.light.png#only-light)
-![Estructura de treball amb forks i pull requests](./img/forks/fork.dark.png#only-dark)
-/// shadow-figure-caption | #figure-fork
-    attrs: {class: no-shadow}
-Estructura de treball amb _forks_ i _pull requests_.
-///
+--8<-- "docs/apunts/06_projectes/img/forks/escena_kx.html"
+/// figure-caption | #figure-fork : Estructura de treball amb _forks_ i _pull requests_.
 
 
 ??? example "Exemple: Bifurcació de :simple-materialformkdocs: Material for MkDocs"
@@ -79,6 +75,12 @@ __:lucide-git-fork: Fork__, que apareix en la part superior dreta.
 ### :octicons-sync-24: Sincronització amb el repositori principal
 Si el repositori principal té canvis nous des que es va crear el _fork_, pots incorporar-los al teu _fork_
 per a mantindre'l actualitzat amb el botó __:octicons-sync-24: Sync fork__.
+
+Després, els canvis es poden baixar al repositori local amb `git pull origin main`, tal com mostra la
+[@figure-sync-boto].
+
+--8<-- "docs/apunts/06_projectes/img/forks/escena_ka_2.html"
+/// figure-caption | #figure-sync-boto : Sincronització d'un _fork_ amb el botó __Sync fork__.
 
 ??? example "Exemple: Sincronització amb el repositori principal"
     El repositori principal :simple-materialformkdocs: Material for MkDocs té canvis nous
@@ -120,36 +122,35 @@ Es pot comprovar que ara el repositori té dos remots amb l'ordre `git remote -v
 
     Es pot comprovar que `origin` apunta al _fork_ i `upstream` al repositori principal.
 
-Una vegada configurat `upstream`, la sincronització consta de tres passos: descarregar els canvis
-del repositori principal, incorporar-los a la branca local i publicar-los en el _fork_.
+Una vegada configurat `upstream`, la sincronització consta de dos passos: incorporar els canvis
+del repositori principal a la branca local i publicar-los en el _fork_, tal com mostra la
+[@figure-sync-terminal].
 
-1. Descarrega els canvis del repositori principal amb [`git fetch`][git-fetch]:
+--8<-- "docs/apunts/06_projectes/img/forks/escena_kb_2.html"
+/// figure-caption | #figure-sync-terminal : Sincronització d'un _fork_ des de la terminal.
 
-    ```bash
-    git fetch upstream
-    ```
-
-2. Canvia a la branca que vols actualitzar (per exemple, `main`) i incorpora-hi els canvis
-    de `upstream/main`:
+1. Canvia a la branca que vols actualitzar (per exemple, `main`) i incorpora-hi els canvis
+    del repositori principal amb [`git pull`][git-pull]:
 
     ```bash
     git switch main
-    git merge upstream/main
+    git pull upstream main
     ```
 
-3. Publica la branca actualitzada en el teu _fork_:
+2. Publica la branca actualitzada en el teu _fork_:
 
     ```bash
     git push origin main
     ```
 
+!!! tip "Per a revisar els canvis abans d'incorporar-los, utilitza `git fetch upstream` i, després, `git merge upstream/main`."
+
 ??? example "Exemple: Sincronització del _fork_ amb `upstream`"
-    Es descarreguen els canvis nous del repositori principal i s'incorporen a la branca `main`.
+    S'incorporen els canvis nous del repositori principal a la branca `main` i es publiquen en el _fork_.
 
     ```shellconsole
-    jpuigcerver@fp:~/mkdocs-material (main) $ git fetch upstream
     jpuigcerver@fp:~/mkdocs-material (main) $ git switch main
-    jpuigcerver@fp:~/mkdocs-material (main) $ git merge upstream/main
+    jpuigcerver@fp:~/mkdocs-material (main) $ git pull upstream main
     jpuigcerver@fp:~/mkdocs-material (main) $ git push origin main
     ```
 
@@ -165,7 +166,7 @@ del repositori principal, incorporar-los a la branca local i publicar-los en el 
     al repositori principal mitjançant _pull requests_.
 
 [git-remote-add]: ../03_remots/remots.md#afegir-un-repositori-remot
-[git-fetch]: ../03_remots/remots.md#sincronitzacio-entre-repositoris-git-fetch
+[git-pull]: ../03_remots/remots.md#incorporacio-de-canvis-git-pull
 
 
 ### :lucide-git-pull-request: Pull Request

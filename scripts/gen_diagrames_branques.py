@@ -370,7 +370,7 @@ def escena_dv():
 
 _BR = escena_branques()
 # cada secció dels apunts mostra l'estat anterior i el següent: (clau, primer estat, últim estat)
-SECCIONS = [("ini", (0,), 185), ("cr", (0, 1), 220), ("sw", (1, 2), 220), ("cc", (2, 3, 4, 5, 6, 7), 435), ("del", (8, 9), 435)]
+SECCIONS = [("ini", (0,), 185), ("cr", (0, 1), 220), ("sw", (1, 2), 220), ("cc", (2, 3, 4, 5, 6, 7), 410), ("del", (8, 9), 410)]
 # les escenes baixes ocupen l'amplada de la diapositiva i el text va a sota; les altes duen el text al costat
 AMPLE = {"ini": (74, False), "cr": (74, False), "sw": (74, False)}
 SCENES = [_BR.vista(k, e, h, *AMPLE.get(k, (None, None))) for k, e, h in SECCIONS] + [escena_ff(), escena_dv()]
@@ -405,12 +405,13 @@ def main():
            ".dg-diapo.dg-lat .dg-svg { margin: 0 0 0 28%; }",
            ".dg-interactiu.dg-diapo.dg-lat .dg-panell { position: absolute; left: 1%; top: 38%; width: 25%; font-size: 2rem; text-align: left; }",
            ".dg-diapo.dg-lat .dg-text, .dg-diapo.dg-lat .dg-text .dg-titol { text-align: left; justify-content: flex-start; }",
-           "figure:has(> .dg-conj) { width: 100%; } .dg-conj { width: 100%; }"]
+           "figure:has(> .dg-conj) { width: 100%; } .dg-conj { width: 100%; }",
+           # espai per a la barra de passos: les escenes no han de deixar cap marge inferior per a ella
+           "@media screen { .dg[data-esc].dg-interactiu:not(.dg-diapo) .dg-figura { padding-bottom: 2.8em; } }"]
     import gen_diagrames_remots as RM
-    import gen_propostes_pull as PP
-    import gen_propostes_fork as PF
-    css += RM.EXTRA_CSS + PP.EXTRA_CSS + PF.EXTRA_CSS
-    for sc in SCENES + RM.SCENES + PP.SCENES + PF.SCENES:
+    import gen_diagrames_forks as FK
+    css += RM.EXTRA_CSS + FK.EXTRA_CSS
+    for sc in SCENES + RM.SCENES + FK.SCENES:
         css.append(sc.css())
     (ROOT / "docs/stylesheets/diagrama_escenes.css").write_text(R.pref("\n".join(css)) + "\n", encoding="utf-8")
     figs = {k: range(len(e)) for k, e, _ in SECCIONS}
@@ -420,8 +421,7 @@ def main():
             (IMG / f"escena_{sc.key}_{p}.html").write_text(sc.figura(p), encoding="utf-8")
         (IMG / f"escena_{sc.key}_diapo.html").write_text(sc.diapo(), encoding="utf-8")
     RM.write()
-    PP.write()
-    PF.write()
+    FK.write()
     print("ok")
 
 

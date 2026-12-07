@@ -35,7 +35,7 @@ alias: auth-slides
 
 ## Repositori remot
 
-![Estructura d'un repositori local i remot](../01_introduccio/img/components.light.png){ .r-stretch }
+--8<-- "docs/apunts/03_remots/img/escena_rx_diapo.html"
 
 ---
 
