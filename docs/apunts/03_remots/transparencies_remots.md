@@ -3,6 +3,7 @@ template: slides.html
 title: "Transparències: Remots"
 icon: lucide/presentation
 alias: remots-slides
+transition: fade
 ---
 
 <div class="slide-header-logos">
@@ -86,15 +87,15 @@ git push [-u | --set-upstream] origin <branca>
 git clone <url> [<directori>]
 ```
 
----
-
-## Clonar el repositori
-
 --8<-- "docs/apunts/03_remots/img/escena_rc_diapo.html"
 
 ---
 
 ## Sincronitzar els canvis
+
+```bash
+git fetch [--prune] [<remot>]
+```
 
 --8<-- "docs/apunts/03_remots/img/escena_rmf_diapo.html"
 
@@ -103,11 +104,7 @@ git clone <url> [<directori>]
 ## Integració de canvis
 
 ```bash
-git pull [--rebase]
+git pull [--ff-only | --no-ff | --rebase] [<remot> [<branca>]]
 ```
-
----
-
-## Integrar els canvis
 
 --8<-- "docs/apunts/03_remots/img/escena_rml_diapo.html"

@@ -3,6 +3,7 @@ template: slides.html
 title: "Transparències: Mètodes d'autenticació a GitHub"
 icon: lucide/presentation
 alias: auth-slides
+transition: fade
 ---
 
 <div class="slide-header-logos">

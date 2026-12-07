@@ -3,6 +3,7 @@ template: slides.html
 title: "Transparències: Introducció a Git"
 icon: lucide/presentation
 alias: introduccio-slides
+transition: fade
 ---
 
 <div class="slide-header-logos">
@@ -76,7 +77,7 @@ https://codeberg.org
 
 ## Estructura d'un repositori
 
-![Components d'un repositori de Git](img/components.light.png)
+--8<-- "docs/apunts/01_introduccio/img/escena_i1c_diapo.html"
 
 ---
 
@@ -106,7 +107,7 @@ Aquesta operació crea un directori ocult `.git` que conté tota la informació 
 git add <path>
 ```
 
-![Fitxer a l'Àrea de preparació](img/staged_readme.light.png)
+--8<-- "docs/apunts/01_introduccio/img/escena_i1a_diapo.html"
 
 ---
 
@@ -116,7 +117,7 @@ git add <path>
 git commit [-m <message>]
 ```
 
-![Estat del repositori després de fer un commit](img/after_commit_readme.light.png)
+--8<-- "docs/apunts/01_introduccio/img/escena_i1k_diapo.html"
 
 ---
 
@@ -145,10 +146,10 @@ git show [ref]
 ## Diferències
 
 ```bash
-git diff [--staged]
+git diff [--staged | <ref>]
 ```
 
-![Resum de git diff](img/resum_diff.light.png)
+--8<-- "docs/apunts/01_introduccio/img/escena_i1d_diapo.html"
 
 ---
 
@@ -159,7 +160,7 @@ git diff [--staged]
 git restore <files>
 ```
 
-![Flux de treball en un repositori de Git](img/flux_treball.light.png){ height=450px }
+--8<-- "docs/apunts/01_introduccio/img/escena_i1f_diapo.html"
 
 ---
 

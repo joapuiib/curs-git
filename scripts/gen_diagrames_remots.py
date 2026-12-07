@@ -117,7 +117,7 @@ def escena_remot():
         ("S'integren els canvis", "`git pull` fa un `fetch` i després un `merge`: `main` avança fins al _commit_ de `origin/main`."),
     ]
     cmds = [["git init"], ["git remote add origin <url>"], ["git push -u origin main"],
-            ["git push  # un altre equip"], ["git fetch"], ["git pull"]]
+            ["# el remot té nous canvis"], ["git fetch"], ["git pull"]]
     s = Scene("rm", steps, W, HP, "Diagrama d'un repositori local i un repositori remot: vincle, publicació, sincronització i integració")
     s.cmds = cmds
     # franges
@@ -141,11 +141,11 @@ def escena_remot():
     s.add(arrow(C1, gy1, gy2, "git fetch"), vis=(4,))
     s.add(f'<text class="al" x="{C1+14}" y="{(gy1+gy2)/2+5}">git fetch + git merge</text>', vis=(5,))
     # notes
-    nx = 525
+    nx = 505
     s.note(0, "Només hi ha el local", "Encara no coneix cap remot", nx, LRP + 4)
     s.note(1, "git remote add origin URL", "origin fa referència al remot", 505, RR + 4)
     s.note(2, "El remot té la branca main", "origin/main ho recorda", nx, RR + 4)
-    s.note(3, "El remot ha avançat un commit", "El local no ho sap encara", nx, RR + 4)
+    s.note(3, "El remot ha avançat un commit", "El local no ho sap encara", 495, RR + 4)
     s.note(4, "origin/main avança", "main no s'ha mogut", nx, LRP + 4)
     s.note(5, "main arriba a origin/main", "Fusió directa: història lineal", nx, LRP + 4)
     return s
@@ -180,7 +180,7 @@ def escena_pull_divergent():
     s.add(stem(MGX, Y2 - 21, MGX, Y2 - 13), vis={2})
     s.add(tag(M1X, HEADY, "HEAD", "h") + stem(M1X, HEADY + 13, M1X, TAGY - 13), move=mou)
     s.add(tag(M1X, Y2 - 34, "origin/main", "o") + stem(M1X, Y2 - 21, M1X, Y2 - 13))
-    nx = 548
+    nx = 520
     s.note(0, "Cada branca ha avançat", "No es pot fer una fusió directa", nx, 40)
     s.note(1, "git pull --no-ff", "La història no és lineal", nx, 40)
     s.note(2, "git pull --rebase", "Història lineal, hash nou", nx, 40)
@@ -221,7 +221,7 @@ SCENES = _PASSOS
 # en la secció de publicació, el primer pas explica què falta al remot, no com s'ha vinculat
 _rmp = _PASSOS[1]
 _rmp.els = [e for e in _rmp.els if not (e["vis"] == {1} and (e["nota"] or "vincle" in e["svg"]))]
-_rmp.note(1, "El remot no té els canvis locals", "main només està en local", 505, RR + 4)
+_rmp.note(1, "El remot no té els canvis locals", "main només està en local", 495, RR + 4)
 _rmp.steps[0] = ("El remot no té els canvis locals",
                  "`origin` està vinculat, però encara està buit: el _commit_ de `main` només existeix en local.")
 _rmp.cmds[0] = ["# el remot encara és buit"]
@@ -230,12 +230,13 @@ _PASSOS += [_RP.vista("rnf", (0, 1)), _RP.vista("rrb", (0, 2))]
 for _s in _PASSOS:
     _s.diapo_w = 66
     _s.crop = (0, 0, W, _s.h)
-FIGS = {"rma": range(2), "rmp": range(2), "rmf": range(2), "rml": range(3), "rnf": range(2), "rrb": range(2)}
+FIGS = {"rma": 1, "rmp": 1, "rmf": 1, "rml": 2, "rnf": 1, "rrb": 1}  # pas que mostren els apunts
 EXTRA_CSS = CSS
 
 
 def write():
     for sc in _PASSOS:
-        for p in FIGS[sc.key]:
-            (IMG / f"escena_{sc.key}_{p}.html").write_text(sc.figura(p), encoding="utf-8")
-        (IMG / f"escena_{sc.key}_diapo.html").write_text(sc.diapo(), encoding="utf-8")
+        p = FIGS[sc.key]
+        (IMG / f"escena_{sc.key}_{p}.html").write_text(sc.figura(p), encoding="utf-8")
+        if sc.key not in ("rnf", "rrb"):  # no tenen transparència
+            (IMG / f"escena_{sc.key}_diapo.html").write_text(sc.diapo(), encoding="utf-8")

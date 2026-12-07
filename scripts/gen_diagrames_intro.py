@@ -247,10 +247,12 @@ def write():
     for s in ESTATIQUES:
         apunts, diapo = RM.estatic(s)
         (IMG / f"escena_{s.key}.html").write_text(apunts, encoding="utf-8")
-        if s.key == "i1c":  # també s'usa en els apunts i les transparències dels remots
+        if s.key != "i1u":  # transparències (i1c també s'usa en les dels remots)
             (IMG / f"escena_{s.key}_diapo.html").write_text(diapo, encoding="utf-8")
     for s, pas in AMB_PASSOS:
         (IMG / f"escena_{s.key}_{pas}.html").write_text(s.figura(pas), encoding="utf-8")
+        s.diapo_w = 66
+        (IMG / f"escena_{s.key}_diapo.html").write_text(s.diapo(), encoding="utf-8")
     for escena_remots in (EQUIP, CLONE):
         for sufix, html in zip(("", "_diapo"), RM.estatic(escena_remots)):
             (RM.IMG / f"escena_{escena_remots.key}{sufix}.html").write_text(html, encoding="utf-8")

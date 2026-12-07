@@ -3,6 +3,7 @@ template: slides.html
 title: "Transparències: Estratègies de ramificació"
 icon: lucide/presentation
 alias: estrategies-slides
+transition: fade
 ---
 
 <div class="slide-header-logos">
