@@ -1,0 +1,247 @@
+#!/usr/bin/env python3
+"""Diagrames del bloc 4 (ordres avançades).
+
+- Històries de commits (amend, cherry-pick, etiquetes, revert, squash i reset): mateix estil que les branques.
+- Resum de git reset: les tres àrees en columnes, com en la introducció.
+- git stash: el Directori de treball i la pila de reserves.
+
+Eixida: docs/apunts/04_avancat/img/<tema>/escena_*.html. El CSS el genera gen_diagrames_branques.py.
+Ús: python3 scripts/gen_diagrames_branques.py
+"""
+import gen_diagrames_branques as B
+import gen_diagrames_intro as IN
+
+IMG = B.ROOT / "docs/apunts/04_avancat/img"
+Scene, node, tag, stem, tw = B.Scene, B.node, B.tag, B.stem, B.tw
+edge_h, edge_down, ring = B.edge_h, B.edge_down, B.ring
+W = 640
+Y, Y2 = 170, 285            # fila principal i fila de la segona branca
+TIP = Y - B.HH - 2
+
+EXTRA_CSS = [
+    ".dg-a .etq { fill: var(--c-note); }",
+    ".dg-a .etq-forat { fill: var(--dg-bg); }",
+    ".dg-a .etq-t { font-size: 13px; font-weight: 700; fill: var(--c-tt); text-anchor: middle; }",
+    ".dg-a .pendent { fill: var(--dg-bg); stroke: var(--c-note); stroke-width: 2.5; stroke-dasharray: 4 3; }",
+    ".dg-a .res { fill: color-mix(in srgb, var(--c-main) 13%, var(--dg-bg)); stroke: color-mix(in srgb, var(--c-main) 55%, transparent); stroke-width: 1.5; }",
+    ".dg-a .res-t { font-size: 14px; font-family: var(--mono); font-weight: 700; text-anchor: middle; }",
+]
+
+
+def escena(key, passos, h, etiqueta):
+    return Scene(key, [("", "")] * passos, W, h, etiqueta)
+
+
+def notes(s, *textos):
+    """Nota de cada pas, centrada damunt del dibuix: (ordre o títol, efecte)."""
+    for n, (l1, l2) in enumerate(textos):
+        s.note(n, l1, l2, W / 2, 24)
+
+
+def branca(s, nom, tipus, xs, y=Y, head=False, dx=0):
+    """Etiqueta d'una branca (amb HEAD damunt, si cal) que en cada pas apunta al commit `xs[pas]`.
+
+    `dx` la desplaça en els passos en què comparteix commit amb una altra: {pas: desplaçament}.
+    """
+    desp = dx or {}
+    x0 = xs[0] + desp.get(0, 0)
+    move = {n: (x + desp.get(n, 0) - x0, 0) for n, x in enumerate(xs)}
+    alt = y - 58 if desp else y - 36
+    s.add(tag(x0, alt, nom, tipus), move=move)
+    for n, x in enumerate(xs):
+        cx = x + desp.get(n, 0)
+        s.add(stem(cx, alt + 12, x, y - B.HH - 2), vis={n})
+    if head:
+        s.add(tag(x0, alt - 32, "HEAD", "h"), move=move)
+        for n, x in enumerate(xs):
+            cx = x + desp.get(n, 0)
+            s.add(stem(cx, alt - 20, cx, alt - 12), vis={n})
+
+
+def punts(x, y=Y):
+    """Punts suspensius: la història continua cap a l'esquerra."""
+    return "".join(f'<circle class="nd n-m" cx="{x - 19 * i}" cy="{y}" r="4" style="opacity:{o}"/>'
+                   for i, o in enumerate((1, .65, .35)))
+
+
+# ============================================================================ històries de commits
+XS = (95, 235, 375, 515)
+
+
+def escena_amend():
+    s = escena("aam", 2, 350, "git commit --amend substitueix l'últim commit per un de nou")
+    ini, a, c = XS[:3]
+    s.add(node(ini, Y, "m", "Commit inicial", "c73703f"))
+    s.add(edge_h((a, Y), (ini, Y), "m") + node(a, Y, "m", "Canvi A", "4f61eca"))
+    # l'original baixa i queda orfe; el nou ocupa el seu lloc
+    s.add(node(c, Y, "m", "Canvi C", "348d5ee"), move={1: (0, Y2 - Y)}, dim={1})
+    s.add(edge_h((c, Y), (a, Y), "m"), vis={0})
+    s.add(edge_down((c, Y2), a, Y + B.HH + B.GAP + 40, "m"), vis={1}, dim={1})
+    s.add(edge_h((c, Y), (a, Y), "p") + node(c, Y, "p", "Canvi B", "b1a44c4"), vis={1})
+    branca(s, "main", "m", (c, c), head=True)
+    notes(s, ("L'últim commit té un missatge erroni", "Es vol canviar Canvi C per Canvi B"),
+          ('git commit --amend -m "Canvi B"', "Es crea un commit nou i l'original queda orfe"))
+    return s
+
+
+def escena_cherrypick():
+    s = escena("acp", 2, 350, "git cherry-pick copia un commit d'una branca en la branca actual")
+    ini, c1, c2, c3 = (135, 270, 395, 520)
+    s.add(node(ini, Y, "m", "Commit inicial", "f21f6f7", "left"))
+    s.add(edge_down((c1, Y2), ini, Y + B.HH + B.GAP, "b") + node(c1, Y2, "b", "Begudes: aigua", "5b87d79"))
+    s.add(edge_h((c2, Y2), (c1, Y2), "b") + node(c2, Y2, "b", "Begudes: refresc", "054e4e0"))
+    s.add(edge_h((c3, Y2), (c2, Y2), "b") + node(c3, Y2, "b", "Menjar: pa", "b5f02cd"))
+    s.add(tag(c3, Y2 - 36, "begudes", "b"))
+    s.add(stem(c3, Y2 - 24, c3, Y2 - B.HH - 2))
+    s.add(ring(c3, Y2))
+    s.add(edge_h((c1, Y), (ini, Y), "p") + node(c1, Y, "p", "Menjar: pa", "604897c"), vis={1})
+    branca(s, "main", "m", (ini, ini), dx={0: -36, 1: 0})
+    branca(s, "menjar", "p", (ini, c1), head=True, dx={0: 36, 1: 0})
+    notes(s, ("El commit s'ha fet en la branca equivocada", "Menjar: pa està en begudes"),
+          ("git cherry-pick b5f02cd", "Còpia en menjar: mateixos canvis, hash nou"))
+    return s
+
+
+def etiqueta(x, y, nom):
+    """Etiqueta de Git, amb forma d'etiqueta per distingir-la de les branques."""
+    return (f'<path class="etq" d="M{x-36},{y} L{x-22},{y-13} H{x+34} V{y+13} H{x-22} Z"/>'
+            f'<circle class="etq-forat" cx="{x-22}" cy="{y}" r="3.5"/><text class="etq-t" x="{x+7}" y="{y+4.5}">{nom}</text>')
+
+
+def escena_etiquetes():
+    s = escena("atg", 2, 240, "Una etiqueta marca un commit concret i no es mou")
+    xs = XS
+    dades = (("Commit inicial", "2dc09af"), ("Descripció", "da2c930"), ("Apartat", "7909b46"), ("Tipus", "e29a607"))
+    for i, (msg, h) in enumerate(dades):
+        s.add((edge_h((xs[i], Y), (xs[i-1], Y), "m") if i else "") + node(xs[i], Y, "m", msg, h))
+    branca(s, "main", "m", (xs[3], xs[3]), head=True)
+    s.add(etiqueta(xs[2], Y - 40, "v2.0.0"), vis={1})
+    s.add(stem(xs[2], Y - 27, xs[2], TIP), vis={1})
+    notes(s, ("Un commit s'identifica pel hash", "Difícil de recordar"),
+          ("git tag v2.0.0 7909b46", "El nom v2.0.0 marca aquest commit"))
+    return s
+
+
+def escena_revert():
+    s = escena("arv", 2, 240, "git revert crea un commit nou que inverteix els canvis d'un altre")
+    xs = XS
+    s.add(punts(xs[0] - 46) + edge_h((xs[0], Y), (xs[0] - 50, Y), "m") + node(xs[0], Y, "m", "Canvi C", "3102fd3"))
+    s.add(edge_h((xs[1], Y), (xs[0], Y), "m") + node(xs[1], Y, "m", "Canvi D", "9f735e9"))
+    s.add(edge_h((xs[2], Y), (xs[1], Y), "m") + node(xs[2], Y, "m", "Canvi E", "1e5c1df"))
+    s.add(ring(xs[2], Y))
+    s.add(edge_h((xs[3], Y), (xs[2], Y), "p") + node(xs[3], Y, "p", 'Revert "Canvi E"', "54e6def"), vis={1})
+    branca(s, "main", "m", (xs[2], xs[3]), head=True)
+    notes(s, ("Es volen desfer els canvis de Canvi E", "La història no s'ha de modificar"),
+          ("git revert 1e5c1df", "Un commit nou inverteix els canvis"))
+    return s
+
+
+def escena_squash():
+    s = escena("asq", 3, 350, "git merge --squash porta els canvis d'una branca en un únic commit")
+    ini, c1, c2, c3 = (135, 270, 395, 520)
+    s.add(node(ini, Y, "m", "Commit inicial", "863c0b2", "left"))
+    s.add(edge_down((c1, Y2), ini, Y + B.HH + B.GAP, "b") + node(c1, Y2, "b", "Canvi A", "b460f08"))
+    s.add(edge_h((c2, Y2), (c1, Y2), "b") + node(c2, Y2, "b", "Canvi B", "58d9407"))
+    s.add(edge_h((c3, Y2), (c2, Y2), "b") + node(c3, Y2, "b", "Canvi C", "824cb01"))
+    s.add(tag(c3, Y2 - 36, "canvis", "b"))
+    s.add(stem(c3, Y2 - 24, c3, Y2 - B.HH - 2))
+    # els canvis preparats encara no són cap commit
+    s.add(f'<circle class="pendent" cx="{c1}" cy="{Y}" r="{B.HW}"/>'
+          f'<text class="msg" x="{c1}" y="{Y+32}">Canvis preparats</text>'
+          f'<text class="hash" x="{c1}" y="{Y+47}">sense commit</text>', vis={1})
+    s.add(edge_h((c1, Y), (ini, Y), "p") + node(c1, Y, "p", "Canvis A, B i C", "00b7e27"), vis={2})
+    branca(s, "main", "m", (ini, ini, c1), head=True)
+    notes(s, ("La branca canvis té tres commits", "main és la branca actual"),
+          ("git merge --squash canvis", "Els canvis queden en l'Àrea de preparació"),
+          ('git commit -m "Canvis A, B i C"', "Un únic commit en main"))
+    return s
+
+
+def escena_reset():
+    s = escena("ars", 2, 240, "git reset mou la branca actual a un altre commit")
+    xs = XS
+    s.add(node(xs[0], Y, "m", "Commit inicial", "5f92181"))
+    s.add(edge_h((xs[1], Y), (xs[0], Y), "m") + node(xs[1], Y, "m", "Canvi A", "ff64d47"))
+    s.add(edge_h((xs[2], Y), (xs[1], Y), "m") + node(xs[2], Y, "m", "Canvi B", "8999e85"), dim={1})
+    s.add(edge_h((xs[3], Y), (xs[2], Y), "m") + node(xs[3], Y, "m", "Canvi C", "99d1cc1"), dim={1})
+    branca(s, "main", "m", (xs[3], xs[1]), head=True)
+    notes(s, ("main apunta a Canvi C", "La història té quatre commits"),
+          ("git reset ff64d47", "main torna a Canvi A: B i C queden orfes"))
+    return s
+
+
+# ============================================================================ resum de git reset
+def escena_resum_reset():
+    s = IN.escena("arr", 344, "On queden els canvis segons el mode de git reset")
+    wd, sa, repo = IN.C1
+    s.add(IN.local1(8, 328))
+    s.add(IN.guies(138, 276, (wd,)) + IN.guies(138, 186, (sa,)) + IN.guies(138, 306, (repo,)))
+    s.add(IN.fletxa(repo - 4, sa + 4, 186, "git reset --soft"))
+    s.add(IN.fletxa(repo - 4, wd + 4, 246, "git reset --mixed"))
+    s.add(f'<path class="ar" d="M{repo-4},306 L51,306"/>' + IN.punta(42, 306, -1, 0)
+          + '<path class="bo" style="stroke:#d64545" d="M18,298 l16,16 M34,298 l-16,16"/>'
+          + IN.text(wd + 90, 298, "git reset --hard"))
+    return s
+
+
+# ============================================================================ git stash
+WX, PX = 108, 504           # centre del Directori de treball i de la pila
+MISSATGES = {"A": "Canvi A", "B": "Canvi B", "C": "Canvi C"}
+
+
+def escena_stash(key, etiqueta_svg, piles, directori, ordre, cap_a_la_pila):
+    """`piles`: entrades de la pila (de dalt a baix) en cada pas. `directori`: True si hi ha canvis."""
+    s = escena(key, 2, 196, etiqueta_svg)
+    s.add(IN.caixa1(WX, 20, IN.AREES[0]))
+    for n, brut in enumerate(directori):
+        s.add(IN.calaix(WX, 116, [("Modified", "r"), ("README.md", "r")] if brut else [("nothing to", "n"), ("commit", "n")]),
+              vis={n})
+    s.add(IN.text(PX, 36, "Reserves de canvis (stash)", "ent"))
+    for n, pila in enumerate(piles):
+        if not pila:
+            s.add(f'<rect class="res" x="{PX-110}" y="50" width="220" height="36" rx="8" style="fill:none;stroke-dasharray:5 4"/>'
+                  f'<text class="ent" x="{PX}" y="73">buida</text>', vis={n})
+    for lletra in "ABC":
+        llocs = [pila.index(lletra) if lletra in pila else None for pila in piles]
+        if llocs == [None, None]:
+            continue
+        base = next(i for i in llocs if i is not None)
+        move = {n: (0, 44 * (i - base)) for n, i in enumerate(llocs) if i is not None}
+        y = 50 + 44 * base
+        for i in range(3):   # l'índex canvia amb la posició: un text per a cada una
+            quan = {n for n, lloc in enumerate(llocs) if lloc == i}
+            if quan:
+                s.add(f'<text class="res-t" x="{PX}" y="{50 + 44 * i + 23}">stash@{{{i}}}: {MISSATGES[lletra]}</text>', vis=quan)
+        s.add(f'<rect class="res" x="{PX-110}" y="{y}" width="220" height="36" rx="8" style="fill-opacity:.35"/>',
+              vis={n for n, i in enumerate(llocs) if i is not None}, move=move)
+    x1, x2 = WX + 90, PX - 118
+    if not cap_a_la_pila:
+        x1, x2 = x2, x1
+    s.add(IN.fletxa(x1, x2, 132, ordre), vis={1})
+    return s
+
+
+STASH = [
+    ("ast", "git stash guarda els canvis del Directori de treball en una reserva", ([], ["A"]), (True, False),
+     'git stash -m "Canvi A"', True),
+    ("asm", "Una reserva nova ocupa la posició 0 i desplaça les altres", (["B", "A"], ["C", "B", "A"]), (True, False),
+     'git stash -m "Canvi C"', True),
+    ("asa", "git stash apply recupera els canvis i manté la reserva", (["C", "B", "A"], ["C", "B", "A"]), (False, True),
+     "git stash apply", False),
+    ("asp", "git stash pop recupera els canvis i esborra la reserva", (["C", "B", "A"], ["B", "A"]), (False, True),
+     "git stash pop", False),
+]
+
+# (escena, carpeta)
+AMB_PASSOS = [(escena_amend(), "amend"), (escena_cherrypick(), "cherrypick"), (escena_etiquetes(), "etiquetes"),
+              (escena_revert(), "revert"), (escena_squash(), "squash"), (escena_reset(), "reset")]
+AMB_PASSOS += [(escena_stash(*dades), "stash") for dades in STASH]
+RESUM = escena_resum_reset()
+SCENES = [s for s, _ in AMB_PASSOS] + [RESUM]
+
+
+def write():
+    for s, carpeta in AMB_PASSOS:
+        # la figura s'obri en l'últim pas, el resultat de l'ordre
+        (IMG / carpeta / f"escena_{s.key}_{s.n}.html").write_text(s.figura(s.n), encoding="utf-8")
+    (IMG / "reset" / f"escena_{RESUM.key}.html").write_text(IN.RM.estatic(RESUM)[0], encoding="utf-8")

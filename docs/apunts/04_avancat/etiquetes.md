@@ -18,8 +18,15 @@ en la història del repositori. En projectes de desenvolupament, les etiquetes s
 per a identificar les noves publicacions (_releases_), com ara `v1.0` o `v2.0`,
 però es poden utilitzar per a qualsevol propòsit.
 
-![Etiqueta en un commit](img/etiquetes/etiquetes.light.png#only-light)
-![Etiqueta en un commit](img/etiquetes/etiquetes.dark.png#only-dark)
+/// html | div.dgp-llista[data-diagrama=escena-atg-1 data-base="0"]
+
+1. __Estat inicial.__
+    Cada _commit_ s'identifica pel seu _hash_.
+2. __`git tag`.__
+    L'etiqueta `v2.0.0` marca un _commit_ concret. A diferència d'una branca, no es mou.
+///
+
+--8<-- "docs/apunts/04_avancat/img/etiquetes/escena_atg_1.html"
 /// figure-caption | #figure-etiquetes : Etiqueta en un _commit_.
 
 Hi ha dos tipus d'etiquetes:

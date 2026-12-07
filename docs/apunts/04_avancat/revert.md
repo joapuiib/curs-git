@@ -25,8 +25,15 @@ git revert <ref>
 
 !!! docs "Documentació oficial: [:lucide-external-link: `git revert`](https://git-scm.com/docs/git-revert) – :simple-git: Git"
 
-![Funcionament de git revert](img/revert/revert.light.png#only-light)
-![Funcionament de git revert](img/revert/revert.dark.png#only-dark)
+/// html | div.dgp-llista[data-diagrama=escena-arv-1 data-base="0"]
+
+1. __Estat inicial.__
+    Es volen desfer els canvis del _commit_ __Canvi E__.
+2. __`git revert`.__
+    Es crea un _commit_ nou que inverteix els canvis. El _commit_ original continua en la història.
+///
+
+--8<-- "docs/apunts/04_avancat/img/revert/escena_arv_1.html"
 /// figure-caption | #figure-revert : Funcionament de `git revert`.
 
 ??? prep "Preparació del repositori"

@@ -446,7 +446,8 @@ def main():
     import gen_diagrames_remots as RM
     import gen_diagrames_forks as FK
     import gen_diagrames_intro as IN
-    css += RM.EXTRA_CSS + FK.EXTRA_CSS + IN.EXTRA_CSS
+    import gen_diagrames_avancat as AV
+    css += RM.EXTRA_CSS + FK.EXTRA_CSS + IN.EXTRA_CSS + AV.EXTRA_CSS
     for key, (_, ample) in FINESTRES.items():
         sel = f'.dg[data-esc="{key}"]:not(.dg-diapo):not(:fullscreen)'
         # mateixa escala que les escenes de 640 d'ample, que ocupen la columna fins a 780 px (.dg-interactiu)
@@ -454,7 +455,7 @@ def main():
                    f"{sel} .dg-figura .dg-svg {{ width: 100%; margin-left: 0; }} }}")
         # en mòbil, tota l'amplada disponible, però sense passar d'escala 1
         css.append(f"@media screen and (max-width: 44.9375em) {{ {sel} {{ max-width: {ample}px; }} }}")
-    for sc in SCENES + RM.SCENES + FK.SCENES + IN.SCENES:
+    for sc in SCENES + RM.SCENES + FK.SCENES + IN.SCENES + AV.SCENES:
         css.append(sc.css())
     (ROOT / "docs/stylesheets/diagrama_escenes.css").write_text(R.pref("\n".join(css)) + "\n", encoding="utf-8")
     # només el que s'inclou: la figura de cada secció s'obri en l'últim pas
@@ -466,6 +467,7 @@ def main():
     RM.write()
     FK.write()
     IN.write()
+    AV.write()
     print("ok")
 
 
