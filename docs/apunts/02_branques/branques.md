@@ -215,7 +215,7 @@ Quan es fa un _commit_ en una branca, el punter de la branca actual avança al n
 
     De nou, la branca `neteja` i el `HEAD` han avançat al nou _commit_.
 
-/// html | div.dgp-llista[data-diagrama=escena-cc-1 data-base="0"]
+/// html | div.dgp-llista[data-diagrama=escena-cc-5 data-base="0"]
 
 1. __Canvi a la branca menjar.__
     `HEAD` apunta ara a `menjar`: els _commits_ nous s'afegiran a aquesta branca.
@@ -231,7 +231,7 @@ Quan es fa un _commit_ en una branca, el punter de la branca actual avança al n
     La branca `neteja` avança fins al seu propi _commit_.
 ///
 
---8<-- "docs/apunts/02_branques/img/escena_cc_1.html"
+--8<-- "docs/apunts/02_branques/img/escena_cc_5.html"
 /// figure-caption | #figure-commits : Estructura de branques després de fer un _commit_ en les branques `menjar`, `beguda` i `neteja`.
 
 
@@ -611,6 +611,7 @@ Es pot seleccionar cada pas de la llista per a veure'l al diagrama:
 ///
 
 --8<-- "docs/apunts/02_branques/img/rebase.html"
+/// figure-caption | #figure-rebase : Canvi de base de la branca `paella` sobre `main` i posterior fusió directa.
 
 
 ### Resolució de conflictes en un canvi de base

@@ -458,7 +458,7 @@ def main():
     out_css = "/* Diagrama de rebase (generat per scripts/gen_diagrama_rebase.py). No s'edita a mà. */\n" + pref(body)
     (ROOT / "docs/stylesheets/diagrama.css").write_text(out_css, encoding="utf-8")
     for k, st in STYLES.items():
-        interactiu = (f'<div class="dg dg-{k} dg-interactiu" id="diagrama-rebase" data-pas="0" data-passos="5">'
+        interactiu = (f'<div class="dg dg-{k} dg-interactiu" id="diagrama-rebase" data-pas="4" data-passos="5">'
                       f'<div class="dg-figura">{st.svg()}{FS_BTN}{nav_html()}</div>{detall_html()}</div>')
         estatics = "".join(
             f'<div class="dg dg-{k} dg-estatic" data-pas="{n}">'
