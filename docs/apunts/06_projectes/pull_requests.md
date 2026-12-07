@@ -158,7 +158,7 @@ El flux de treball pot ser el següent:
     1. Crea una PR per a incorporar els canvis en la branca principal o de desenvolupament.
     1. Revisa i debat els canvis amb les persones revisores.
     1. Actualitza la PR amb els canvis necessaris o amb l'estat més recent de la branca de destí.
-    1. Incorpora els canvis al repositori original.
+    1. Incorpora els canvis al repositori principal.
 
 === "En un _fork_ (:material-open-source-initiative: codi obert)"
     1. Crea un _fork_ del repositori principal.
@@ -169,8 +169,8 @@ El flux de treball pot ser el següent:
     1. Crea una PR per a incorporar els canvis del _fork_ al repositori principal.
     1. Revisa i debat els canvis amb les persones revisores.
     1. Actualitza la PR amb els canvis necessaris o amb l'estat més recent de la branca de destí.
-    1. Incorpora els canvis al repositori original.
-    1. Sincronitza (:octicons-sync-24: _Sync_) el _fork_ amb els canvis nous del repositori original.
+    1. Incorpora els canvis al repositori principal.
+    1. Sincronitza (:octicons-sync-24: _Sync_) el _fork_ amb els canvis nous del repositori principal.
 
 ## Protecció de branques
 Per a evitar canvis no desitjats en les branques principals i problemes deguts a una mala aplicació
