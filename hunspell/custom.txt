@@ -2,7 +2,9 @@
 Atlassian
 Bitbucket
 by-nc-sa
+CD
 cherrypick
+CI
 CIPFP
 CLI
 Codeberg
