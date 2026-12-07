@@ -29,11 +29,6 @@ d'arribar el repositori.
 --8<-- "docs/files/avancat/stdout/exercici/estructura_inicial.txt"
 ```
 
-??? prep "Preparació del repositori inicial"
-    Pots executar l'_script_ següent per a obtindre el repositori inicial:
-
-    !load_file "avancat/stdout/exercici/setup_exercici_avancat.sh"
-
 /// git-terminal | Exercici: Git avançat
     id: avancat
     repo: ~/git_avancat_exercici
@@ -48,6 +43,11 @@ Escriu les ordres en la terminal del navegador. Cada pas es marca automàticamen
 !!! danger "Crea el repositori __en una carpeta independent__ per evitar problemes amb els altres exemples i exercicis."
 
 !!! tip "En el simulador, l'_script_ de preparació ja és en la carpeta personal: executa'l amb `bash setup_exercici_avancat.sh`."
+
+??? prep "Preparació del repositori inicial"
+    Pots executar l'_script_ següent per a obtindre el repositori inicial:
+
+    !load_file "avancat/stdout/exercici/setup_exercici_avancat.sh"
 
 1. Prepara el repositori inicial `git_avancat_exercici` amb l'_script_ de preparació.
 

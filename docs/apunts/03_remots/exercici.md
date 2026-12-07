@@ -63,10 +63,6 @@ Escriu les ordres en la terminal del navegador. Cada pas es marca automàticamen
 !!! warning "El simulador no substitueix un entorn de treball real. Et pot servir per fer l'exercici, però aprendràs més si el fas en el teu ordinador, amb Git i les teues ferramentes habituals."
 ///
 
-!!! important annotate "Comprova l'estat del repositori amb `git status` i `git lga` (1) després de cada ordre per entendre els diferents estats dels fitxers."
-
-1. Revisa [[introduccio#historic-de-canvis-git-log]] per vore la configuració de l'àlies `git lga`.
-
 ### Creació del repositori remot
 1. Crea un compte a [:simple-github: GitHub](https://github.com), si encara no en tens.
 2. Crea un repositori remot anomenat `bloc3_exercici` completament __buit__,
@@ -74,14 +70,15 @@ Escriu les ordres en la terminal del navegador. Cada pas es marca automàticamen
 
     ///> check | github.repo()
 
-!!! warning "En el simulador, GitHub també és simulat i no cal crear cap compte:"
-    - Crea el repositori remot amb `gh repo create bloc3_exercici`. La seua URL és
-        `https://github.com/alumne/bloc3_exercici.git`.
-    - Consulta els fitxers i les branques del repositori remot amb `gh repo view bloc3_exercici`.
+!!! warning "Si decideixes treballar amb el simulador, no treballaràs com [[auth|configurar l'autenticació real del teu dispositiu amb GitHub]]"
+    __Aquest apartat és imprescindible per poder treballar amb els teus repositoris en un entorn real.__
 
-    Per tant, si fas l'exercici en el simulador, no configures l'autenticació real amb GitHub.
-    Per a treballar amb repositoris remots des del teu ordinador, l'hauràs de configurar
-    igualment (vegeu [[auth]]).
+    El simulador també simula GitHub, per tant:
+
+    - No és necessari crear un compte de GitHub.
+    - Pots crear el repositori remot amb `gh repo create bloc3_exercici --public`. La seua URL és
+        `https://github.com/alumne/bloc3_exercici.git`.
+    - Pots consultar els fitxers i les branques del repositori remot amb `gh repo view bloc3_exercici`.
 
 ### Creació del repositori local
 

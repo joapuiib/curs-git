@@ -48,8 +48,8 @@ Crea un repositori de Git per a guardar les teues pel·lícules i sèries prefer
 Per a mantindre l'ordre en el repositori, utilitza una estratègia de ramificació amb les branques següents:
 
 - __Branca principal__: `main`.
-- __Branca de desenvolupament__: `develop`.
-- __Branques de funcionalitat__: `feature/*`.
+- __Branca de desenvolupament__: `develop` o `dev`.
+- __Branques de funcionalitat__: `feature/*` o `feat/*`.
 
 Per a integrar les branques de funcionalitat en la branca de desenvolupament,
 utilitza la tècnica [__`merge --squash --ff-only`__][merge-squash].
