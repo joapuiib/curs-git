@@ -457,12 +457,12 @@ def main():
     for sc in SCENES + RM.SCENES + FK.SCENES + IN.SCENES:
         css.append(sc.css())
     (ROOT / "docs/stylesheets/diagrama_escenes.css").write_text(R.pref("\n".join(css)) + "\n", encoding="utf-8")
-    figs = {k: range(len(e)) for k, e, _ in SECCIONS}
-    figs.update(ff=range(2), dv=range(2))
+    # només el que s'inclou: la figura de cada secció s'obri en l'últim pas
     for sc in SCENES:
-        for p in figs[sc.key]:
-            (IMG / f"escena_{sc.key}_{p}.html").write_text(sc.figura(p), encoding="utf-8")
-        (IMG / f"escena_{sc.key}_diapo.html").write_text(sc.diapo(), encoding="utf-8")
+        p = sc.n
+        (IMG / f"escena_{sc.key}_{p}.html").write_text(sc.figura(p), encoding="utf-8")
+        if sc.key != "ini":  # no té transparència
+            (IMG / f"escena_{sc.key}_diapo.html").write_text(sc.diapo(), encoding="utf-8")
     RM.write()
     FK.write()
     IN.write()
