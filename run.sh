@@ -204,7 +204,7 @@ if [ $SPELL -eq 1 ]; then
     else
         print "Running pyspelling..."
         echo "pyspelling $SPELL_ARGS"
-        pyspelling $SPELL_ARGS | tee pyspelling.log
+        pyspelling --progress $SPELL_ARGS | tee pyspelling.log
         SPELLING_OK=${PIPESTATUS[0]}
     fi
     if [ $SPELLING_OK -ne 0 ]; then
