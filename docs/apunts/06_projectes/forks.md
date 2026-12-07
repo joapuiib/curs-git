@@ -76,8 +76,15 @@ __:lucide-git-fork: Fork__, que apareix en la part superior dreta.
 Si el repositori principal té canvis nous des que es va crear el _fork_, pots incorporar-los al teu _fork_
 per a mantindre'l actualitzat amb el botó __:octicons-sync-16: Sync fork__.
 
-Després, els canvis es poden baixar al repositori local amb `git pull origin main`, tal com mostra la
-[@figure-sync-boto].
+/// html | div.dgp-llista[data-diagrama=escena-ka-2 data-base="0"]
+
+1. __El repositori principal avança.__
+    El repositori principal té un _commit_ que no està ni en el _fork_ ni en el local.
+2. __Sync fork.__
+    El botó __Sync fork__ de GitHub porta el _commit_ al _fork_. El repositori local no canvia.
+3. __`git pull origin main`.__
+    El _commit_ baixa del _fork_ al local, i `main` i `origin/main` avancen.
+///
 
 --8<-- "docs/apunts/06_projectes/img/forks/escena_ka_2.html"
 /// figure-caption | #figure-sync-boto : Sincronització d'un _fork_ amb el botó __Sync fork__.
@@ -123,11 +130,7 @@ Es pot comprovar que ara el repositori té dos remots amb l'ordre `git remote -v
     Es pot comprovar que `origin` apunta al _fork_ i `upstream` al repositori principal.
 
 Una vegada configurat `upstream`, la sincronització consta de dos passos: incorporar els canvis
-del repositori principal a la branca local i publicar-los en el _fork_, tal com mostra la
-[@figure-sync-terminal].
-
---8<-- "docs/apunts/06_projectes/img/forks/escena_kb_2.html"
-/// figure-caption | #figure-sync-terminal : Sincronització d'un _fork_ des de la terminal.
+del repositori principal a la branca local i publicar-los en el _fork_.
 
 1. Canvia a la branca que vols actualitzar (per exemple, `main`) i incorpora-hi els canvis
     del repositori principal amb [`git pull`][git-pull]:
@@ -142,6 +145,20 @@ del repositori principal a la branca local i publicar-los en el _fork_, tal com 
     ```bash
     git push origin main
     ```
+
+/// html | div.dgp-llista[data-diagrama=escena-kb-2 data-base="0"]
+
+1. __El repositori principal avança.__
+    El repositori principal té un _commit_ que no està ni en el _fork_ ni en el local.
+2. __`git pull upstream main`.__
+    El _commit_ baixa directament del repositori principal, i `main` i `upstream/main` avancen. El
+    _fork_ encara no té el canvi.
+3. __`git push origin main`.__
+    Es publica `main` en el _fork_, i `origin/main` avança.
+///
+
+--8<-- "docs/apunts/06_projectes/img/forks/escena_kb_2.html"
+/// figure-caption | #figure-sync-terminal : Sincronització d'un _fork_ des de la terminal.
 
 !!! tip "Per a revisar els canvis abans d'incorporar-los, utilitza `git fetch upstream` i, després, `git merge upstream/main`."
 

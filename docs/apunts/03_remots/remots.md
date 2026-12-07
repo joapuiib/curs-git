@@ -62,6 +62,17 @@ de la història del repositori, incloses totes les revisions i les branques.
 Els repositoris remots permeten col·laborar i fer el seguiment del desenvolupament del codi
 entre diverses persones, o bé treballar tu mateix des de diferents dispositius.
 
+/// html | div.dgp-llista[data-diagrama=escena-rd-2 data-base="0"]
+
+1. __Un repositori remot.__
+    El repositori remot és el punt de trobada: guarda la història compartida.
+2. __Un company o companya s'hi vincula.__
+    Cada persona clona el repositori i treballa en el seu entorn local.
+3. __Tot l'equip hi treballa.__
+    Tants repositoris locals com calga estan vinculats al mateix remot, i es sincronitzen a través
+    d'ell.
+///
+
 --8<-- "docs/apunts/03_remots/img/escena_rd_2.html"
 /// figure-caption | #figure-multiple-local-repo : Repositori remot vinculat a diversos repositoris locals.
 
@@ -183,6 +194,14 @@ git remote add <alies> <url>
     Normalment, s'utilitza el nom `origin` per a referir-se al repositori remot principal.
 - `<url>`: URL del repositori remot.
 
+/// html | div.dgp-llista[data-diagrama=escena-rma-1 data-base="0"]
+
+1. __Repositori local.__
+    La branca `main` del repositori local té un _commit_. Encara no hi ha cap remot associat.
+2. __Es vincula el remot.__
+    `git remote add` associa l'àlies `origin` amb la URL del repositori remot, que encara està buit.
+///
+
 --8<-- "docs/apunts/03_remots/img/escena_rma_1.html"
 /// figure-caption | #figure-add-remote : Repositori local vinculat amb un repositori remot.
 
@@ -241,6 +260,15 @@ git push [-u | --set-upstream] [<remot> [<branca>]]
     Si no s'especifica, s'utilitza la branca actual (`HEAD`).
 
 !!! docs "Documentació oficial: [:lucide-external-link: `git push`](https://git-scm.com/docs/git-push) – :simple-git: Git"
+
+/// html | div.dgp-llista[data-diagrama=escena-rmp-1 data-base="0"]
+
+1. __Es vincula el remot.__
+    `git remote add` associa l'àlies `origin` amb la URL del repositori remot, que encara està buit.
+2. __Es publica la branca.__
+    `git push` envia els _commits_ de `main` al remot. El local desa `origin/main`, que recorda on es
+    troba `main` al remot.
+///
 
 --8<-- "docs/apunts/03_remots/img/escena_rmp_1.html"
 /// figure-caption | #figure-push : Publicació d'una branca local en una branca remota.
@@ -323,6 +351,15 @@ git clone <url> [<directori>]
 
 !!! docs "Documentació oficial: [:lucide-external-link: `git clone`](https://git-scm.com/docs/git-clone) – :simple-git: Git"
 
+/// html | div.dgp-llista[data-diagrama=escena-rc-1 data-base="0"]
+
+1. __Només existeix el remot.__
+    El repositori remot ja té història. En local encara no hi ha res.
+2. __Es clona el repositori.__
+    `git clone` crea el repositori local amb tota la història i les branques del remot. `main` apunta al
+    mateix _commit_ que `origin/main`.
+///
+
 --8<-- "docs/apunts/03_remots/img/escena_rc_1.html"
 /// figure-caption | #figure-clone : Clonació d'un repositori remot.
 
@@ -350,6 +387,14 @@ git fetch [<options>] [<remot>]
 - `[<remot>]`: (opcional) àlies del repositori remot. Per defecte, s'utilitza `origin`.
 
 !!! docs "Documentació oficial: [:lucide-external-link: `git fetch`](https://git-scm.com/docs/git-fetch) – :simple-git: Git"
+
+/// html | div.dgp-llista[data-diagrama=escena-rmf-1 data-base="0"]
+
+1. __Algú publica un canvi.__
+    El repositori remot té un _commit_ nou que el local encara no coneix: `origin/main` no s'ha mogut.
+2. __Es baixen els canvis.__
+    `git fetch` descarrega el _commit_ nou i `origin/main` avança. La branca `main` local no canvia.
+///
 
 --8<-- "docs/apunts/03_remots/img/escena_rmf_1.html"
 /// figure-caption | #figure-fetch : Sincronització entre repositoris amb `git fetch`.
@@ -420,6 +465,16 @@ que fa dues accions:
 
 1. __`git fetch`__: actualitza en el repositori local la informació de les branques remotes.
 2. __`git merge origin/<branca>`__: incorpora els canvis de la branca remota en la branca local.
+
+/// html | div.dgp-llista[data-diagrama=escena-rml-2 data-base="0"]
+
+1. __Algú publica un canvi.__
+    El repositori remot té un _commit_ nou que el local encara no coneix: `origin/main` no s'ha mogut.
+2. __Es baixen els canvis.__
+    `git fetch` descarrega el _commit_ nou i `origin/main` avança. La branca `main` local no canvia.
+3. __S'integren els canvis.__
+    `git pull` fa un `fetch` i després un `merge`: `main` avança fins al _commit_ de `origin/main`.
+///
 
 --8<-- "docs/apunts/03_remots/img/escena_rml_2.html"
 /// figure-caption | #figure-pull : Incorporació de canvis amb `git pull`.

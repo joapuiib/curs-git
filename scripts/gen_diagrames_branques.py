@@ -78,6 +78,7 @@ class Scene:
         self.key, self.steps, self.w, self.h, self.label, self.diapo_w = key, steps, w, h, label, diapo_w
         self.lateral = lateral
         self.crop = None          # (x, y, ample, alt) del requadre que es mostra a les transparències
+        self.finestra = None      # (x, ample) del requadre que es mostra als apunts
         self.n = len(steps) - 1
         self.estats = list(range(len(steps)))
         self.cmds = None          # ordres que es mostren en lloc del títol a les transparències
@@ -99,14 +100,22 @@ class Scene:
                              move=move or {}, dim=set(dim), nota=nota, recolor=recolor or {}))
 
     def note(self, step, l1, l2, x, y):
-        self.add(f'<text class="n1 n1-2" x="{x}" y="{y}">{escape(l1)}</text>'
-                 f'<text class="n2" x="{x}" y="{y+19}">{escape(l2)}</text>', vis={step}, nota=True)
+        def linia(text):
+            e = escape(text, quote=False)
+            return f'<tspan class="codi">{e}</tspan>' if text.startswith("git ") else R.amb_codi(e)
+
+        self.add(f'<text class="n1 n1-2" x="{x}" y="{y}">{linia(l1)}</text>'
+                 f'<text class="n2" x="{x}" y="{y+19}">{R.amb_codi(escape(l2, quote=False))}</text>', vis={step}, nota=True)
 
     def svg(self, diapo=False):
-        vb = self.crop if diapo and self.crop else (0, 0, self.w, self.h)
+        x, ample = self.finestra or (0, self.w)
+        vb = self.crop if diapo and self.crop else (x, 0, ample, self.h)
         o = [f'<svg class="dg-svg" viewBox="{vb[0]} {vb[1]} {vb[2]} {vb[3]}" role="img" aria-label="{escape(self.label)}" '
              f'xmlns="http://www.w3.org/2000/svg">']
         for e in self.els:
+            # en un diagrama sense passos, el que diria la nota ja ho diu el peu de la figura
+            if e["nota"] and self.n == 0 and not diapo:
+                continue
             o.append(f'<g class="xel {e["cls"]}">{e["svg"]}</g>')
         o.append("</svg>")
         return "".join(o)
@@ -162,7 +171,8 @@ class Scene:
                 f'<button type="button" class="dg-ant" aria-label="Pas anterior">{R.CHEV_L}</button>{nums}'
                 f'<button type="button" class="dg-seg" aria-label="Pas següent">{R.CHEV_R}</button></div>')
 
-    def panel(self, codi=False):
+    def panel(self, codi=False, buit=False):
+        """Text del pas. Amb `buit`, el JavaScript l'ompli amb la llista de passos escrita als apunts."""
         def titol(n, t):
             if codi and self.cmds:
                 c = "".join(f"<code>{escape(x)}</code>" for x in self.cmds[n])
@@ -170,15 +180,16 @@ class Scene:
             return escape(t)
         blocs = "".join(
             f'<div class="dg-text" data-per="{n}" style="--c: var(--dg-f1)"><p class="dg-titol">'
-            f'<span class="dg-num">{n+1}</span>{titol(n, t)}</p><p>{R.md(d)}</p></div>'
+            f'<span class="dg-num">{n+1}</span>{"" if buit else titol(n, t)}</p><p>{"" if buit else R.md(d)}</p></div>'
             for n, (t, d) in enumerate(self.steps))
         return f'<div class="dg-panell" aria-live="polite">{blocs}</div>'
 
     def figura(self, pas):
         """Fragment per als apunts: interactiu en pantalla i una còpia estàtica per a la impressió."""
         svg = self.svg()
-        inter = (f'<div class="dg dg-a dg-interactiu" data-esc="{self.key}" data-pas="{pas}" data-passos="{self.n}">'
-                 f'<div class="dg-figura">{svg}{R.FS_BTN}{self.nav()}</div>{self.panel()}</div>')
+        ident = f"escena-{self.key}-{pas}"
+        inter = (f'<div class="dg dg-a dg-interactiu" id="{ident}" data-esc="{self.key}" data-pas="{pas}" data-passos="{self.n}">'
+                 f'<div class="dg-figura">{svg}{R.FS_BTN}{self.nav()}</div>{self.panel(buit=True)}</div>')
         est = (f'<div class="dg-print"><div class="dg dg-a dg-estatic" data-esc="{self.key}" data-pas="{pas}">'
                f'<div class="dg-figura">{svg}</div></div></div>')
         return R.pref(f'<div class="dg-conj">{inter}{est}</div>\n')
@@ -284,18 +295,18 @@ def escena_branques():
     s.add(stem(sx + 1, y0, x0 - wh / 2, y0), vis={3, 5, 7}, move=mv_st)
     s.add(tag(row["main"], HEADY, "HEAD", "h"), move=mv_tag)
     # missatges
-    nx, ny = 520, MAIN + 4
+    nx, ny = 360, MAIN + 4            # la nota, al costat del commit i davall de les etiquetes
     s.cmds = cmds
-    s.note(0, "main apunta al commit inicial", "HEAD indica la branca actual", nx, ny)
-    s.note(1, "Tres branques noves", "Totes apunten al mateix commit", nx, ny)
-    s.note(2, "HEAD apunta ara a menjar", "Els commits nous aniran a menjar", nx, ny)
-    s.note(3, "menjar avança un commit", "Les altres branques no es mouen", nx, ny)
-    s.note(4, "HEAD apunta ara a beguda", "menjar conserva el seu commit", nx, ny)
-    s.note(5, "beguda avança un commit", "Independent de menjar", nx, ny)
-    s.note(6, "HEAD apunta ara a neteja", "Les altres branques no canvien", nx, ny)
-    s.note(7, "neteja avança un commit", "Cada branca té la seua història", nx, ny)
-    s.note(8, "HEAD torna a main", "No es pot eliminar la branca actual", nx, ny)
-    s.note(9, "S'elimina el punter neteja", "El commit queda orfe", nx, ny)
+    s.note(0, "main apunta al commit inicial", "", nx, ny)
+    s.note(1, 'git branch <nom_branca>', 'Es creen tres branques noves', nx, ny)
+    s.note(2, 'git checkout menjar', 'Es mou el HEAD a aquesta branca', nx, ny)
+    s.note(3, 'git commit -m "Menjar"', 'La branca menjar avança al nou commit', nx, ny)
+    s.note(4, 'git checkout beguda', 'Es mou el HEAD a aquesta branca', nx, ny)
+    s.note(5, 'git commit -m "Beguda"', 'La branca beguda avança al nou commit', nx, ny)
+    s.note(6, 'git checkout neteja', 'Es mou el HEAD a aquesta branca', nx, ny)
+    s.note(7, 'git commit -m "Neteja"', 'La branca neteja avança al nou commit', nx, ny)
+    s.note(8, 'git checkout main', 'Es mou el HEAD a aquesta branca', nx, ny)
+    s.note(9, 'git branch -D neteja', "S'elimina el punter neteja", nx, ny)
     return s
 
 
@@ -309,7 +320,7 @@ def escena_ff():
         ("Després de la fusió directa",
          "`main` avança fins al _commit_ de `menjar`. No es crea cap _commit_ nou."),
     ]
-    s = Scene("ff", steps, 640, 225, "Diagrama d'una fusió directa de la branca menjar en main", diapo_w=84)
+    s = Scene("ff", steps, 640, 183, "Diagrama d'una fusió directa de la branca menjar en main", diapo_w=84)
     w1, w2 = tw("menjar"), tw("main")
     c1, c2 = M1X - 6 - w1 / 2, M1X + 6 + w2 / 2
     top = Y - HH - 2
@@ -326,7 +337,7 @@ def escena_ff():
     s.add(tag(c2, HEADY, "HEAD", "h") + stem(c2, HEADY + 13, c2, TAGY - 13), move={0: (C0X - c2, 0), 1: (0, 0)})
     s.cmds = [["git switch main", "git checkout main"], ["git merge menjar"]]
     s.note(0, "main va un commit per darrere", "Es pot avançar sense crear res", 500, Y + 4)
-    s.note(1, "main avança fins a menjar", "Cap commit nou: història lineal", 500, Y + 4)
+    s.note(1, 'git merge menjar', 'main avança fins a menjar', 500, Y + 4)
     return s
 
 
@@ -340,7 +351,7 @@ def escena_dv():
         ("Fusió amb un commit de fusió",
          "Git crea un _commit_ de fusió amb dos pares, un per branca. `main` avança fins a ell."),
     ]
-    s = Scene("dv", steps, 640, 340, "Diagrama d'una fusió de branques divergents: beguda en main", diapo_w=84)
+    s = Scene("dv", steps, 640, 293, "Diagrama d'una fusió de branques divergents: beguda en main", diapo_w=84)
     w1, w2 = tw("menjar"), tw("main")
     c1, c2 = M1X - 6 - w1 / 2, M1X + 6 + w2 / 2
     top = Y - HH - 2
@@ -364,21 +375,24 @@ def escena_dv():
           vis={0})
     s.cmds = [["git switch main", "git checkout main"], ["git merge beguda"]]
     s.note(0, "Cada branca ha avançat pel seu compte", "No es pot fer una fusió directa", 510, 195)
-    s.note(1, "Commit de fusió amb dos pares", "Combina les dues branques", 540, 195)
+    s.note(1, 'git merge beguda', 'Commit de fusió amb dos pares', 540, 195)
     return s
 
 
 _BR = escena_branques()
 # cada secció dels apunts mostra l'estat anterior i el següent: (clau, primer estat, últim estat)
-SECCIONS = [("ini", (0,), 185), ("cr", (0, 1), 220), ("sw", (1, 2), 220), ("cc", (2, 3, 4, 5, 6, 7), 410), ("del", (8, 9), 410)]
+SECCIONS = [("ini", (0,), 165), ("cr", (0, 1), 165), ("sw", (1, 2), 165), ("cc", (2, 3, 4, 5, 6, 7), 380), ("del", (8, 9), 380)]
 # les escenes baixes ocupen l'amplada de la diapositiva i el text va a sota; les altes duen el text al costat
 AMPLE = {"ini": (74, False), "cr": (74, False), "sw": (74, False)}
 SCENES = [_BR.vista(k, e, h, *AMPLE.get(k, (None, None))) for k, e, h in SECCIONS] + [escena_ff(), escena_dv()]
 # requadre de les transparències: sense el marge buit, perquè el dibuix i el text es vegen més grans
-CROPS = {"ini": (60, 0, 580, 185), "cr": (60, 0, 580, 220), "sw": (60, 0, 580, 220),
-         "cc": (60, 6, 580, 395), "del": (60, 6, 580, 395), "ff": (60, 0, 640, 225), "dv": (30, 0, 700, 340)}
+CROPS = {"ini": (-13, 0, 580, 165), "cr": (-13, 0, 580, 165), "sw": (-13, 0, 580, 165),
+         "cc": (-13, 6, 580, 374), "del": (-13, 6, 580, 374), "ff": (60, 0, 640, 183), "dv": (30, 0, 700, 293)}
+# requadre dels apunts, ajustat al dibuix: la caixa s'estreny en la mateixa proporció
+FINESTRES = {"ini": (27, 300), "cr": (76, 402), "sw": (76, 402), "cc": (76, 402), "del": (76, 402), "ff": (93, 524)}
 for _s in SCENES:
     _s.crop = CROPS[_s.key]
+    _s.finestra = FINESTRES.get(_s.key)
 
 
 def main():
@@ -406,11 +420,21 @@ def main():
            ".dg-interactiu.dg-diapo.dg-lat .dg-panell { position: absolute; left: 1%; top: 38%; width: 25%; font-size: 2rem; text-align: left; }",
            ".dg-diapo.dg-lat .dg-text, .dg-diapo.dg-lat .dg-text .dg-titol { text-align: left; justify-content: flex-start; }",
            "figure:has(> .dg-conj) { width: 100%; } .dg-conj { width: 100%; }",
+           # en la vista prèvia d'una referència no té sentit la pantalla completa: es tanca en moure el ratolí
+           ".xref-tooltip .dg-fs { display: none; }",
+           ".dg-svg tspan.codi { font-family: var(--mono); font-size: .95em; }",
            # espai per a la barra de passos: les escenes no han de deixar cap marge inferior per a ella
-           "@media screen { .dg[data-esc].dg-interactiu:not(.dg-diapo) .dg-figura { padding-bottom: 2.8em; } }"]
+           "@media screen { .dg[data-esc].dg-interactiu:not(.dg-diapo):not([data-passos=\"0\"]) .dg-figura { padding-bottom: 2.8em; } }"]
     import gen_diagrames_remots as RM
     import gen_diagrames_forks as FK
     css += RM.EXTRA_CSS + FK.EXTRA_CSS
+    for key, (_, ample) in FINESTRES.items():
+        sel = f'.dg[data-esc="{key}"]:not(.dg-diapo):not(:fullscreen)'
+        # mateixa escala que les escenes de 640 d'ample, que ocupen la columna fins a 780 px (.dg-interactiu)
+        css.append(f"@media screen {{ {sel} {{ max-width: min({ample * 780 / 640:.0f}px, {ample / 640:.1%}); margin-inline: auto; }} "
+                   f"{sel} .dg-figura .dg-svg {{ width: 100%; margin-left: 0; }} }}")
+        # en mòbil, tota l'amplada disponible, però sense passar d'escala 1
+        css.append(f"@media screen and (max-width: 44.9375em) {{ {sel} {{ max-width: {ample}px; }} }}")
     for sc in SCENES + RM.SCENES + FK.SCENES:
         css.append(sc.css())
     (ROOT / "docs/stylesheets/diagrama_escenes.css").write_text(R.pref("\n".join(css)) + "\n", encoding="utf-8")

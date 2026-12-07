@@ -53,6 +53,14 @@ def md(t):
     return re.sub(r"(?<![\w])_(.+?)_(?![\w])", r"<em>\1</em>", t)
 
 
+# noms de branques, referències i ordres: a les notes dels diagrames van en monoespaiada
+NOMS = re.compile(r"(?<![\w/])(git (?:pull|push|fetch|merge)|upstream/main|origin/main|origin|HEAD|main|menjar|beguda|neteja|paella)(?![\w/])")
+
+
+def amb_codi(text):
+    return NOMS.sub(r'<tspan class="codi">\1</tspan>', text)
+
+
 class Style:
     """Cada estil defineix com es dibuixen nodes, etiquetes i arestes. Geometria compartida."""
     key = "a"
@@ -77,6 +85,7 @@ class Style:
     def final_note(self):
         o = []
         for n, (l1, l2) in self.NOTES.items():
+            l1, l2 = amb_codi(l1), amb_codi(l2)
             o.append(f'<g class="el pas{n} nt"><text class="n1 n1-{n}" x="{X["new"]}" y="198">{l1}</text>'
                      f'<text class="n2" x="{X["new"]}" y="217">{l2}</text></g>')
         return "".join(o)
@@ -334,8 +343,7 @@ html.print-pdf .dg-diapo .dg-svg * { transition: none !important; }
 .md-typeset .dg-llista ol > li { counter-increment: dgpas; position: relative; margin: 0; padding: .5em .9em .5em 2.9em; font-size: .92em;
     border: 1px solid var(--dg-soft); border-radius: .4em; cursor: pointer;
     transition: background .2s, border-color .2s; }
-.md-typeset .dg-llista ol > li:nth-child(1) { --c: var(--dg-f1); } .md-typeset .dg-llista ol > li:nth-child(2) { --c: var(--dg-f2); }
-.md-typeset .dg-llista ol > li:nth-child(3) { --c: var(--dg-f3); } .md-typeset .dg-llista ol > li:nth-child(4) { --c: var(--dg-f4); } .md-typeset .dg-llista ol > li:nth-child(5) { --c: var(--dg-f5); }
+.md-typeset .dg-llista ol > li { --c: var(--dg-f1); }
 .md-typeset .dg-llista ol > li::before { content: counter(dgpas); position: absolute; left: .8em; top: .55em; width: 1.7em; height: 1.7em;
     display: grid; place-items: center; border-radius: 50%; background: var(--c); color: #fff; font-weight: 700; font-size: .85em; }
 .md-typeset .dg-llista ol > li:hover { border-color: var(--c); }

@@ -22,7 +22,9 @@ section:has(.dgp-diapo) > h2 { font-size: 1.25em; margin: 0 0 .3em; }
 .dgp-interactiu.dgp-diapo.dgp-lat .dgp-panell { position: absolute; left: 1%; top: 38%; width: 25%; font-size: 2rem; text-align: left; }
 .dgp-diapo.dgp-lat .dgp-text, .dgp-diapo.dgp-lat .dgp-text .dgp-titol { text-align: left; justify-content: flex-start; }
 figure:has(> .dgp-conj) { width: 100%; } .dgp-conj { width: 100%; }
-@media screen { .dgp[data-esc].dgp-interactiu:not(.dgp-diapo) .dgp-figura { padding-bottom: 2.8em; } }
+.xref-tooltip .dgp-fs { display: none; }
+.dgp-svg tspan.codi { font-family: var(--mono); font-size: .95em; }
+@media screen { .dgp[data-esc].dgp-interactiu:not(.dgp-diapo):not([data-passos="0"]) .dgp-figura { padding-bottom: 2.8em; } }
 .dgp-a .band { fill: color-mix(in srgb, var(--c-main) 7%, var(--dg-bg)); stroke: color-mix(in srgb, var(--c-main) 40%, transparent); stroke-width: 1.5; }
 .dgp-a .band-v { fill: none; stroke: color-mix(in srgb, var(--dg-fg) 35%, transparent); stroke-width: 1.5; stroke-dasharray: 5 4; }
 .dgp-a .bt { font-size: 15px; font-weight: 700; text-anchor: start; }
@@ -42,6 +44,18 @@ figure:has(> .dgp-conj) { width: 100%; } .dgp-conj { width: 100%; }
 @media screen and (max-width: 44.9375em) { .dgp[data-esc^="r"] .dgp-figura .dgp-svg { width: 100%; margin-left: 0; } }
 .dgp-diapo .dgp-svg .bt { font-size: 17px; } .dgp-diapo .dgp-svg .bu { font-size: 12.5px; } .dgp-diapo .dgp-svg tspan.bu { font-size: 14px; } .dgp-diapo .dgp-svg .al { font-size: 15px; }
 @media screen and (max-width: 44.9375em) { .dgp[data-esc^="k"] .dgp-figura .dgp-svg { width: 100%; margin-left: 0; } }
+@media screen { .dgp[data-esc="ini"]:not(.dgp-diapo):not(:fullscreen) { max-width: min(366px, 46.9%); margin-inline: auto; } .dgp[data-esc="ini"]:not(.dgp-diapo):not(:fullscreen) .dgp-figura .dgp-svg { width: 100%; margin-left: 0; } }
+@media screen and (max-width: 44.9375em) { .dgp[data-esc="ini"]:not(.dgp-diapo):not(:fullscreen) { max-width: 300px; } }
+@media screen { .dgp[data-esc="cr"]:not(.dgp-diapo):not(:fullscreen) { max-width: min(490px, 62.8%); margin-inline: auto; } .dgp[data-esc="cr"]:not(.dgp-diapo):not(:fullscreen) .dgp-figura .dgp-svg { width: 100%; margin-left: 0; } }
+@media screen and (max-width: 44.9375em) { .dgp[data-esc="cr"]:not(.dgp-diapo):not(:fullscreen) { max-width: 402px; } }
+@media screen { .dgp[data-esc="sw"]:not(.dgp-diapo):not(:fullscreen) { max-width: min(490px, 62.8%); margin-inline: auto; } .dgp[data-esc="sw"]:not(.dgp-diapo):not(:fullscreen) .dgp-figura .dgp-svg { width: 100%; margin-left: 0; } }
+@media screen and (max-width: 44.9375em) { .dgp[data-esc="sw"]:not(.dgp-diapo):not(:fullscreen) { max-width: 402px; } }
+@media screen { .dgp[data-esc="cc"]:not(.dgp-diapo):not(:fullscreen) { max-width: min(490px, 62.8%); margin-inline: auto; } .dgp[data-esc="cc"]:not(.dgp-diapo):not(:fullscreen) .dgp-figura .dgp-svg { width: 100%; margin-left: 0; } }
+@media screen and (max-width: 44.9375em) { .dgp[data-esc="cc"]:not(.dgp-diapo):not(:fullscreen) { max-width: 402px; } }
+@media screen { .dgp[data-esc="del"]:not(.dgp-diapo):not(:fullscreen) { max-width: min(490px, 62.8%); margin-inline: auto; } .dgp[data-esc="del"]:not(.dgp-diapo):not(:fullscreen) .dgp-figura .dgp-svg { width: 100%; margin-left: 0; } }
+@media screen and (max-width: 44.9375em) { .dgp[data-esc="del"]:not(.dgp-diapo):not(:fullscreen) { max-width: 402px; } }
+@media screen { .dgp[data-esc="ff"]:not(.dgp-diapo):not(:fullscreen) { max-width: min(639px, 81.9%); margin-inline: auto; } .dgp[data-esc="ff"]:not(.dgp-diapo):not(:fullscreen) .dgp-figura .dgp-svg { width: 100%; margin-left: 0; } }
+@media screen and (max-width: 44.9375em) { .dgp[data-esc="ff"]:not(.dgp-diapo):not(:fullscreen) { max-width: 524px; } }
 .dgp[data-esc="ini"][data-pas="0"] .br0 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="ini"][data-pas="0"] .br0 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
 .dgp[data-esc="ini"][data-pas="0"] .br1 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); transform: translate(96.6px, 0.0px); }

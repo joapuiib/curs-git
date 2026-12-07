@@ -3,15 +3,39 @@
 // El diagrama i la llista es comuniquen amb els esdeveniments `dg:set` (llista → diagrama)
 // i `dg:canvi` (diagrama → llista).
 (function () {
+    // Marca el botó del pas actual i desactiva les fletxes als extrems.
+    function sincronitzarNav(dg) {
+        const nav = dg.querySelector('[role="group"]');
+        if (!nav) return;
+        const actual = Number(dg.dataset.pas);
+        nav.querySelectorAll("button[data-pas]").forEach((b) => b.classList.toggle("activa", Number(b.dataset.pas) === actual));
+        nav.querySelector('[class$="-ant"]').disabled = actual <= 0;
+        nav.querySelector('[class$="-seg"]').disabled = actual >= Number(dg.dataset.passos);
+    }
+
+    function mostrarPas(dg, pas) {
+        dg.dataset.pas = String(pas);
+        sincronitzarNav(dg);
+        dg.dispatchEvent(new CustomEvent("dg:canvi", { detail: pas }));
+    }
+
+    // Botons «‹ 1 2 3 4 ›». L'esdeveniment es delega en el document perquè també funcionen en les
+    // còpies del diagrama, com la vista prèvia de les referències (xref), que no copia els listeners.
+    document.addEventListener("click", (e) => {
+        const boto = e.target.closest && e.target.closest('[role="group"] > button');
+        const dg = boto && boto.closest("[data-passos]");
+        if (!dg) return;
+        const actual = Number(dg.dataset.pas);
+        if (boto.dataset.pas !== undefined) mostrarPas(dg, Number(boto.dataset.pas));
+        else if (boto.matches('[class$="-ant"]')) mostrarPas(dg, Math.max(0, actual - 1));
+        else if (boto.matches('[class$="-seg"]')) mostrarPas(dg, Math.min(Number(dg.dataset.passos), actual + 1));
+    });
+
     function iniciarDiagrama(dg) {
         if (dg.dataset.iniciat) return;
         dg.dataset.iniciat = "1";
 
-
-        const mostrar = (pas) => {
-            dg.dataset.pas = String(pas);
-            dg.dispatchEvent(new CustomEvent("dg:canvi", { detail: pas }));
-        };
+        const mostrar = (pas) => mostrarPas(dg, pas);
 
         dg.addEventListener("dg:set", (e) => mostrar(e.detail));
 
@@ -53,25 +77,7 @@
             }, 200);
         }
 
-        // Botons «‹ 1 2 3 4 ›» del diagrama.
-        const nav = dg.querySelector('[role="group"]');
-        if (nav) {
-            const n = Number(dg.dataset.passos);
-            const ant = nav.querySelector('[class$="-ant"]');
-            const seg = nav.querySelector('[class$="-seg"]');
-            const nums = [...nav.querySelectorAll("button[data-pas]")];
-            const actual = () => Number(dg.dataset.pas);
-            const sincronitzar = () => {
-                nums.forEach((b) => b.classList.toggle("activa", Number(b.dataset.pas) === actual()));
-                ant.disabled = actual() <= 0;
-                seg.disabled = actual() >= n;
-            };
-            ant.addEventListener("click", () => mostrar(Math.max(0, actual() - 1)));
-            seg.addEventListener("click", () => mostrar(Math.min(n, actual() + 1)));
-            nums.forEach((b) => b.addEventListener("click", () => mostrar(Number(b.dataset.pas))));
-            dg.addEventListener("dg:canvi", sincronitzar);
-            sincronitzar();
-        }
+        sincronitzarNav(dg);
     }
 
     function iniciarLlista(llista) {
@@ -87,13 +93,15 @@
             li.classList.toggle("activa", activa);
             li.setAttribute("aria-pressed", String(activa));
         });
+        // `data-base` és el pas del primer element. Quan és 1, el pas 0 és l'estat inicial, sense explicació.
+        const base = Number(llista.dataset.base || 1);
         const triar = (li) => {
-            const nou = dg.dataset.pas === li.dataset.pas ? 0 : Number(li.dataset.pas);
+            const nou = base === 1 && dg.dataset.pas === li.dataset.pas ? 0 : Number(li.dataset.pas);
             dg.dispatchEvent(new CustomEvent("dg:set", { detail: nou }));
         };
 
         items.forEach((li, i) => {
-            li.dataset.pas = String(i + 1);
+            li.dataset.pas = String(i + base);
             li.tabIndex = 0;
             li.setAttribute("role", "button");
             li.addEventListener("click", (e) => { if (!e.target.closest("a")) triar(li); });
@@ -101,6 +109,22 @@
                 if (e.key === "Enter" || e.key === " ") { e.preventDefault(); triar(li); }
             });
         });
+        // En les escenes, la llista és l'única font del text: s'omple el panell que hi ha davall del diagrama
+        // (el que es veu en mòbil i en pantalla completa).
+        if (dg.matches("[data-esc]")) {
+            items.forEach((li, i) => {
+                const bloc = dg.querySelector(`[data-per="${i}"]`);
+                if (!bloc) return;
+                const cos = (li.querySelector(":scope > p") || li).cloneNode(true);
+                const titol = cos.querySelector(":scope > strong");
+                const [capcalera, text] = bloc.querySelectorAll("p");
+                if (titol) {
+                    capcalera.insertAdjacentHTML("beforeend", titol.innerHTML.replace(/\.$/, ""));
+                    titol.remove();
+                }
+                text.innerHTML = cos.innerHTML.trim();
+            });
+        }
         dg.addEventListener("dg:canvi", (e) => marcar(e.detail));
         marcar(dg.dataset.pas);
     }

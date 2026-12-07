@@ -47,7 +47,7 @@ Una __branca__ és una línia de desenvolupament independent.
 En Git, una branca és simplement un __punter__ a un _commit_, que avança a mesura que es fan nous _commits_.
 
 --8<-- "docs/apunts/02_branques/img/escena_ini_0.html"
-/// figure-caption | #figure-estat-inicial : Estructura de branques inicial.
+/// figure-caption | #figure-estat-inicial : Branca `main` apunta al _commit_ inicial.
 
 ??? example "Exemple: Estructura de branques inicial"
     L'estructura de branques inicial del repositori d'aquests apunts és la que mostra
@@ -94,11 +94,11 @@ git branch [--list] [-a | --all] [-v | --verbose]
 Per a crear una branca nova, s'utilitza l'ordre:
 
 ```bash
-git branch [-f | --force] <nom> [<ref>]
+git branch [-f | --force] <nom_branca> [<ref>]
 ```
 
 - `[-f | --force]`: (opcional) força la creació de la branca, encara que ja n'existisca una amb el mateix nom.
-- `<nom>`: nom de la branca nova.
+- `<nom_branca>`: nom de la branca nova.
 - `[<ref>]`: (opcional) referència on es crea la branca nova.
     Si no s'especifica, es crea en el _commit_ actual, on es troba el `HEAD`.
 
@@ -115,6 +115,14 @@ git branch [-f | --force] <nom> [<ref>]
     Les branques s'han creat en el mateix _commit_ on es trobava el `HEAD`.
     Tot i això, la branca activa (`HEAD`) continua sent `main`.
 
+/// html | div.dgp-llista[data-diagrama=escena-cr-1 data-base="0"]
+
+1. __Estat inicial.__
+    La branca `main` apunta al _commit_ inicial.
+2. __Es creen les branques.__
+    `git branch` crea tres punters nous que apunten al mateix _commit_.
+///
+
 --8<-- "docs/apunts/02_branques/img/escena_cr_1.html"
 /// figure-caption | #figure-create-menjar : Estructura de branques després de crear les branques `menjar`, `beguda` i `neteja`.
 
@@ -126,25 +134,22 @@ També, el contingut del __Directori de treball__ passa a l'estat del _commit_ a
 Hi ha dues ordres per a canviar de branca, cadascuna amb la seua sintaxi i opcions:
 
 ```bash
-git checkout <nom>
-git switch <nom>
+git checkout <nom_branca>
+git switch <nom_branca>
 ```
 
-- `<nom>`: nom de la branca a la qual es vol canviar.
+- `<nom_branca>`: nom de la branca a la qual es vol canviar.
 
 !!! docs "Documentació oficial de :simple-git: Git"
+    Originalment, s'utilitzava l'ordre `git checkout` per a canviar de branca. No obstant això, com que
+    aquesta ordre té moltes altres funcions, a partir de la versió 2.23 de Git es va introduir l'ordre
+    `git switch` per a evitar confusions[^switch].
+
     - [:lucide-external-link: `git checkout`](https://git-scm.com/docs/git-checkout)
     - [:lucide-external-link: `git switch`](https://git-scm.com/docs/git-switch)
 
-!!! info "Originalment, s'utilitzava l'ordre `git checkout` per a canviar de branca."
-    No obstant això, com que aquesta ordre té moltes altres funcions, a partir de la versió 2.23 de Git
-    es va introduir l'ordre `git switch` per a evitar confusions[^switch].
-
 [^switch]: [:lucide-external-link: What's the difference between `git switch` and `git checkout` &lt;branch&gt;?](https://stackoverflow.com/questions/57265785/whats-the-difference-between-git-switch-and-git-checkout-branch)
     – :simple-stackoverflow: StackOverflow
-
-La [@figure-create-menjar] mostra l'estat del repositori quan el `HEAD` apunta a la branca `main`
-i la [@figure-checkout-menjar], l'estat després de canviar a la branca `menjar`.
 
 ??? example "Exemple: Canviar a la branca `menjar`"
     L'estat del repositori abans de canviar a la branca `menjar` és el següent:
@@ -162,19 +167,25 @@ i la [@figure-checkout-menjar], l'estat després de canviar a la branca `menjar`
     Ara el `HEAD` s'ha desplaçat a la branca `menjar`.
     Malgrat això, el contingut del repositori és el mateix, ja que les dues branques apunten al mateix _commit_.
 
+/// html | div.dgp-llista[data-diagrama=escena-sw-1 data-base="0"]
+
+1. __Es creen les branques.__
+    `git branch` crea tres punters nous (`menjar`, `beguda` i `neteja`) que apunten al mateix _commit_.
+2. __Canvi a la branca menjar.__
+    `HEAD` apunta ara a `menjar`: els _commits_ nous s'afegiran a aquesta branca.
+///
+
 --8<-- "docs/apunts/02_branques/img/escena_sw_1.html"
 /// figure-caption | #figure-checkout-menjar : Estructura de branques després de canviar a la branca `menjar`.
 
 ### Canvis en una branca
 Per a fer canvis en una branca, cal seguir aquests passos:
 
-1. [Situar-se en la branca](#canviar-de-branca) on es vol fer el canvi (`git checkout` o `git switch`).
+1. [Situar-se en la branca](#canviar-de-branca) on es vol fer el canvi, amb `git checkout` o `git switch`.
 2. Fer els canvis desitjats.
 3. Confirmar els canvis amb `git commit`.
 
 Quan es fa un _commit_ en una branca, el punter de la branca actual (`HEAD`) avança al nou _commit_.
-La [@figure-commits] mostra aquest procés en les tres branques: amb els botons del diagrama
-es pot recórrer el canvi de branca i el _commit_ de cada una.
 
 ??? example "Exemple: Canvis en la branca `menjar`"
     S'afigen dos productes al fitxer `menjar.txt` en la branca `menjar`.
@@ -204,6 +215,22 @@ es pot recórrer el canvi de branca i el _commit_ de cada una.
 
     De nou, la branca `neteja` i el `HEAD` han avançat al nou _commit_.
 
+/// html | div.dgp-llista[data-diagrama=escena-cc-1 data-base="0"]
+
+1. __Canvi a la branca menjar.__
+    `HEAD` apunta ara a `menjar`: els _commits_ nous s'afegiran a aquesta branca.
+2. __Un commit nou a menjar.__
+    La branca `menjar` avança fins al _commit_ nou. Les altres branques continuen on estaven.
+3. __Canvi a la branca beguda.__
+    `HEAD` apunta ara a `beguda`. La branca `menjar` conserva el seu _commit_.
+4. __Un commit nou a beguda.__
+    La branca `beguda` avança fins al _commit_ nou, independent de `menjar`.
+5. __Canvi a la branca neteja.__
+    `HEAD` apunta ara a `neteja`. Les branques `menjar` i `beguda` no canvien.
+6. __Un commit nou a neteja.__
+    La branca `neteja` avança fins al seu propi _commit_.
+///
+
 --8<-- "docs/apunts/02_branques/img/escena_cc_1.html"
 /// figure-caption | #figure-commits : Estructura de branques després de fer un _commit_ en les branques `menjar`, `beguda` i `neteja`.
 
@@ -231,14 +258,14 @@ git branch -m <nou_nom>
 Per a eliminar una branca, s'utilitza l'ordre:
 
 ```bash
-git branch -d [-f | --force] <nom>
-git branch -D <nom>
+git branch -d [-f | --force] <nom_branca>
+git branch -D <nom_branca>
 ```
 
 - `-d` o `--delete`: elimina la branca.
 - `[-f | --force]`: (opcional) força l'eliminació de la branca.
 - `-D`: abreviatura de `--delete --force`.
-- `<nom>`: nom de la branca que es vol eliminar.
+- `<nom_branca>`: nom de la branca que es vol eliminar.
 
 !!! warning "Eliminar una branca pot provocar la pèrdua de _commits_."
     Quan un _commit_ perd totes les referències que permeten accedir a aquest, es diu que és un _commit_ __orfe__,
@@ -259,6 +286,14 @@ git branch -D <nom>
     La branca `neteja` s'ha eliminat i, per tant, el _commit_ __Productes de neteja__
     s'ha convertit en un _commit_ orfe que el recol·lector de fem de Git eliminarà,
     tal com mostra la [@figure-delete-neteja].
+
+/// html | div.dgp-llista[data-diagrama=escena-del-1 data-base="0"]
+
+1. __Canvi a la branca main.__
+    `HEAD` torna a `main`: no es pot eliminar la branca en la qual s'està.
+2. __S'elimina la branca neteja.__
+    `git branch -D neteja` esborra el punter. El _commit_ queda __orfe__: cap branca hi apunta.
+///
 
 --8<-- "docs/apunts/02_branques/img/escena_del_1.html"
 /// figure-caption | #figure-delete-neteja : Estructura de branques després d'eliminar la branca `neteja`.
@@ -291,8 +326,15 @@ des que es va crear la branca que es vol fusionar. És a dir, la branca actual e
 de la branca que es vol fusionar i la història és __lineal__.
 
 Aquesta fusió consisteix a avançar el punter de la branca actual (`HEAD`)
-fins on es troba la branca que es vol fusionar. La [@figure-ff] mostra la situació
-abans (pas 1) i després (pas 2) de la fusió.
+fins on es troba la branca que es vol fusionar.
+
+/// html | div.dgp-llista[data-diagrama=escena-ff-1 data-base="0"]
+
+1. __Abans de la fusió.__
+    La branca `main` està un _commit_ per darrere de `menjar`: la història és lineal.
+2. __Després de la fusió directa.__
+    `main` avança fins al _commit_ de `menjar`. No es crea cap _commit_ nou.
+///
 
 --8<-- "docs/apunts/02_branques/img/escena_ff_1.html"
 /// figure-caption | #figure-ff : Estructura de branques abans i després de la fusió directa de la branca `menjar` en la branca `main`.
@@ -332,7 +374,15 @@ que no estan presents en l'altra.
 
 En aquest cas, la fusió es fa amb un __commit de fusió__ (_merge commit_),
 un _commit_ que té dos pares, un per cada branca que es fusiona, i que incorpora els canvis de totes dues.
-La [@figure-no-ff] mostra el resultat: el pas 1 és l'estat abans de la fusió i el pas 2, després.
+
+/// html | div.dgp-llista[data-diagrama=escena-dv-1 data-base="0"]
+
+1. __Branques divergents.__
+    `main` i `beguda` tenen cadascuna un _commit_ que l'altra no té. L'avantpassat comú és el _commit_
+    inicial.
+2. __Fusió amb un commit de fusió.__
+    Git crea un _commit_ de fusió amb dos pares, un per branca. `main` avança fins a ell.
+///
 
 --8<-- "docs/apunts/02_branques/img/escena_dv_1.html"
 /// figure-caption | #figure-no-ff : Estructura de branques abans i després de la fusió de la branca divergent `beguda` en la branca `main`.
@@ -535,7 +585,7 @@ git rebase main paella
 El canvi de base consta de __quatre passos__ als quals s'afegeix un cinqué, la fusió final en `main`.
 Es pot seleccionar cada pas de la llista per a veure'l al diagrama:
 
-<div class="dgp-llista" data-diagrama="diagrama-rebase" markdown>
+/// html | div.dgp-llista[data-diagrama=diagrama-rebase]
 
 1. __Identificar els _commits_ a aplicar.__
     Git busca l'__avantpassat comú__ de `paella` i `main` i selecciona els _commits_ de `paella`
@@ -554,8 +604,7 @@ Es pot seleccionar cada pas de la llista per a veure'l al diagrama:
 5. __S'integra la branca en `main`.__
     Des de `main`, `git merge paella` fa una __fusió directa__ (_fast-forward_):
     `main` avança fins al _commit_ de `paella` i la història queda __lineal__.
-
-</div>
+///
 
 --8<-- "docs/apunts/02_branques/img/rebase.html"
 

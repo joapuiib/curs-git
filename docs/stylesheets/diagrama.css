@@ -212,8 +212,7 @@ html.print-pdf .dgp-diapo .dgp-svg * { transition: none !important; }
 .md-typeset .dgp-llista ol > li { counter-increment: dgpas; position: relative; margin: 0; padding: .5em .9em .5em 2.9em; font-size: .92em;
     border: 1px solid var(--dg-soft); border-radius: .4em; cursor: pointer;
     transition: background .2s, border-color .2s; }
-.md-typeset .dgp-llista ol > li:nth-child(1) { --c: var(--dg-f1); } .md-typeset .dgp-llista ol > li:nth-child(2) { --c: var(--dg-f2); }
-.md-typeset .dgp-llista ol > li:nth-child(3) { --c: var(--dg-f3); } .md-typeset .dgp-llista ol > li:nth-child(4) { --c: var(--dg-f4); } .md-typeset .dgp-llista ol > li:nth-child(5) { --c: var(--dg-f5); }
+.md-typeset .dgp-llista ol > li { --c: var(--dg-f1); }
 .md-typeset .dgp-llista ol > li::before { content: counter(dgpas); position: absolute; left: .8em; top: .55em; width: 1.7em; height: 1.7em;
     display: grid; place-items: center; border-radius: 50%; background: var(--c); color: #fff; font-weight: 700; font-size: .85em; }
 .md-typeset .dgp-llista ol > li:hover { border-color: var(--c); }
