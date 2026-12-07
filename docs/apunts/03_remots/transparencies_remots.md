@@ -41,7 +41,7 @@ alias: remots-slides
 
 ## Desenvolupament distribuït
 
-![Repositori remot vinculat a diversos repositoris locals](img/multiple_local_repo.light.png){ .r-stretch }
+--8<-- "docs/apunts/03_remots/img/escena_rd_diapo.html"
 
 ---
 
@@ -54,7 +54,11 @@ git remote add origin <url>
 - (_HTTPS_) Personal Access Token (PAT)
 - (_SSH_) Clau SSH
 
-![Repositori local vinculat amb un repositori remot](img/add_remote.light.png){ .r-stretch }
+---
+
+## Vincular el remot
+
+--8<-- "docs/apunts/03_remots/img/escena_rma_diapo.html"
 
 ---
 
@@ -68,7 +72,11 @@ git push [-u | --set-upstream] origin <branca>
 - `git push` i `git pull` sense arguments
 - `git branch -vv` mostra l'_upstream_ de cada branca
 
-![Publicació d'una branca local en una branca remota](img/push.light.png){ .r-stretch }
+---
+
+## Publicar una branca
+
+--8<-- "docs/apunts/03_remots/img/escena_rmp_diapo.html"
 
 ---
 
@@ -78,16 +86,17 @@ git push [-u | --set-upstream] origin <branca>
 git clone <url> [<directori>]
 ```
 
-![Clonació d'un repositori remot](img/clone.light.png){ .r-stretch }
+---
+
+## Clonar el repositori
+
+--8<-- "docs/apunts/03_remots/img/escena_rc_diapo.html"
 
 ---
 
-## Sincronització
+## Sincronitzar els canvis
 
-```bash
-git fetch
-```
-![Sincronització amb git fetch](img/fetch.light.png){ .r-stretch }
+--8<-- "docs/apunts/03_remots/img/escena_rmf_diapo.html"
 
 ---
 
@@ -97,4 +106,8 @@ git fetch
 git pull [--rebase]
 ```
 
-![Incorporació de canvis amb git pull](img/pull.light.png){ .r-stretch }
+---
+
+## Integrar els canvis
+
+--8<-- "docs/apunts/03_remots/img/escena_rml_diapo.html"

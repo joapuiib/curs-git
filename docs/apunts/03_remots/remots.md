@@ -63,8 +63,7 @@ de la història del repositori, incloses totes les revisions i les branques.
 Els repositoris remots permeten col·laborar i fer el seguiment del desenvolupament del codi
 entre diverses persones, o bé treballar tu mateix des de diferents dispositius.
 
-![Repositori remot vinculat a diversos repositoris locals](img/multiple_local_repo.light.png#only-light)
-![Repositori remot vinculat a diversos repositoris locals](img/multiple_local_repo.dark.png#only-dark)
+--8<-- "docs/apunts/03_remots/img/escena_rd_2.html"
 /// figure-caption | #figure-multiple-local-repo : Repositori remot vinculat a diversos repositoris locals.
 
 Les principals finalitats dels repositoris remots són:
@@ -185,8 +184,7 @@ git remote add <alies> <url>
     Normalment, s'utilitza el nom `origin` per a referir-se al repositori remot principal.
 - `<url>`: URL del repositori remot.
 
-![Repositori local vinculat amb un repositori remot](img/add_remote.light.png#only-light)
-![Repositori local vinculat amb un repositori remot](img/add_remote.dark.png#only-dark)
+--8<-- "docs/apunts/03_remots/img/escena_rma_1.html"
 /// figure-caption | #figure-add-remote : Repositori local vinculat amb un repositori remot.
 
 !!! warning "Si intentes publicar els canvis amb `git push` abans d'enllaçar cap remot, Git mostra un missatge d'error."
@@ -245,8 +243,7 @@ git push [-u | --set-upstream] [<remot> [<branca>]]
 
 !!! docs "Documentació oficial: [:lucide-external-link: `git push`](https://git-scm.com/docs/git-push) – :simple-git: Git"
 
-![Publicació d'una branca local en una branca remota](img/push.light.png#only-light)
-![Publicació d'una branca local en una branca remota](img/push.dark.png#only-dark)
+--8<-- "docs/apunts/03_remots/img/escena_rmp_1.html"
 /// figure-caption | #figure-push : Publicació d'una branca local en una branca remota.
 
 ??? example "Exemple: Publicació i associació de la branca local i la remota"
@@ -327,8 +324,7 @@ git clone <url> [<directori>]
 
 !!! docs "Documentació oficial: [:lucide-external-link: `git clone`](https://git-scm.com/docs/git-clone) – :simple-git: Git"
 
-![Clonació d'un repositori remot](img/clone.light.png#only-light)
-![Clonació d'un repositori remot](img/clone.dark.png#only-dark)
+--8<-- "docs/apunts/03_remots/img/escena_rc_1.html"
 /// figure-caption | #figure-clone : Clonació d'un repositori remot.
 
 ??? example "Exemple: Clonació d'un repositori remot"
@@ -356,8 +352,7 @@ git fetch [<options>] [<remot>]
 
 !!! docs "Documentació oficial: [:lucide-external-link: `git fetch`](https://git-scm.com/docs/git-fetch) – :simple-git: Git"
 
-![Sincronització entre repositoris amb git fetch](img/fetch.light.png#only-light)
-![Sincronització entre repositoris amb git fetch](img/fetch.dark.png#only-dark)
+--8<-- "docs/apunts/03_remots/img/escena_rmf_1.html"
 /// figure-caption | #figure-fetch : Sincronització entre repositoris amb `git fetch`.
 
 Aquesta ordre és útil per a obtindre la informació dels canvis realitzats en el repositori remot
@@ -427,8 +422,7 @@ que fa dues accions:
 1. __`git fetch`__: actualitza en el repositori local la informació de les branques remotes.
 2. __`git merge origin/<branca>`__: incorpora els canvis de la branca remota en la branca local.
 
-![Incorporació de canvis amb git pull](img/pull.light.png#only-light)
-![Incorporació de canvis amb git pull](img/pull.dark.png#only-dark)
+--8<-- "docs/apunts/03_remots/img/escena_rml_2.html"
 /// figure-caption | #figure-pull : Incorporació de canvis amb `git pull`.
 
 La sintaxi és:

@@ -406,7 +406,11 @@ def main():
            ".dg-interactiu.dg-diapo.dg-lat .dg-panell { position: absolute; left: 1%; top: 38%; width: 25%; font-size: 2rem; text-align: left; }",
            ".dg-diapo.dg-lat .dg-text, .dg-diapo.dg-lat .dg-text .dg-titol { text-align: left; justify-content: flex-start; }",
            "figure:has(> .dg-conj) { width: 100%; } .dg-conj { width: 100%; }"]
-    for sc in SCENES:
+    import gen_diagrames_remots as RM
+    import gen_propostes_pull as PP
+    import gen_propostes_fork as PF
+    css += RM.EXTRA_CSS + PP.EXTRA_CSS + PF.EXTRA_CSS
+    for sc in SCENES + RM.SCENES + PP.SCENES + PF.SCENES:
         css.append(sc.css())
     (ROOT / "docs/stylesheets/diagrama_escenes.css").write_text(R.pref("\n".join(css)) + "\n", encoding="utf-8")
     figs = {k: range(len(e)) for k, e, _ in SECCIONS}
@@ -415,6 +419,9 @@ def main():
         for p in figs[sc.key]:
             (IMG / f"escena_{sc.key}_{p}.html").write_text(sc.figura(p), encoding="utf-8")
         (IMG / f"escena_{sc.key}_diapo.html").write_text(sc.diapo(), encoding="utf-8")
+    RM.write()
+    PP.write()
+    PF.write()
     print("ok")
 
 

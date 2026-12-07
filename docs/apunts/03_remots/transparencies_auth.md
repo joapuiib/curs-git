@@ -41,7 +41,7 @@ alias: auth-slides
 
 ## Desenvolupament distribuït
 
-![Repositori remot vinculat a diversos repositoris locals](img/multiple_local_repo.light.png){ .r-stretch }
+--8<-- "docs/apunts/03_remots/img/escena_rd_diapo.html"
 
 ---
 
