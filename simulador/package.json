@@ -1,0 +1,8 @@
+{
+  "name": "curs-git-simulador",
+  "private": true,
+  "description": "Comprova els exercicis del curs amb el simulador de Git del tema mkdocs-material-joapuiib",
+  "scripts": {
+    "test": "GITSIM=${GITSIM:-../../mkdocs-material-joapuiib/simulador} && node $GITSIM/test/run.mjs test/avancat.sh > /dev/null && node $GITSIM/test/checks.mjs test/introduccio.sh ../docs/apunts/01_introduccio/exercici.md && node $GITSIM/test/checkpoints.mjs test/introduccio.sh ../docs/apunts/01_introduccio/exercici.md && node $GITSIM/test/checks.mjs test/branques.sh ../docs/apunts/02_branques/exercici.md bloc2_exercici && node $GITSIM/test/checkpoints.mjs test/branques.sh ../docs/apunts/02_branques/exercici.md bloc2_exercici && node $GITSIM/test/checks.mjs test/remots.sh ../docs/apunts/03_remots/exercici.md && node $GITSIM/test/checkpoints.mjs test/remots.sh ../docs/apunts/03_remots/exercici.md && node $GITSIM/test/checks.mjs test/avancat.sh ../docs/apunts/04_avancat/exercici.md && node $GITSIM/test/checkpoints.mjs test/avancat.sh ../docs/apunts/04_avancat/exercici.md && node $GITSIM/test/checks.mjs test/estrategies.sh ../docs/apunts/05_estrategies/exercici.md && node $GITSIM/test/checkpoints.mjs test/estrategies.sh ../docs/apunts/05_estrategies/exercici.md"
+  }
+}

@@ -39,7 +39,7 @@ una vegada acabades, s'integren en la branca principal. Aquesta branca s'anomena
 
     1. Es canvia el nom de la branca principal a `main`.
 
-    !!! danger "Crea el nou repositori __en una carpeta independent__ per evitar problemes amb els exemples i exercicis anteriors."
+    !!! danger "Crea el repositori __en una carpeta independent__ per evitar problemes amb els altres exemples i exercicis."
 
 
 ## Què és una branca?

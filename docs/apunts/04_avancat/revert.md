@@ -38,7 +38,7 @@ git revert <ref>
     --8<-- "docs/files/avancat/stdout/revert/setup_revert.txt"
     ```
 
-    !!! danger "Crea el nou repositori __en una carpeta independent__ per evitar problemes amb els exemples i exercicis anteriors."
+    !!! danger "Crea el repositori __en una carpeta independent__ per evitar problemes amb els altres exemples i exercicis."
 
 ??? example "Exemple: `git revert`"
     Es desfà un _commit_ del repositori.

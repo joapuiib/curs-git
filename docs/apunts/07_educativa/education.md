@@ -24,7 +24,7 @@ que inclou una àmplia varietat de ferramentes i serveis gratuïts. Aquests són
     pla de pagament de GitHub amb accés a funcionalitats més avançades.
 - [__:octicons-copilot-16: GitHub Copilot__](https://github.com/features/copilot):
     assistent d'intel·ligència artificial per a la programació.
-- [__:octicons-codespaces-24: GitHub Codespaces__](https://github.com/features/codespaces):
+- [__:octicons-codespaces-16: GitHub Codespaces__](https://github.com/features/codespaces):
     entorns de desenvolupament en línia basats en :material-microsoft-visual-studio-code: Visual Studio Code.
 - __Llicències d'IDE de JetBrains__: inclou, entre altres, els entorns següents:
     - :simple-pycharm: __PyCharm Professional__ (Python).
