@@ -68,37 +68,27 @@ Escriu les ordres en la terminal del navegador. Cada pas es marca automàticamen
 Abans de publicar canvis, cal que GitHub puga comprovar la teua identitat.
 
 1. Crea un compte a [:simple-github: GitHub](https://github.com), si encara no en tens.
-1. Configura l'autenticació amb __un__ dels mètodes següents
-    (vegeu [[auth|Mètodes d'autenticació a GitHub]]):
+1. Configura l'[[auth|autenticació a GitHub]] amb un dels mètodes següents:
 
-    === "GitHub CLI amb HTTPS"
-        Inicia la sessió, tria el protocol __HTTPS__ i accepta que Git utilitze les teues credencials.
-
+    - __GitHub CLI amb HTTPS o SSH__:
         ```bash
         gh auth login
         ```
 
-    === "GitHub CLI amb SSH"
-        Inicia la sessió i tria el protocol __SSH__. L'ordre pot crear la clau i afegir-la al teu compte.
+    - __Clau SSH manual__:
+        Genera la clau i afig la clau __pública__ al teu compte de GitHub.
 
         ```bash
+        ssh-keygen -t rsa -b 4096 -C "correu@example.com"
         gh auth login
+        gh ssh-key add ~/.ssh/id_rsa.pub
         ```
-
-    === "Clau SSH manual"
-        Genera la clau i afig la part __pública__ al teu compte de GitHub.
-
-        ```bash
-        ssh-keygen -t ed25519 -C "correu@example.com"
-        ```
-
-        En el simulador no hi ha pàgina web: inicia la sessió amb `gh auth login` i registra
-        la clau amb `gh ssh-key add ~/.ssh/id_ed25519.pub`.
 
     ///> check | file('../.config/gh/hosts.yml') && contains('../.gitconfig', 'gh auth git-credential') || github.contains('../../alumne.keys', content('../.ssh/id_ed25519.pub').trim() || '?') || github.contains('../../alumne.keys', content('../.ssh/id_rsa.pub').trim() || '?')
 
-1. Comprova l'autenticació amb `gh auth status`, si utilitzes HTTPS,
-    o amb `ssh -T git@github.com`, si utilitzes SSH.
+1. Comprova l'autenticació:
+    - Protocol HTTPS: `gh auth status`
+    - Protocol SSH: `ssh -T git@github.com`
 
 !!! important "Utilitza en tot l'exercici les URL del protocol que has configurat."
     - __HTTPS__: `https://github.com/<usuari>/bloc3_exercici.git`
@@ -106,18 +96,16 @@ Abans de publicar canvis, cal que GitHub puga comprovar la teua identitat.
 
 
 ### Creació del repositori remot
-1. Crea un repositori remot anomenat `bloc3_exercici` completament __buit__,
-    sense cap fitxer (`README.md`, `LICENSE`, `.gitignore`, etc.).
+1. Crea un repositori remot anomenat `bloc3_exercici` completament __buit__.
+    
+    En el simulador, pots fer-ho amb la GitHub CLI:
+    ```bash
+    gh repo create bloc3_exercici --public
+    gh repo view bloc3_exercici
+    ```
 
     ///> check | github.repo()
 
-!!! info "El simulador també simula GitHub"
-    - No és necessari crear un compte de GitHub. El teu usuari és `alumne`.
-    - Les claus SSH i l'inici de sessió són simulats: configura també
-        [[auth|l'autenticació real del teu dispositiu]].
-    - Pots crear el repositori remot amb `gh repo create bloc3_exercici --public`.
-        Aquesta ordre requereix haver iniciat la sessió amb `gh auth login`.
-    - Pots consultar els fitxers i les branques del repositori remot amb `gh repo view bloc3_exercici`.
 
 ### Creació del repositori local
 

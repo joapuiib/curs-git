@@ -206,25 +206,26 @@ La clau SSH es pot generar des d'una interfície gràfica o des de la terminal:
     1. __Crea una clau SSH__ en el sistema local amb l'ordre __`ssh-keygen`__.
 
         ```shellconsole
-        jpuigcerver@fp:~ $ ssh-keygen -t ed25519 -C "correu@example.com"
-        Generating public/private ed25519 key pair.
-        Enter file in which to save the key (/home/jpuigcerver/.ssh/id_ed25519):
+        jpuigcerver@fp:~ $ ssh-keygen -t rsa -b 4096 -C "correu@example.com"
+        Generating public/private rsa key pair.
+        Enter file in which to save the key (/home/jpuigcerver/.ssh/id_rsa):
         Enter passphrase (empty for no passphrase):
         Enter same passphrase again:
-        Your identification has been saved in /home/jpuigcerver/.ssh/id_ed25519
+        Your identification has been saved in /home/jpuigcerver/.ssh/id_rsa
         ```
 
-        - `-t ed25519`: indica el tipus de clau.
+        - `-t rsa`: indica el tipus de clau.
+        - `-b 4096`: indica la mida de la clau en bits.
         - `-C <comentari>`: (opcional) text per a identificar la clau, normalment el teu correu.
 
-        L'ordre demana la ruta on guardar la clau (per defecte, `/home/<usuari>/.ssh/id_ed25519`)
+        L'ordre demana la ruta on guardar la clau (per defecte, `/home/<usuari>/.ssh/id_rsa`)
         i una contrasenya per a protegir-la. Si no vols protegir-la, deixa el camp buit.
 
-    2. Copia el contingut de la __clau pública__ (`id_ed25519.pub`) al porta-retalls.
+    2. Copia el contingut de la __clau pública__ (`id_rsa.pub`) al porta-retalls.
 
         ```shellconsole
-        jpuigcerver@fp:~ $ cat ~/.ssh/id_ed25519.pub
-        ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIExempleDeClauPublicaNoValida000000000 correu@example.com
+        jpuigcerver@fp:~ $ cat ~/.ssh/id_rsa.pub
+        ssh-rsa AAAAC3NzaC1lZDI1NTE5AAAAIExempleDeClauPublicaNoValida000000000 correu@example.com
         ```
 
         > Copia sempre la clau __pública__ (`.pub`). La clau privada no s'ha de compartir mai.
