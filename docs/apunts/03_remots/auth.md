@@ -10,7 +10,6 @@ tags:
     - personal access token
 ---
 
-*[IDE]: Integrated Development Environment
 *[HTTPS]: Hypertext Transfer Protocol Secure
 *[PAT]: Personal Access Token
 
@@ -22,7 +21,7 @@ No obstant això, totes aquestes accions s'han fet sobre un repositori __local__
 un repositori que es troba en el teu dispositiu i els canvis del qual no s'han publicat enlloc.
 
 Aquest bloc se centra en els repositoris __remots__: repositoris __allotjats en un servidor__,
-que permeten l'accés d'altres persones i la col·laboració en el desenvolupament de projectes.
+que permeten l'accés a altres persones i la col·laboració en el desenvolupament de projectes.
 En aquest curs s'utilitza __[:simple-github: GitHub][github]__ com a
 __servidor d'allotjament de repositoris remots__.
 
@@ -41,7 +40,7 @@ Per a treballar amb repositoris remots, cal un compte a [:simple-github: GitHub]
 Si encara no en tens, crea'n un.
 
 !!! note "Hi ha persones que prefereixen tindre diferents comptes, per exemple, un de personal i un de professional."
-    No obstant això, gestionar l'autenticació de diversos comptes afig complexitat.
+    Tot i això, gestionar l'autenticació de diversos comptes afig complexitat.
     També cal parar atenció a la [[introduccio#configuracio-git-config|configuració]]
     local i global dels valors `user.name` i `user.email`.
 
@@ -50,7 +49,7 @@ Si encara no en tens, crea'n un.
 Per a enllaçar el teu repositori local amb el repositori remot i publicar canvis,
 cal autenticar-se en el servidor de GitHub.
 
-Git es pot comunicar amb GitHub amb dos protocols, que es distingeixen per la URL del repositori:
+Git es pot comunicar amb GitHub a través de dos protocols, que es distingeixen per la URL del repositori:
 
 | Protocol | URL del repositori                             | Credencial               |
 |----------|------------------------------------------------|--------------------------|
@@ -225,7 +224,7 @@ La clau SSH es pot generar des d'una interfície gràfica o des de la terminal:
 
         ```shellconsole
         jpuigcerver@fp:~ $ cat ~/.ssh/id_rsa.pub
-        ssh-rsa AAAAC3NzaC1lZDI1NTE5AAAAIExempleDeClauPublicaNoValida000000000 correu@example.com
+        ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCExempleDeClauPublicaNoValida000000000 correu@example.com
         ```
 
         > Copia sempre la clau __pública__ (`.pub`). La clau privada no s'ha de compartir mai.
@@ -281,19 +280,19 @@ Una vegada creat el _token_, ja es pot utilitzar per a autenticar-se en el servi
 
 El token d'accés personal es pot utilitzar de dues maneres:
 
-- __Mitjançant la URL__: s'afig el token a la URL del repositori.
+- __A la URL__: s'afig el token a la URL del repositori.
 
     ```bash
     git clone https://<token>@github.com/<usuari>/<repositori>
     ```
 
-- __Mitjançant la contrasenya__: s'introdueix el token quan Git demana la contrasenya.
+- __Com a contrasenya__: s'introdueix el token quan Git demana la contrasenya.
 
     ```shellconsole
     jpuigcerver@fp:~ $ git clone https://github.com/<usuari>/<repositori>
     Cloning into '<repositori>'...
     Username for 'https://github.com': <usuari>
-    Password for 'https://<username>@github.com': <token>
+    Password for 'https://<usuari>@github.com': <token>
     ```
 
     > Per seguretat, el camp de la contrasenya no mostra res mentre l'escrius.
