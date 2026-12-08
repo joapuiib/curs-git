@@ -59,7 +59,7 @@ Git es pot comunicar amb GitHub a través de dos protocols, que es distingeixen 
 Les credencials de qualsevol dels dos protocols es poden configurar de dues maneres:
 
 - __Amb :simple-github: GitHub CLI__: l'ordre `gh auth login` crea i registra les credencials per tu.
-- __Manualment__: crees la clau SSH o el token i el configures pas a pas.
+- __Manualment__: s'ha de crear la clau SSH o el token i configurar-ho pas a pas.
 
 !!! recommend "Utilitzar __:simple-github: GitHub CLI__ és ràpid i senzill. Amb una sola ordre, `gh auth login` configura l'accés tant per HTTPS com per SSH."
 

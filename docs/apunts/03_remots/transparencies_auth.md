@@ -80,7 +80,7 @@ Press Enter to open github.com in your browser...
 
 ```bash
 gh auth status   # Compte i protocol actius
-gh auth logout   # Imprescindible en ordinadors compartits
+gh auth logout   # Tanca la sessió de GitHub
 ```
 
 ---

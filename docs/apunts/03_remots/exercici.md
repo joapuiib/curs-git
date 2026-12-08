@@ -97,7 +97,7 @@ Abans de publicar canvis, cal que GitHub puga comprovar la teua identitat.
 
 ### Creació del repositori remot
 1. Crea un repositori remot anomenat `bloc3_exercici` completament __buit__.
-    
+
     En el simulador, pots fer-ho amb la GitHub CLI:
     ```bash
     gh repo create bloc3_exercici --public
@@ -356,7 +356,7 @@ Des del repositori `bloc3_exercici`:
 1. Elimina la branca remota `musica`.
 
     ///> check | !github.branch('musica')
-    
+
 !!! docs "Documenta l'estat del repositori amb `git lga` al final d'aquest apartat."
 
 
