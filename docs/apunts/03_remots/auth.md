@@ -62,7 +62,7 @@ Les credencials de qualsevol dels dos protocols es poden configurar de dues mane
 - __Amb :simple-github: GitHub CLI__: l'ordre `gh auth login` crea i registra les credencials per tu.
 - __Manualment__: crees la clau SSH o el token i el configures pas a pas.
 
-!!! recommend "Utilitza __:simple-github: GitHub CLI__: amb una sola ordre, `gh auth login` configura l'accés tant per HTTPS com per SSH."
+!!! recommend "Utilitzar __:simple-github: GitHub CLI__ és ràpid i senzill. Amb una sola ordre, `gh auth login` configura l'accés tant per HTTPS com per SSH."
 
 !!! important "L'autenticació s'ha de configurar en cada dispositiu on vulgues treballar."
 
