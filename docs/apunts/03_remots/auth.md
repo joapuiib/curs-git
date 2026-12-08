@@ -11,10 +11,8 @@ tags:
 ---
 
 *[IDE]: Integrated Development Environment
-*[SSH]: Secure Shell
 *[HTTPS]: Hypertext Transfer Protocol Secure
 *[PAT]: Personal Access Token
-*[CLI]: Command Line Interface
 
 ## Introducció
 En els blocs anteriors, s'ha presentat l'estructura d'un repositori de Git i les accions bàsiques
@@ -52,26 +50,208 @@ Si encara no en tens, crea'n un.
 Per a enllaçar el teu repositori local amb el repositori remot i publicar canvis,
 cal autenticar-se en el servidor de GitHub.
 
-!!! recommend "Per seguretat i comoditat, es recomana utilitzar el __mètode SSH__ per a autenticar-se en el servidor de GitHub."
-    Pots anar directament a l'apartat [Autenticació amb claus SSH](#autenticacio-amb-claus-ssh)
-    per a configurar aquest mètode d'autenticació.
+Git es pot comunicar amb GitHub amb dos protocols, que es distingeixen per la URL del repositori:
 
-GitHub ofereix diferents mètodes d'autenticació, basats en dos protocols de comunicació:
+| Protocol | URL del repositori                             | Credencial               |
+|----------|------------------------------------------------|--------------------------|
+| HTTPS    | `https://github.com/<usuari>/<repositori>.git` | Token d'accés            |
+| SSH      | `git@github.com:<usuari>/<repositori>.git`     | Parell de claus SSH      |
 
-- __Protocol HTTPS__: cal configurar les teues credencials d'accés a GitHub en el sistema local.
-    Aquesta autenticació es pot fer amb:
+Les credencials de qualsevol dels dos protocols es poden configurar de dues maneres:
 
-    - __~~Nom d'usuari i contrasenya~~__: aquest mètode està deshabilitat a GitHub des del 13/08/2021.
-    - __Token d'accés personal__ (_Personal Access Token_ o PAT): una clau d'accés que GitHub
-        permet crear per a autenticar-se en el servidor.
-    - __Extensions de l'IDE__: alguns entorns de desenvolupament integrats (IDE) inclouen
-        extensions que gestionen directament l'autenticació amb GitHub.
+- __Amb :simple-github: GitHub CLI__: l'ordre `gh auth login` crea i registra les credencials per tu.
+- __Manualment__: crees la clau SSH o el token i el configures pas a pas.
 
-- __Protocol SSH__: cal configurar una clau SSH en el sistema local i afegir-la al teu compte de GitHub.
+!!! recommend "Utilitza __:simple-github: GitHub CLI__: amb una sola ordre, `gh auth login` configura l'accés tant per HTTPS com per SSH."
 
-A més, la ferramenta [:simple-github: GitHub CLI][github-cli] (`gh`) permet configurar l'autenticació
-de manera interactiva amb qualsevol dels dos protocols, sense haver de crear manualment el token
-ni la clau SSH. Vegeu [Autenticació amb GitHub CLI](#autenticacio-amb-github-cli).
+!!! important "L'autenticació s'ha de configurar en cada dispositiu on vulgues treballar."
+
+
+## Autenticació amb :simple-github: GitHub CLI
+[:simple-github: GitHub CLI][github-cli] (`gh`) és una ferramenta de línia d'ordres per a
+interactuar amb GitHub des de la terminal. A més d'autenticar-te, permet gestionar repositoris,
+incidències (_issues_) i sol·licituds d'incorporació de canvis (_pull requests_).
+
+[github-cli]: https://cli.github.com/
+
+### Instal·lació
+GitHub CLI no s'inclou en la instal·lació de Git, per tant, cal instal·lar-lo a banda.
+
+=== ":material-microsoft-windows: Windows"
+    ```bash
+    winget install --id GitHub.cli
+    ```
+
+=== ":material-linux: Ubuntu i Debian"
+    ```bash
+    sudo apt install gh
+    ```
+
+=== ":material-apple: macOS"
+    ```bash
+    brew install gh
+    ```
+
+!!! docs "Documentació oficial: [:lucide-external-link: Instal·lació](https://github.com/cli/cli#installation) – :simple-github: GitHub CLI"
+
+### Inici de sessió (`gh auth login`)
+L'ordre `gh auth login` configura l'autenticació de manera interactiva: fa unes quantes preguntes
+i demana que autoritzes l'accés des del navegador.
+
+```bash
+gh auth login [-p | --git-protocol <protocol>]
+```
+
+- `[-p | --git-protocol <protocol>]`: (opcional) protocol per a les operacions de Git, `https` o `ssh`.
+    Si no s'indica, l'ordre el pregunta.
+
+La resposta a la pregunta del protocol determina quines URL has d'utilitzar:
+
+=== "HTTPS"
+    És l'opció més senzilla, perquè no necessita claus. Respon que sí a la pregunta
+    `Authenticate Git with your GitHub credentials?`, perquè Git utilitze la mateixa sessió.
+
+    ```shellconsole
+    jpuigcerver@fp:~ $ gh auth login
+    ? What account do you want to log into? GitHub.com
+    ? What is your preferred protocol for Git operations on this host? HTTPS
+    ? Authenticate Git with your GitHub credentials? Yes
+    ? How would you like to authenticate GitHub CLI? Login with a web browser
+
+    ! First copy your one-time code: ABCD-EFGH
+    Press Enter to open github.com in your browser...
+
+    ✓ Authentication complete. You are now logged in as joapuiib
+    ```
+
+=== "SSH"
+    L'ordre s'encarrega de crear la clau SSH, si no en tens cap, i d'afegir-la al teu compte.
+
+    ```shellconsole
+    jpuigcerver@fp:~ $ gh auth login
+    ? What account do you want to log into? GitHub.com
+    ? What is your preferred protocol for Git operations on this host? SSH
+    ? Generate a new SSH key to add to your GitHub account? Yes
+    ? Enter a passphrase for your new SSH key (Optional):
+    ? Title for your SSH key: GitHub CLI
+    ? How would you like to authenticate GitHub CLI? Login with a web browser
+
+    ! First copy your one-time code: ABCD-EFGH
+    Press Enter to open github.com in your browser...
+
+    ✓ Authentication complete. You are now logged in as joapuiib
+    ```
+
+!!! docs "Documentació oficial: [:lucide-external-link: `gh auth login`](https://cli.github.com/manual/gh_auth_login) – :simple-github: GitHub CLI"
+
+### Comprovació de la sessió (`gh auth status`)
+Per a saber amb quin compte i protocol has iniciat la sessió, s'utilitza `gh auth status`.
+
+```shellconsole
+jpuigcerver@fp:~ $ gh auth status
+github.com
+  ✓ Logged in to github.com account joapuiib (keyring)
+  - Active account: true
+  - Git operations protocol: https
+```
+
+!!! docs "Documentació oficial: [:lucide-external-link: `gh auth status`](https://cli.github.com/manual/gh_auth_status) – :simple-github: GitHub CLI"
+
+### Tancament de la sessió (`gh auth logout`)
+La sessió es manté oberta fins que la tanques amb l'ordre següent:
+
+```bash
+gh auth logout
+```
+
+!!! docs "Documentació oficial: [:lucide-external-link: `gh auth logout`](https://cli.github.com/manual/gh_auth_logout) – :simple-github: GitHub CLI"
+
+
+## Configuració manual
+Si no pots o no vols instal·lar GitHub CLI, les credencials es poden configurar a mà.
+
+
+### Autenticació amb claus SSH
+Per a autenticar-se en el servidor de GitHub amb el protocol SSH, cal generar una clau SSH
+en el sistema local i afegir-la al teu compte de GitHub. Una __clau SSH__ és un parell de claus:
+la __clau privada__ es queda en el teu dispositiu i la __clau pública__ es comparteix amb GitHub.
+
+!!! docs "Documentació oficial: [:lucide-external-link: Connecting to GitHub with SSH](https://docs.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh) – :simple-github: GitHub"
+
+#### Generació de la clau SSH
+La clau SSH es pot generar des d'una interfície gràfica o des de la terminal:
+
+=== "Interfície gràfica"
+    1. Obri el programa [__Git GUI__](https://git-scm.com/downloads/guis).
+
+        > En :material-microsoft-windows: Windows, el programa s'inclou en la instal·lació de Git.
+
+    2. Obri el diàleg __Help > Show SSH Key__.
+
+        ![Menú de diàleg SSH de Git GUI](img/git_gui_help.png)
+        /// shadow-figure-caption | #figure-git-gui-help : Menú de diàleg SSH de Git GUI.
+
+    3. Fes clic en __Generate Key__.
+
+        > Opcionalment, indica una contrasenya (_passphrase_) per a protegir la clau,
+        > o deixa el camp buit per no protegir-la.
+
+    4. Fes clic en __Copy to Clipboard__ per a copiar la clau pública al porta-retalls.
+
+        ![Clau SSH generada amb Git GUI](img/git_gui_key_generated.png)
+        /// shadow-figure-caption | #figure-git-gui-key : Clau SSH generada amb Git GUI.
+
+
+=== "Terminal"
+    1. __Crea una clau SSH__ en el sistema local amb l'ordre __`ssh-keygen`__.
+
+        ```shellconsole
+        jpuigcerver@fp:~ $ ssh-keygen -t ed25519 -C "correu@example.com"
+        Generating public/private ed25519 key pair.
+        Enter file in which to save the key (/home/jpuigcerver/.ssh/id_ed25519):
+        Enter passphrase (empty for no passphrase):
+        Enter same passphrase again:
+        Your identification has been saved in /home/jpuigcerver/.ssh/id_ed25519
+        ```
+
+        - `-t ed25519`: indica el tipus de clau.
+        - `-C <comentari>`: (opcional) text per a identificar la clau, normalment el teu correu.
+
+        L'ordre demana la ruta on guardar la clau (per defecte, `/home/<usuari>/.ssh/id_ed25519`)
+        i una contrasenya per a protegir-la. Si no vols protegir-la, deixa el camp buit.
+
+    2. Copia el contingut de la __clau pública__ (`id_ed25519.pub`) al porta-retalls.
+
+        ```shellconsole
+        jpuigcerver@fp:~ $ cat ~/.ssh/id_ed25519.pub
+        ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIExempleDeClauPublicaNoValida000000000 correu@example.com
+        ```
+
+        > Copia sempre la clau __pública__ (`.pub`). La clau privada no s'ha de compartir mai.
+
+
+#### Configuració de la clau SSH
+Després, cal afegir la clau pública al teu compte de :simple-github: GitHub seguint aquests passos:
+
+1. Inicia la sessió a [:simple-github: GitHub][github].
+2. Fes clic en la teua foto de perfil i selecciona __:octicons-gear-16: Settings__.
+3. En la barra lateral esquerra, fes clic en [:octicons-key-16: __SSH and GPG keys__](https://github.com/settings/keys).
+4. Fes clic en __New SSH key__.
+5. Indica un títol per a la clau SSH i enganxa el contingut de la clau pública en el camp __Key__.
+
+#### Comprovació de l'autenticació
+Per a comprovar que la clau SSH s'ha configurat correctament, executa l'ordre següent en la terminal:
+
+```bash
+ssh -T git@github.com
+```
+
+Si la clau SSH està ben configurada, la terminal mostra un missatge amb el teu nom d'usuari de GitHub.
+
+```shellconsole
+jpuigcerver@fp:~ $ ssh -T git@github.com
+Hi joapuiib! You've successfully authenticated, but GitHub does not provide shell access.
+```
 
 
 ### Token d'accés personal (PAT)
@@ -117,6 +297,8 @@ El token d'accés personal es pot utilitzar de dues maneres:
 
     > Per seguretat, el camp de la contrasenya no mostra res mentre l'escrius.
 
+!!! warning "Si escrius el token en la URL, queda guardat en l'historial de la terminal i en el fitxer `.git/config`."
+
 !!! tip "Per no haver d'introduir el PAT cada vegada, es pot configurar Git perquè el recorde automàticament."
     ```bash
     git config --global credential.helper store
@@ -130,123 +312,6 @@ El token d'accés personal es pot utilitzar de dues maneres:
         – Documentació oficial de :simple-github: GitHub
     - [:lucide-external-link: Message "Support for password authentication was removed."](https://stackoverflow.com/questions/68775869/message-support-for-password-authentication-was-removed)
         – :simple-stackoverflow: StackOverflow
-
-
-### Autenticació amb claus SSH
-Per a autenticar-se en el servidor de GitHub amb el protocol SSH, cal generar una clau SSH
-en el sistema local i afegir-la al teu compte de GitHub. Una __clau SSH__ és un parell de claus:
-la __clau privada__ es queda en el teu dispositiu i la __clau pública__ es comparteix amb GitHub.
-
-!!! important "Aquesta configuració s'ha de repetir en cada dispositiu on vulgues utilitzar aquest mètode d'autenticació."
-
-!!! docs "Documentació oficial: [:lucide-external-link: Connecting to GitHub with SSH](https://docs.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh) – :simple-github: GitHub"
-
-#### Generació de la clau SSH
-La clau SSH es pot generar des d'una interfície gràfica o des de la terminal:
-
-=== "Interfície gràfica"
-    1. Obri el programa [__Git GUI__](https://git-scm.com/downloads/guis).
-
-        > En :material-microsoft-windows: Windows, el programa s'inclou en la instal·lació de Git.
-
-    2. Obri el diàleg __Help > Show SSH Key__.
-
-        ![Menú de diàleg SSH de Git GUI](img/git_gui_help.png)
-        /// shadow-figure-caption | #figure-git-gui-help : Menú de diàleg SSH de Git GUI.
-
-    3. Fes clic en __Generate Key__.
-
-        > Opcionalment, indica una contrasenya (_passphrase_) per a protegir la clau,
-        > o deixa el camp buit per no protegir-la.
-
-    4. Fes clic en __Copy to Clipboard__ per a copiar la clau pública al porta-retalls.
-
-        ![Clau SSH generada amb Git GUI](img/git_gui_key_generated.png)
-        /// shadow-figure-caption | #figure-git-gui-key : Clau SSH generada amb Git GUI.
-
-
-=== "Terminal"
-    1. __Crea una clau SSH__ en el sistema local amb l'ordre __`ssh-keygen`__.
-
-        ```shellconsole
-        jpuigcerver@fp:~ $ ssh-keygen -t rsa -b 4096
-        Generating public/private rsa key pair.
-        Enter file in which to save the key (/home/jpuigcerver/.ssh/id_rsa):
-        Enter passphrase (empty for no passphrase):
-        Enter same passphrase again:
-        Your identification has been saved in /home/jpuigcerver/.ssh/id_rsa
-        ```
-
-        - `-t rsa`: indica que la clau és de tipus RSA.
-        - `-b 4096`: indica la longitud de la clau en bits.
-
-        L'ordre demana la ruta on guardar la clau (per defecte, `/home/<usuari>/.ssh/id_rsa`)
-        i una contrasenya per a protegir-la. Si no vols protegir-la, deixa el camp buit.
-
-    2. Copia el contingut de la __clau pública__ (`id_rsa.pub`) al porta-retalls.
-
-        ```shellconsole
-        jpuigcerver@fp:~ $ cat ~/.ssh/id_rsa.pub
-        ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQC7GqFnEFQZK4+l3zvXF07hN/cMk5ZtJmMkHWAJyTYQ+pDwMXp9eQs
-        +VASLlz9z+0Q3vnnXN4vBO/+2u29fKJ4YlrecDYtCDpEhMXCkaCv9/ggkru09j2rELFuAqER55lgEtRKTfLKAVFa3Ws
-        2VV7zlTSAH2y8nVddzlJRE9Y1BAfH0+1hjpCe+vgGObBLyIGGsXwlmm3mwI7NKHuKCIVskIEX3F0jw668dBex+6VUtG
-        ...
-        ```
-
-        > Copia sempre la clau __pública__ (`.pub`). La clau privada no s'ha de compartir mai.
-
-
-#### Configuració de la clau SSH
-Després, cal afegir la clau pública al teu compte de :simple-github: GitHub seguint aquests passos:
-
-1. Inicia la sessió a [:simple-github: GitHub][github].
-2. Fes clic en la teua foto de perfil i selecciona __:octicons-gear-16: Settings__.
-3. En la barra lateral esquerra, fes clic en [:octicons-key-16: __SSH and GPG keys__](https://github.com/settings/keys).
-4. Fes clic en __New SSH key__.
-5. Indica un títol per a la clau SSH i enganxa el contingut de la clau pública en el camp __Key__.
-
-#### Comprovació de l'autenticació
-Per a comprovar que la clau SSH s'ha configurat correctament, executa l'ordre següent en la terminal:
-
-```bash
-ssh -T git@github.com
-```
-
-Si la clau SSH està ben configurada, la terminal mostra un missatge amb el teu nom d'usuari de GitHub.
-
-```shellconsole
-jpuigcerver@fp:~ $ ssh -T git@github.com
-Hi joapuiib! You've successfully authenticated, but GitHub does not provide shell access.
-```
-
-
-### Autenticació amb :simple-github: GitHub CLI
-[:simple-github: GitHub CLI][github-cli] és una ferramenta de línia d'ordres per a interactuar amb GitHub
-des de la terminal. Permet gestionar repositoris, incidències (_issues_), sol·licituds d'incorporació
-de canvis (_pull requests_) i altres funcionalitats de GitHub.
-
-[github-cli]: https://cli.github.com/
-
-Una de les funcionalitats que ofereix és autenticar-se en el servidor de GitHub d'una manera senzilla.
-Per fer-ho, s'utilitza l'ordre `gh auth login`, que guia de manera interactiva
-en la configuració de l'autenticació.
-
-```shellconsole
-jpuigcerver@fp:~ $ gh auth login
-? What account do you want to log into? GitHub.com
-? What is your preferred protocol for Git operations on this host? HTTPS
-? Authenticate Git with your GitHub credentials? Yes
-? How would you like to authenticate GitHub CLI? Login with a web browser
-
-! First copy your one-time code: ABCD-EFGH
-Press Enter to open github.com in your browser...
-
-✓ Authentication complete. You are now logged in as joapuiib
-```
-
-!!! docs "Documentació oficial de :simple-github: GitHub CLI"
-    - [:lucide-external-link: Instal·lació](https://github.com/cli/cli#installation)
-    - [:lucide-external-link: `gh auth login`](https://cli.github.com/manual/gh_auth_login)
 
 
 ## Bibliografia

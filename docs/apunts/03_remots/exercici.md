@@ -8,6 +8,7 @@ alias: remots-exercici
 ## Objectius
 Aquest exercici permet practicar el treball amb repositoris remots. En acabar, has de saber:
 
+- Configurar l'autenticació amb GitHub.
 - Crear un repositori remot a [:simple-github: GitHub](https://github.com).
 - Configurar un repositori remot.
 - Associar una branca local a una branca remota.
@@ -63,21 +64,59 @@ Escriu les ordres en la terminal del navegador. Cada pas es marca automàticamen
 !!! warning "El simulador no substitueix un entorn de treball real. Et pot servir per fer l'exercici, però aprendràs més si el fas en el teu ordinador, amb Git i les teues ferramentes habituals."
 ///
 
-### Creació del repositori remot
+### Autenticació a GitHub
+Abans de publicar canvis, cal que GitHub puga comprovar la teua identitat.
+
 1. Crea un compte a [:simple-github: GitHub](https://github.com), si encara no en tens.
-2. Crea un repositori remot anomenat `bloc3_exercici` completament __buit__,
+1. Configura l'autenticació amb __un__ dels mètodes següents
+    (vegeu [[auth|Mètodes d'autenticació a GitHub]]):
+
+    === "GitHub CLI amb HTTPS"
+        Inicia la sessió, tria el protocol __HTTPS__ i accepta que Git utilitze les teues credencials.
+
+        ```bash
+        gh auth login
+        ```
+
+    === "GitHub CLI amb SSH"
+        Inicia la sessió i tria el protocol __SSH__. L'ordre pot crear la clau i afegir-la al teu compte.
+
+        ```bash
+        gh auth login
+        ```
+
+    === "Clau SSH manual"
+        Genera la clau i afig la part __pública__ al teu compte de GitHub.
+
+        ```bash
+        ssh-keygen -t ed25519 -C "correu@example.com"
+        ```
+
+        En el simulador no hi ha pàgina web: inicia la sessió amb `gh auth login` i registra
+        la clau amb `gh ssh-key add ~/.ssh/id_ed25519.pub`.
+
+    ///> check | file('../.config/gh/hosts.yml') && contains('../.gitconfig', 'gh auth git-credential') || github.contains('../../alumne.keys', content('../.ssh/id_ed25519.pub').trim() || '?') || github.contains('../../alumne.keys', content('../.ssh/id_rsa.pub').trim() || '?')
+
+1. Comprova l'autenticació amb `gh auth status`, si utilitzes HTTPS,
+    o amb `ssh -T git@github.com`, si utilitzes SSH.
+
+!!! important "Utilitza en tot l'exercici les URL del protocol que has configurat."
+    - __HTTPS__: `https://github.com/<usuari>/bloc3_exercici.git`
+    - __SSH__: `git@github.com:<usuari>/bloc3_exercici.git`
+
+
+### Creació del repositori remot
+1. Crea un repositori remot anomenat `bloc3_exercici` completament __buit__,
     sense cap fitxer (`README.md`, `LICENSE`, `.gitignore`, etc.).
 
     ///> check | github.repo()
 
-!!! warning "Si decideixes treballar amb el simulador, no treballaràs com [[auth|configurar l'autenticació real del teu dispositiu amb GitHub]]"
-    __Aquest apartat és imprescindible per poder treballar amb els teus repositoris en un entorn real.__
-
-    El simulador també simula GitHub, per tant:
-
-    - No és necessari crear un compte de GitHub.
-    - Pots crear el repositori remot amb `gh repo create bloc3_exercici --public`. La seua URL és
-        `https://github.com/alumne/bloc3_exercici.git`.
+!!! info "El simulador també simula GitHub"
+    - No és necessari crear un compte de GitHub. El teu usuari és `alumne`.
+    - Les claus SSH i l'inici de sessió són simulats: configura també
+        [[auth|l'autenticació real del teu dispositiu]].
+    - Pots crear el repositori remot amb `gh repo create bloc3_exercici --public`.
+        Aquesta ordre requereix haver iniciat la sessió amb `gh auth login`.
     - Pots consultar els fitxers i les branques del repositori remot amb `gh repo view bloc3_exercici`.
 
 ### Creació del repositori local
@@ -110,7 +149,7 @@ Escriu les ordres en la terminal del navegador. Cada pas es marca automàticamen
 1. Configura el repositori local per a afegir com a `origin` el repositori remot creat anteriorment.
 
     ///> check | remoteIs('origin', 'alumne/bloc3_exercici')
-    ///# error | !!remoteUrl('origin') && !remoteIs('origin', 'alumne/bloc3_exercici') # El remot `origin` apunta a una altra URL. Corregeix-la amb `git remote set-url origin https://github.com/alumne/bloc3_exercici.git`.
+    ///# error | !!remoteUrl('origin') && !remoteIs('origin', 'alumne/bloc3_exercici') # El remot `origin` apunta a una altra URL. Corregeix-la amb `git remote set-url origin <url>`.
 
 1. Publica la branca `main` al repositori remot, associant-la a la branca `origin/main`
     del repositori remot.

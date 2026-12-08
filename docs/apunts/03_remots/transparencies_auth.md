@@ -47,41 +47,11 @@ alias: auth-slides
 
 ## Mètodes d'autenticació a GitHub
 
+- :simple-github: __GitHub CLI__ (recomanat), amb HTTPS o SSH
+- Manualment:
+    - (_SSH_) Clau SSH
+    - (_HTTPS_) Personal Access Token (PAT)
 - ~~Nom d'usuari i contrasenya (2021)~~
-- (_HTTPS_) Personal Access Token (PAT)
-- (_SSH_) Clau SSH
-- :simple-github: GitHub CLI
-
----
-
-## Token d'accés personal (PAT)
-
-Es genera des de Settings > Developer settings > Personal access tokens
-
-- Classic
-- Fine-grained
-
-```bash
-git config --global credential.helper store
-```
-
----
-
-## Clau SSH
-
-1. Generar la clau SSH localment
-
-    ```bash
-    ssh-keygen -t rsa -b 4096
-    ```
-
-2. Afegir la clau a GitHub
-
-3. Comprovar l'autenticació
-
-    ```bash
-    ssh -T git@github.com
-    ```
 
 ---
 
@@ -102,4 +72,44 @@ jpuigcerver@fp:~ $ gh auth login
 Press Enter to open github.com in your browser... 
 
 ✓ Authentication complete. You are now logged in as joapuiib
+```
+
+---
+
+## Gestió de la sessió
+
+```bash
+gh auth status   # Compte i protocol actius
+gh auth logout   # Imprescindible en ordinadors compartits
+```
+
+---
+
+## Clau SSH
+
+1. Generar la clau SSH localment
+
+    ```bash
+    ssh-keygen -t ed25519 -C "correu@example.com"
+    ```
+
+2. Afegir la clau a GitHub
+
+3. Comprovar l'autenticació
+
+    ```bash
+    ssh -T git@github.com
+    ```
+
+---
+
+## Token d'accés personal (PAT)
+
+Es genera des de Settings > Developer settings > Personal access tokens
+
+- Classic
+- Fine-grained
+
+```bash
+git config --global credential.helper store
 ```
