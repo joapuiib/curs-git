@@ -1,3 +1,3 @@
-mkdocs-material-joapuiib~=4.8
+mkdocs-material-joapuiib~=4.9
 mkdocs-materialx[imaging]
 mkdocs-git-committers-plugin-2~=2.5
