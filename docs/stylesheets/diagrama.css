@@ -156,8 +156,14 @@ figure:has(> .dgp) { width: 100%; }
 .dgp-svg text { font-family: var(--sans); }
 .dgp-svg .punta { fill: var(--dg-muted); }
 .dgp-svg .stem { fill: none; stroke: var(--dg-line); stroke-width: 1.6; }
+.dgp-svg .fletxa { fill: none; stroke: var(--dg-muted); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.dgp-a .fant .tg { fill: none; stroke-width: 1.5; stroke-dasharray: 4 3; }
+.dgp-a .fant .t-h { stroke: var(--c-head); } .dgp-a .fant .t-m { stroke: var(--c-main-t); } .dgp-a .fant .t-p { stroke: var(--c-feat-t); }
+.dgp-a .fant .tg.t-h + .tt { fill: var(--c-head); } .dgp-a .fant .tg.t-m + .tt { fill: var(--c-main-t); } .dgp-a .fant .tg.t-p + .tt { fill: var(--c-feat-t); }
+.dgp-a .fant .stem { stroke-dasharray: 3 3; opacity: .55; }
+.dgp-a .fant .tg, .dgp-a .fant .tt { opacity: .5; }
 .dgp-svg .n1 { font-size: 13.5px; font-weight: 700; }
-.dgp-svg .n1-2 { fill: var(--dg-f2); } .dgp-svg .n1-3 { fill: var(--dg-f3); } .dgp-svg .n1-4 { fill: var(--dg-f4); } .dgp-svg .n1-5 { fill: var(--dg-f5); }
+.dgp-svg .n1-1 { fill: var(--dg-f2); } .dgp-svg .n1-2 { fill: var(--dg-f2); } .dgp-svg .n1-3 { fill: var(--dg-f3); } .dgp-svg .n1-4 { fill: var(--dg-f4); } .dgp-svg .n1-5 { fill: var(--dg-f5); }
 .dgp-svg .n2 { font-size: 12px; fill: var(--dg-muted); }
 .dgp-a .edge { fill: none; stroke-width: 4.5; stroke-linecap: round; }
 .dgp-a .e-m { stroke: var(--c-main); } .dgp-a .e-p { stroke: var(--c-feat); }
@@ -212,7 +218,7 @@ html.print-pdf .dgp-diapo .dgp-svg * { transition: none !important; }
 .dgp-nav button:disabled { opacity: .35; cursor: default; }
 .dgp-nav button:focus-visible { outline: 2px solid var(--c, var(--md-primary-fg-color)); outline-offset: 1px; }
 .dgp-nav button.activa, .dgp-nav button.activa:hover { background-color: var(--md-primary-fg-color); color: #fff; }
-.dgp-svg .n1-2, .dgp-svg .n1-3, .dgp-svg .n1-4, .dgp-svg .n1-5 { fill: var(--c-note, #3f9170); }
+.dgp-svg .n1-1, .dgp-svg .n1-2, .dgp-svg .n1-3, .dgp-svg .n1-4, .dgp-svg .n1-5 { fill: var(--c-note, #3f9170); }
 .dgp[data-pas="5"] [data-per="5"] { visibility: visible; }
 .dgp[data-pas="5"] .dgp-panell { --c: var(--dg-f5); }
 .dgp-nav svg { display: block; }

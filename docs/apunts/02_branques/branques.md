@@ -172,7 +172,7 @@ git switch <nom_branca>
 1. __Es creen les branques.__
     `git branch` crea tres punters nous (`menjar`, `beguda` i `neteja`) que apunten al mateix _commit_.
 2. __Canvi a la branca menjar.__
-    `HEAD` apunta ara a `menjar`: els _commits_ nous s'afegiran a aquesta branca.
+    `git checkout menjar` fa que `HEAD` apunte ara a `menjar`: els _commits_ nous s'afegiran a aquesta branca.
 ///
 
 --8<-- "docs/apunts/02_branques/img/escena_sw_1.html"
@@ -218,17 +218,17 @@ Quan es fa un _commit_ en una branca, el punter de la branca actual avança al n
 /// html | div.dgp-llista[data-diagrama=escena-cc-5 data-base="0"]
 
 1. __Canvi a la branca menjar.__
-    `HEAD` apunta ara a `menjar`: els _commits_ nous s'afegiran a aquesta branca.
+    `git checkout menjar` fa que `HEAD` apunte ara a `menjar`: els _commits_ nous s'afegiran a aquesta branca.
 2. __Un commit nou a menjar.__
-    La branca `menjar` avança fins al _commit_ nou. Les altres branques continuen on estaven.
+    Amb `git commit`, la branca `menjar` avança fins al _commit_ nou. Les altres branques continuen on estaven.
 3. __Canvi a la branca beguda.__
-    `HEAD` apunta ara a `beguda`. La branca `menjar` conserva el seu _commit_.
+    `git checkout beguda` fa que `HEAD` apunte ara a `beguda`. La branca `menjar` conserva el seu _commit_.
 4. __Un commit nou a beguda.__
-    La branca `beguda` avança fins al _commit_ nou, independent de `menjar`.
+    Amb `git commit`, la branca `beguda` avança fins al _commit_ nou, independent de `menjar`.
 5. __Canvi a la branca neteja.__
-    `HEAD` apunta ara a `neteja`. Les branques `menjar` i `beguda` no canvien.
+    `git checkout neteja` fa que `HEAD` apunte ara a `neteja`. Les branques `menjar` i `beguda` no canvien.
 6. __Un commit nou a neteja.__
-    La branca `neteja` avança fins al seu propi _commit_.
+    Amb `git commit`, la branca `neteja` avança fins al seu propi _commit_.
 ///
 
 --8<-- "docs/apunts/02_branques/img/escena_cc_5.html"
@@ -290,7 +290,7 @@ git branch -D <nom_branca>
 /// html | div.dgp-llista[data-diagrama=escena-del-1 data-base="0"]
 
 1. __Canvi a la branca main.__
-    `HEAD` torna a `main`: no es pot eliminar la branca en la qual s'està.
+    `git checkout main` fa que `HEAD` torne a `main`: no es pot eliminar la branca en la qual s'està.
 2. __S'elimina la branca neteja.__
     `git branch -D neteja` esborra el punter. El _commit_ queda __orfe__: cap branca hi apunta.
 ///
@@ -606,8 +606,9 @@ Es pot seleccionar cada pas de la llista per a veure'l al diagrama:
     La branca `paella` passa a apuntar a l'últim _commit_ aplicat i `HEAD` torna a apuntar
     a la branca. Els _commits_ originals queden __orfes__: la història de `paella` ha canviat.
 5. __S'integra la branca en `main`.__
-    Des de `main`, `git merge paella` fa una __fusió directa__ (_fast-forward_):
-    `main` avança fins al _commit_ de `paella` i la història queda __lineal__.
+    Amb `git checkout main` i `git merge --ff-only paella`, la branca pot ser
+    __fusionada directament__ (_fast-forward_): `main` avança fins al _commit_ de `paella`
+    i la història queda __lineal__.
 ///
 
 --8<-- "docs/apunts/02_branques/img/rebase.html"

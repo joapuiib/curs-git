@@ -38,8 +38,8 @@ STEPS = [
      "La branca `paella` passa a apuntar a l'últim _commit_ aplicat i `HEAD` torna a apuntar a la "
      "branca. Els _commits_ originals queden __orfes__: la història de `paella` ha canviat."),
     ("5", "Fusionar", "S'integra la branca en main",
-     "Des de `main`, `git merge paella` fa una __fusió directa__ (_fast-forward_): `main` avança "
-     "fins al _commit_ de `paella` i la història queda __lineal__."),
+     "Amb `git checkout main` i `git merge --ff-only paella`, la branca pot ser __fusionada directament__ "
+     "(_fast-forward_): `main` avança fins al _commit_ de `paella` i la història queda __lineal__."),
 ]
 INICI = ("Abans del canvi de base",
          "Les branques `main` i `paella` han divergit a partir de l'avantpassat comú. "
@@ -76,19 +76,37 @@ class Style:
         return 60
 
     NOTES = {
+        "1": ("git rebase main paella", "Es mou paella sobre main"),
         "2": ("HEAD apunta ara a main", "El canvi de base està en curs"),
         "3": ("S'ha copiat el commit sobre main", "Mateix contingut, hash nou: 9e07b3d"),
         "4": ("paella apunta al commit nou", "La història de «paella» ha canviat"),
-        "5": ("main avança fins a paella", "Fusió directa: història lineal"),
+        "5": ("git checkout main", "git merge --ff-only paella", "La branca pot ser fusionada directament"),
     }
 
     def final_note(self):
+        """Nota de cada pas: les ordres o el títol en verd i l'última línia, la explicació, en gris."""
         o = []
-        for n, (l1, l2) in self.NOTES.items():
-            l1, l2 = amb_codi(l1), amb_codi(l2)
-            o.append(f'<g class="el pas{n} nt"><text class="n1 n1-{n}" x="{X["new"]}" y="198">{l1}</text>'
-                     f'<text class="n2" x="{X["new"]}" y="217">{l2}</text></g>')
+        for n, linies in self.NOTES.items():
+            # una línia que és una ordre sencera va tota en monoespaiada
+            linies = [f'<tspan class="codi">{escape(l)}</tspan>' if l.startswith("git ") else amb_codi(l) for l in linies]
+            y = 262 if n == "4" else 198      # en el pas 4 les etiquetes atenuades ocupen el lloc de la nota
+            text = "".join(f'<text class="{"n2" if k == len(linies) - 1 else f"n1 n1-{n}"}" x="{X["new"]}" y="{y + 19 * k}">{l}</text>'
+                           for k, l in enumerate(linies))
+            o.append(f'<g class="el pas{n} nt">{text}</g>')
         return "".join(o)
+
+    def fantasmes(self):
+        """Pas 4: HEAD i paella com eren abans (vora discontínua i pals clars) i una fletxa fins a on són ara."""
+        x, w = X["orig"], self.tagw
+        hw_, pw = w("HEAD"), w("paella")
+        vell = (f'<g class="fant">{self.tag(x, HEADY2, "HEAD", "h")}{self.tag(x, TAGY2, "paella", "p")}'
+                f'{self.stem(x, HEADY2 + 13, TAGY2 - 13)}{self.stem(x, TAGY2 + 13, ORIG_Y - self.hh - 2)}</g>')
+        x1, y1 = x + max(hw_, pw) / 2 + 6, (HEADY2 + TAGY2) / 2
+        x2, y2 = X["new"] - max(hw_, pw) / 2 - 8, (HEADY1 + TAGY) / 2
+        xv, r = x2 - 24, 12                # tram vertical just abans de les etiquetes noves, amb els angles arrodonits
+        fl = (f'<path class="fletxa" d="M{x1:.1f},{y1:.1f} H{xv - r:.1f} Q{xv:.1f},{y1:.1f} {xv:.1f},{y1 - r:.1f} '
+              f'V{y2 + r:.1f} Q{xv:.1f},{y2:.1f} {xv + r:.1f},{y2:.1f} H{x2:.1f} {punta(x2, y2, 1, 0)}"/>')
+        return f'<g class="el pas4">{vell}{fl}</g>'
 
     def hstem(self, k):
         x = X[k]
@@ -167,6 +185,7 @@ class Style:
         o.append(f'<g class="el head-e">{self.stem(x["new"] + 6 + self.tagw("main") / 2, HEADY1 + 13, TAGY - 13)}</g>')
         o.append(f'<g class="el paella-d">{self.stem(x["new"], TAGY + 13, MAIN_Y - self.hh - 2)}</g>')
         o.append(f'<g class="head-t">{self.tag(x["orig"], HEADY2, "HEAD", "h")}</g>')
+        o.append(self.fantasmes())
         o.append(self.final_note())
         o.append("</g></svg>")
         return "".join(o)
@@ -174,6 +193,15 @@ class Style:
     def to_apply(self):
         return (f'<text class="nota" x="{X["orig"]+self.hw+16}" y="{ORIG_Y+5}" style="text-anchor:start">'
                 f'Commit a aplicar</text>')
+
+
+def punta(x, y, dx, dy):
+    """Punta de fletxa (dos traços) que acaba en (x, y) i apunta en la direcció (dx, dy)."""
+    n = (dx * dx + dy * dy) ** .5
+    dx, dy = dx / n, dy / n
+    a, b = 6.5, 4.2
+    return (f"M{x - a*dx - b*dy:.1f},{y - a*dy + b*dx:.1f} L{x:.1f},{y:.1f} "
+            f"L{x - a*dx + b*dy:.1f},{y - a*dy - b*dx:.1f}")
 
 
 def hh_pad(s):
@@ -289,8 +317,14 @@ COMMON = """
 .dg-svg text { font-family: var(--sans); }
 .dg-svg .punta { fill: var(--dg-muted); }
 .dg-svg .stem { fill: none; stroke: var(--dg-line); stroke-width: 1.6; }
+.dg-svg .fletxa { fill: none; stroke: var(--dg-muted); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.dg-a .fant .tg { fill: none; stroke-width: 1.5; stroke-dasharray: 4 3; }
+.dg-a .fant .t-h { stroke: var(--c-head); } .dg-a .fant .t-m { stroke: var(--c-main-t); } .dg-a .fant .t-p { stroke: var(--c-feat-t); }
+.dg-a .fant .tg.t-h + .tt { fill: var(--c-head); } .dg-a .fant .tg.t-m + .tt { fill: var(--c-main-t); } .dg-a .fant .tg.t-p + .tt { fill: var(--c-feat-t); }
+.dg-a .fant .stem { stroke-dasharray: 3 3; opacity: .55; }
+.dg-a .fant .tg, .dg-a .fant .tt { opacity: .5; }
 .dg-svg .n1 { font-size: 13.5px; font-weight: 700; }
-.dg-svg .n1-2 { fill: var(--dg-f2); } .dg-svg .n1-3 { fill: var(--dg-f3); } .dg-svg .n1-4 { fill: var(--dg-f4); } .dg-svg .n1-5 { fill: var(--dg-f5); }
+.dg-svg .n1-1 { fill: var(--dg-f2); } .dg-svg .n1-2 { fill: var(--dg-f2); } .dg-svg .n1-3 { fill: var(--dg-f3); } .dg-svg .n1-4 { fill: var(--dg-f4); } .dg-svg .n1-5 { fill: var(--dg-f5); }
 .dg-svg .n2 { font-size: 12px; fill: var(--dg-muted); }
 .dg-a .edge { fill: none; stroke-width: 4.5; stroke-linecap: round; }
 .dg-a .e-m { stroke: var(--c-main); } .dg-a .e-p { stroke: var(--c-feat); }
@@ -345,7 +379,7 @@ html.print-pdf .dg-diapo .dg-svg * { transition: none !important; }
 .dg-nav button:disabled { opacity: .35; cursor: default; }
 .dg-nav button:focus-visible { outline: 2px solid var(--c, var(--md-primary-fg-color)); outline-offset: 1px; }
 .dg-nav button.activa, .dg-nav button.activa:hover { background-color: var(--md-primary-fg-color); color: #fff; }
-.dg-svg .n1-2, .dg-svg .n1-3, .dg-svg .n1-4, .dg-svg .n1-5 { fill: var(--c-note, #3f9170); }
+.dg-svg .n1-1, .dg-svg .n1-2, .dg-svg .n1-3, .dg-svg .n1-4, .dg-svg .n1-5 { fill: var(--c-note, #3f9170); }
 .dg[data-pas="5"] [data-per="5"] { visibility: visible; }
 .dg[data-pas="5"] .dg-panell { --c: var(--dg-f5); }
 .dg-nav svg { display: block; }

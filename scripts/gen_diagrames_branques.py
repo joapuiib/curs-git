@@ -69,6 +69,38 @@ def edge_merge(src, dst, lane):
     return f'<path class="edge e-{lane}" pathLength="100" d="{d}"/>'
 
 
+def punta(x, y, dx, dy):
+    """Punta de fletxa (dos traços) que acaba en (x, y) i apunta en la direcció (dx, dy)."""
+    n = (dx * dx + dy * dy) ** .5
+    dx, dy = dx / n, dy / n
+    a, b = 6.5, 4.2
+    return (f"M{x - a*dx - b*dy:.1f},{y - a*dy + b*dx:.1f} L{x:.1f},{y:.1f} "
+            f"L{x - a*dx + b*dy:.1f},{y - a*dy - b*dx:.1f}")
+
+
+def fletxa_h(x1, x2, y):
+    """Fletxa horitzontal de x1 a x2: mostra on estava una etiqueta i on ha anat a parar."""
+    return f'<path class="fletxa" d="M{x1:.1f},{y:.1f} L{x2:.1f},{y:.1f} {punta(x2, y, 1, 0)}"/>'
+
+
+def fletxa_arc(x1, y1, x2, y2, alt):
+    """Fletxa corba que puja `alt` píxels per damunt dels extrems; acaba apuntant cap avall o cap a la dreta."""
+    cy = min(y1, y2) - alt
+    mx = (x1 + x2) / 2
+    return (f'<path class="fletxa" d="M{x1:.1f},{y1:.1f} Q{mx:.1f},{cy:.1f} {x2:.1f},{y2:.1f} '
+            f'{punta(x2, y2, x2 - mx, y2 - cy)}"/>')
+
+
+def fantasma(s, estat, tags, pals, fletxa, solo=None):
+    """Estat anterior atenuat: etiquetes amb vora discontínua i pals clars, més una fletxa fins a l'estat actual.
+
+    `tags` són (x, y, text, tipus) i `pals` són (x1, y1, x2, y2); `fletxa` és el SVG de la fletxa.
+    """
+    vell = "".join(tag(x, y, t, k) for x, y, t, k in tags) + "".join(stem(*p) for p in pals)
+    s.add(f'<g class="fant">{vell}</g>', vis={estat}, solo=solo)
+    s.add(fletxa, vis={estat}, solo=solo)
+
+
 def ring(x, y):
     return f'<circle class="anell" cx="{x}" cy="{y}" r="21"/>'
 
@@ -88,6 +120,7 @@ class Scene:
         self.estats = list(range(len(steps)))
         self.cmds = None          # ordres que es mostren en lloc del títol a les transparències
         self.els = []
+        self.top = 0              # píxels afegits per damunt del dibuix (p. ex. per a una fletxa corba)
 
     def vista(self, key, estats, h=None, diapo_w=None, lateral=None):
         """Escena que mostra només alguns estats de la línia de temps (p. ex. abans i després d'una secció)."""
@@ -99,7 +132,7 @@ class Scene:
             v.cmds = [self.cmds[m] for m in estats]
         return v
 
-    def add(self, svg, vis="all", move=None, dim=(), nota=False, recolor=None):
+    def add(self, svg, vis="all", move=None, dim=(), nota=False, recolor=None, solo=None):
         vis = set(range(self.n + 1)) if vis == "all" else set(vis)
         trossos = [(vis, move or {})]
         if es_pal(svg) and move:
@@ -112,7 +145,7 @@ class Scene:
             trossos = [(estats, {0: pos}) for pos, estats in posicions.items()]
         for estats, mou in trossos:
             self.els.append(dict(cls=f"{self.key}{len(self.els)}", svg=svg, vis=estats,
-                                 move=mou, dim=set(dim), nota=nota, recolor=recolor or {}))
+                                 move=mou, dim=set(dim), nota=nota, recolor=recolor or {}, solo=solo))
 
     def note(self, step, l1, l2, x, y):
         def linia(text):
@@ -120,16 +153,20 @@ class Scene:
             return f'<tspan class="codi">{e}</tspan>' if text.startswith("git ") else R.amb_codi(e)
 
         self.add(f'<text class="n1 n1-2" x="{x}" y="{y}">{linia(l1)}</text>'
-                 f'<text class="n2" x="{x}" y="{y+19}">{R.amb_codi(escape(l2, quote=False))}</text>', vis={step}, nota=True)
+                 + "".join(f'<text class="n2" x="{x}" y="{y + 19 * (k + 1)}">{R.amb_codi(escape(t, quote=False))}</text>'
+                           for k, t in enumerate(l2.split("\n"))), vis={step}, nota=True)    # `\n` separa línies
 
     def svg(self, diapo=False):
         x, ample = self.finestra or (0, self.w)
         vb = self.crop if diapo and self.crop else (x, 0, ample, self.h)
+        vb = (vb[0], vb[1] - self.top, vb[2], vb[3] + self.top)
         o = [f'<svg class="dg-svg" viewBox="{vb[0]} {vb[1]} {vb[2]} {vb[3]}" role="img" aria-label="{escape(self.label)}" '
              f'xmlns="http://www.w3.org/2000/svg">']
         for e in self.els:
             # en un diagrama sense passos, el que diria la nota ja ho diu el peu de la figura
             if e["nota"] and self.n == 0 and not diapo:
+                continue
+            if e["solo"] and self.key not in e["solo"]:    # element propi d'una sola escena
                 continue
             o.append(f'<g class="xel {e["cls"]}">{e["svg"]}</g>')
         o.append("</svg>")
@@ -138,6 +175,8 @@ class Scene:
     def css(self):
         out = []
         for e in self.els:
+            if e["solo"] and self.key not in e["solo"]:
+                continue
             dx = dy = 0
             for m in range(max(self.estats) + 1):
                 if m in e["move"]:
@@ -229,19 +268,19 @@ def escena_branques():
         ("Es creen les branques",
          "`git branch` crea tres punters nous (`menjar`, `beguda` i `neteja`) que apunten al mateix _commit_."),
         ("Canvi a la branca menjar",
-         "`HEAD` apunta ara a `menjar`: els _commits_ nous s'afegiran a aquesta branca."),
+         "`git checkout menjar` fa que `HEAD` apunte ara a `menjar`: els _commits_ nous s'afegiran a aquesta branca."),
         ("Un commit nou a menjar",
-         "La branca `menjar` avança fins al _commit_ nou. Les altres branques continuen on estaven."),
+         "Amb `git commit`, la branca `menjar` avança fins al _commit_ nou. Les altres branques continuen on estaven."),
         ("Canvi a la branca beguda",
-         "`HEAD` apunta ara a `beguda`. La branca `menjar` conserva el seu _commit_."),
+         "`git checkout beguda` fa que `HEAD` apunte ara a `beguda`. La branca `menjar` conserva el seu _commit_."),
         ("Un commit nou a beguda",
-         "La branca `beguda` avança fins al _commit_ nou, independent de `menjar`."),
+         "Amb `git commit`, la branca `beguda` avança fins al _commit_ nou, independent de `menjar`."),
         ("Canvi a la branca neteja",
-         "`HEAD` apunta ara a `neteja`. Les branques `menjar` i `beguda` no canvien."),
+         "`git checkout neteja` fa que `HEAD` apunte ara a `neteja`. Les branques `menjar` i `beguda` no canvien."),
         ("Un commit nou a neteja",
-         "La branca `neteja` avança fins al seu propi _commit_."),
+         "Amb `git commit`, la branca `neteja` avança fins al seu propi _commit_."),
         ("Canvi a la branca main",
-         "`HEAD` torna a `main`: no es pot eliminar la branca en la qual s'està."),
+         "`git checkout main` fa que `HEAD` torne a `main`: no es pot eliminar la branca en la qual s'està."),
         ("S'elimina la branca neteja",
          "`git branch -D neteja` esborra el punter. El _commit_ queda __orfe__: cap branca hi apunta."),
     ]
@@ -310,6 +349,9 @@ def escena_branques():
     mv_st = {st: (hx[n][0] - x0, hx[n][1] - y0) for st, n in ((3, "menjar"), (5, "beguda"), (7, "neteja"))}
     s.add(stem(sx + 1, y0, x0 - wh / 2, y0), vis={3, 5, 7}, move=mv_st)
     s.add(tag(row["main"], HEADY, "HEAD", "h"), move=mv_tag)
+    # en el canvi de branca de l'escena `sw`, la HEAD atenuada mostra d'on ve (la fletxa passa per damunt)
+    fantasma(s, 2, [(row["main"], HEADY, "HEAD", "h")], [(row["main"], HEADY + 13, row["main"], TAGY - 13)],
+             fletxa_arc(row["main"] + 6, HEADY - 14, row["menjar"] - 6, HEADY - 14, 18), solo={"sw"})
     # missatges
     nx, ny = 360, MAIN + 4            # la nota, al costat del commit i davall de les etiquetes
     s.cmds = cmds
@@ -322,7 +364,7 @@ def escena_branques():
     s.note(6, 'git checkout neteja', 'Es mou el HEAD a aquesta branca', nx, ny)
     s.note(7, 'git commit -m "Neteja"', 'La branca neteja avança al nou commit', nx, ny)
     s.note(8, 'git checkout main', 'Es mou el HEAD a aquesta branca', nx, ny)
-    s.note(9, 'git branch -D neteja', "S'elimina el punter neteja", nx, ny)
+    s.note(9, 'git branch -D neteja', "S'elimina el punter i el commit Neteja queda orfe", nx, ny)
     return s
 
 
@@ -338,19 +380,24 @@ def escena_ff():
     ]
     s = Scene("ff", steps, 640, 183, "Diagrama d'una fusió directa de la branca menjar en main", diapo_w=84)
     w1, w2 = tw("menjar"), tw("main")
-    c1, c2 = M1X - 6 - w1 / 2, M1X + 6 + w2 / 2
+    cm, cj = M1X - 6 - w2 / 2, M1X + 6 + w1 / 2      # main a l'esquerra de menjar: les fletxes no es creuen
     top = Y - HH - 2
     # menjar conserva el seu color fins que es fusiona i passa al de main
     s.add(edge_h((M1X, Y), (C0X, Y), "p") + node(M1X, Y, "p", "Menjar", "5e3a1c9", "below"), recolor={1: "m"})
     s.add(node(C0X, Y, "m", "Commit inicial", "8d2f6a4", "below"))
     # main: abans damunt del commit inicial i després al costat de menjar
-    s.add(tag(c2, TAGY, "main", "m"), move={0: (C0X - c2, 0), 1: (0, 0)})
+    s.add(tag(cm, TAGY, "main", "m"), move={0: (C0X - cm, 0), 1: (0, 0)})
     s.add(stem(C0X, TAGY + 13, C0X, top), vis={0})
-    s.add(stem(M1X + 28, TAGY + 12, M1X, top), vis={1})
-    s.add(tag(c1, TAGY, "menjar", "p"), move={0: (M1X - c1, 0), 1: (0, 0)}, recolor={1: "m"})
-    s.add(stem(M1X, TAGY + 13, M1X, top), vis={0})
     s.add(stem(M1X - 28, TAGY + 12, M1X, top), vis={1})
-    s.add(tag(c2, HEADY, "HEAD", "h") + stem(c2, HEADY + 13, c2, TAGY - 13), move={0: (C0X - c2, 0), 1: (0, 0)})
+    s.add(tag(cj, TAGY, "menjar", "p"), move={0: (M1X - cj, 0), 1: (0, 0)}, recolor={1: "m"})
+    s.add(stem(M1X, TAGY + 13, M1X, top), vis={0})
+    s.add(stem(M1X + 28, TAGY + 12, M1X, top), vis={1})
+    s.add(tag(cm, HEADY, "HEAD", "h") + stem(cm, HEADY + 13, cm, TAGY - 13), move={0: (C0X - cm, 0), 1: (0, 0)})
+    wh = tw("HEAD")
+    ym = (HEADY + TAGY) / 2
+    fantasma(s, 1, [(C0X, HEADY, "HEAD", "h"), (C0X, TAGY, "main", "m")],
+             [(C0X, HEADY + 13, C0X, TAGY - 13), (C0X, TAGY + 13, C0X, top)],
+             fletxa_h(C0X + wh / 2 + 6, cm - wh / 2 - 6, ym))
     s.cmds = [["git switch main", "git checkout main"], ["git merge menjar"]]
     s.note(0, "main va un commit per darrere", "Es pot avançar sense crear res", 500, Y + 4)
     s.note(1, 'git merge menjar', 'main avança fins a menjar', 500, Y + 4)
@@ -377,21 +424,24 @@ def escena_dv():
     # commit de fusió
     s.add(edge_h((MGX, Y), (M1X, Y), "m") + edge_merge((M1X, Y2), (MGX, Y), "b")
           + node(MGX, Y, "m", "Merge", "e41b7c0", "right"), vis={1})
-    # etiquetes
-    s.add(tag(c1, TAGY, "menjar", "m"), move={1: (M1X - c1, 0)})
-    s.add(stem(M1X - 28, TAGY + 12, M1X, top), vis={0})
-    s.add(stem(M1X, TAGY + 13, M1X, top), vis={1})
+    # etiquetes: menjar es queda on és (no es mou) i main i HEAD avancen fins al commit de fusió
+    s.add(tag(c1, TAGY, "menjar", "m"))
+    s.add(stem(M1X - 28, TAGY + 12, M1X, top), vis={0, 1})
     s.add(tag(c2, TAGY, "main", "m"), move={1: (MGX - c2, 0)})
     s.add(stem(M1X + 28, TAGY + 12, M1X, top), vis={0})
     s.add(stem(MGX, TAGY + 13, MGX, top), vis={1})
     s.add(tag(c2, HEADY, "HEAD", "h") + stem(c2, HEADY + 13, c2, TAGY - 13), move={1: (MGX - c2, 0)})
+    wh = tw("HEAD")
+    fantasma(s, 1, [(c2, HEADY, "HEAD", "h"), (c2, TAGY, "main", "m")],
+             [(c2, HEADY + 13, c2, TAGY - 13), (M1X + 28, TAGY + 12, M1X, top)],
+             fletxa_h(c2 + wh / 2 + 6, MGX - wh / 2 - 6, (HEADY + TAGY) / 2))
     s.add(tag(M1X, Y2 - 34, "beguda", "b") + stem(M1X, Y2 - 21, M1X, Y2 - 13))
     # avantpassat comú
     s.add(ring(C0X, Y) + f'<text class="nota" x="{C0X-16}" y="{Y+62}" style="text-anchor:end">Avantpassat comú</text>',
           vis={0})
     s.cmds = [["git switch main", "git checkout main"], ["git merge beguda"]]
     s.note(0, "Cada branca ha avançat pel seu compte", "No es pot fer una fusió directa", 510, 195)
-    s.note(1, 'git merge beguda', 'Commit de fusió amb dos pares', 540, 195)
+    s.note(1, 'git merge beguda', 'Commit de fusió que integra\nles dues branques', 540, 195)
     return s
 
 
@@ -405,8 +455,9 @@ SCENES = [_BR.vista(k, e, h, *AMPLE.get(k, (None, None))) for k, e, h in SECCION
 CROPS = {"ini": (-13, 0, 580, 165), "cr": (-13, 0, 580, 165), "sw": (-13, 0, 580, 165),
          "cc": (-13, 6, 580, 374), "del": (-13, 6, 580, 374), "ff": (60, 0, 640, 183), "dv": (30, 0, 700, 293)}
 # requadre dels apunts, ajustat al dibuix: la caixa s'estreny en la mateixa proporció
-FINESTRES = {"ini": (27, 300), "cr": (76, 402), "sw": (76, 402), "cc": (76, 402), "del": (76, 402), "ff": (93, 524)}
+FINESTRES = {"ini": (27, 300), "cr": (76, 402), "sw": (76, 402), "cc": (76, 402), "del": (76, 462), "ff": (93, 524)}
 for _s in SCENES:
+    _s.top = 16 if _s.key == "sw" else 0      # lloc per a la fletxa corba de la HEAD
     _s.crop = CROPS[_s.key]
     _s.finestra = FINESTRES.get(_s.key)
 
@@ -420,6 +471,14 @@ def main():
            ".dg-a .n-b { fill: var(--c-b); } .dg-a .e-b { stroke: var(--c-b); } .dg-a .t-b { fill: var(--c-b); }",
            ".dg-a .n-n { fill: var(--c-n); } .dg-a .e-n { stroke: var(--c-n); } .dg-a .t-n { fill: var(--c-n); }",
            ".dg { --c-b: #8a63b8; --c-n: #c25b7e; }",
+           # fletxa que lliga l'etiqueta atenuada (posició anterior) amb la posició actual
+           ".dg-svg .fletxa { fill: none; stroke: var(--dg-muted); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }",
+           # estat anterior: etiquetes amb vora discontínua (sense farciment) i pals clars
+           ".dg-a .fant .tg { fill: none; stroke-width: 1.5; stroke-dasharray: 4 3; }",
+           ".dg-a .fant .t-h { stroke: var(--c-head); } .dg-a .fant .t-m { stroke: var(--c-main-t); } .dg-a .fant .t-p { stroke: var(--c-feat-t); }",
+           ".dg-a .fant .tg.t-h + .tt { fill: var(--c-head); } .dg-a .fant .tg.t-m + .tt { fill: var(--c-main-t); } .dg-a .fant .tg.t-p + .tt { fill: var(--c-feat-t); }",
+           ".dg-a .fant .stem { stroke-dasharray: 3 3; opacity: .55; }",
+           ".dg-a .fant .tg, .dg-a .fant .tt { opacity: .5; }",
            '[data-md-color-scheme="slate"] .dg { --c-b: #b79ae0; --c-n: #e79ab4; }',
            ".dg-diapo .dg-svg { width: var(--dg-w, 58%); }",
            ".dg-diapo .dg-svg .msg { font-size: 16px; } .dg-diapo .dg-svg .hash { font-size: 14px; }",
