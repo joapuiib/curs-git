@@ -1891,3 +1891,121 @@ figure:has(> .dgp-conj) { width: 100%; } .dgp-conj { width: 100%; }
 .dgp[data-esc="arr"][data-pas="0"] .arr2 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="arr"][data-pas="0"] .arr3 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="arr"][data-pas="0"] .arr4 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="emd"][data-pas="0"] .emd0 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="emd"][data-pas="0"] .emd0 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="emd"][data-pas="0"] .emd1 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="emd"][data-pas="0"] .emd1 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
+.dgp[data-esc="emd"][data-pas="0"] .emd1 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="emd"][data-pas="0"] .emd2 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="emd"][data-pas="0"] .emd2 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
+.dgp[data-esc="emd"][data-pas="0"] .emd2 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="emd"][data-pas="0"] .emd3 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="emd"][data-pas="0"] .emd3 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
+.dgp[data-esc="emd"][data-pas="0"] .emd3 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="emd"][data-pas="0"] .emd4 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="emd"][data-pas="0"] .emd4 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
+.dgp[data-esc="emd"][data-pas="0"] .emd4 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="emd"][data-pas="0"] .emd5 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="emd"][data-pas="0"] .emd6 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="emd"][data-pas="0"] .emd7 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="emd"][data-pas="0"] .emd8 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="emd"][data-pas="0"] .emd9 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="emd"][data-pas="0"] .emd10 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="eft"][data-pas="0"] .eft0 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="eft"][data-pas="0"] .eft0 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="eft"][data-pas="0"] .eft1 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="eft"][data-pas="0"] .eft1 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
+.dgp[data-esc="eft"][data-pas="0"] .eft1 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="eft"][data-pas="0"] .eft2 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="eft"][data-pas="0"] .eft2 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
+.dgp[data-esc="eft"][data-pas="0"] .eft2 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="eft"][data-pas="0"] .eft3 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="eft"][data-pas="0"] .eft3 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
+.dgp[data-esc="eft"][data-pas="0"] .eft3 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="eft"][data-pas="0"] .eft4 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="eft"][data-pas="0"] .eft4 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
+.dgp[data-esc="eft"][data-pas="0"] .eft4 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="eft"][data-pas="0"] .eft5 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="eft"][data-pas="0"] .eft5 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
+.dgp[data-esc="eft"][data-pas="0"] .eft5 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="eft"][data-pas="0"] .eft6 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="eft"][data-pas="0"] .eft6 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
+.dgp[data-esc="eft"][data-pas="0"] .eft6 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="eft"][data-pas="0"] .eft7 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="eft"][data-pas="0"] .eft7 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
+.dgp[data-esc="eft"][data-pas="0"] .eft7 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="eft"][data-pas="0"] .eft8 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="eft"][data-pas="0"] .eft8 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
+.dgp[data-esc="eft"][data-pas="0"] .eft8 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="eft"][data-pas="0"] .eft9 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="eft"][data-pas="0"] .eft10 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="eft"][data-pas="0"] .eft11 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="eft"][data-pas="0"] .eft12 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="eft"][data-pas="0"] .eft13 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="eft"][data-pas="0"] .eft14 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="0"] .enf0 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="0"] .enf0 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="enf"][data-pas="1"] .enf0 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="1"] .enf0 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="enf"][data-pas="0"] .enf1 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="0"] .enf1 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
+.dgp[data-esc="enf"][data-pas="0"] .enf1 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="enf"][data-pas="1"] .enf1 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="1"] .enf1 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
+.dgp[data-esc="enf"][data-pas="1"] .enf1 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="enf"][data-pas="0"] .enf2 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="0"] .enf2 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
+.dgp[data-esc="enf"][data-pas="0"] .enf2 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="enf"][data-pas="1"] .enf2 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="1"] .enf2 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
+.dgp[data-esc="enf"][data-pas="1"] .enf2 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="enf"][data-pas="0"] .enf3 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="0"] .enf3 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
+.dgp[data-esc="enf"][data-pas="0"] .enf3 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="enf"][data-pas="1"] .enf3 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="1"] .enf3 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
+.dgp[data-esc="enf"][data-pas="1"] .enf3 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="enf"][data-pas="0"] .enf4 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="0"] .enf4 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
+.dgp[data-esc="enf"][data-pas="0"] .enf4 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="enf"][data-pas="1"] .enf4 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="1"] .enf4 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
+.dgp[data-esc="enf"][data-pas="1"] .enf4 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="enf"][data-pas="0"] .enf5 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="0"] .enf5 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
+.dgp[data-esc="enf"][data-pas="0"] .enf5 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="enf"][data-pas="1"] .enf5 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="1"] .enf5 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
+.dgp[data-esc="enf"][data-pas="1"] .enf5 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="enf"][data-pas="0"] .enf6 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="0"] .enf6 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
+.dgp[data-esc="enf"][data-pas="0"] .enf6 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="enf"][data-pas="1"] .enf6 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="1"] .enf6 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
+.dgp[data-esc="enf"][data-pas="1"] .enf6 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="enf"][data-pas="0"] .enf7 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="0"] .enf7 .edge { stroke-dashoffset: 100; transition: stroke-dashoffset 0s .2s, stroke .5s; }
+.dgp[data-esc="enf"][data-pas="0"] .enf7 .nd { transform: scale(.3); transition: transform 0s .2s, fill .5s; }
+.dgp[data-esc="enf"][data-pas="1"] .enf7 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="1"] .enf7 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
+.dgp[data-esc="enf"][data-pas="1"] .enf7 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="enf"][data-pas="0"] .enf8 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="0"] .enf8 .edge { stroke-dashoffset: 100; transition: stroke-dashoffset 0s .2s, stroke .5s; }
+.dgp[data-esc="enf"][data-pas="1"] .enf8 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="1"] .enf8 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
+.dgp[data-esc="enf"][data-pas="0"] .enf9 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="1"] .enf9 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); transform: translate(190.0px, 0.0px); }
+.dgp[data-esc="enf"][data-pas="0"] .enf10 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="1"] .enf10 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="0"] .enf11 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="1"] .enf11 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="0"] .enf12 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="1"] .enf12 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="0"] .enf13 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="1"] .enf13 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="0"] .enf14 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="1"] .enf14 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="0"] .enf15 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="1"] .enf15 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="0"] .enf16 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="1"] .enf16 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }

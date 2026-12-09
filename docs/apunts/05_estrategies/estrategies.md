@@ -84,8 +84,7 @@ La __branca de desenvolupament__ és la branca on es troba l'estat actual del pr
 on s'incorporen les funcionalitats noves que ja estan implementades i provades, però que encara
 no s'han publicat. Normalment s'anomena `dev`, `develop` o `development`.
 
-![Branca principal i de desenvolupament](img/main-develop.light.png#only-light)
-![Branca principal i de desenvolupament](img/main-develop.dark.png#only-dark)
+--8<-- "docs/apunts/05_estrategies/img/escena_emd_0.html"
 /// figure-caption | #figure-main-develop : Branca principal i de desenvolupament.
 
 
@@ -97,8 +96,7 @@ Normalment, s'utilitza un prefix comú per a identificar aquestes branques. El m
 seguit del nom de la funcionalitat. No obstant això, el prefix pot variar, fins i tot per a indicar
 el tipus de funcionalitat o la naturalesa dels canvis: `feat/`, `feature/`, `fix/`, `bugfix/`, `enhancement/`...
 
-![Branques de funcionalitat](img/feature.light.png#only-light)
-![Branques de funcionalitat](img/feature.dark.png#only-dark)
+--8<-- "docs/apunts/05_estrategies/img/escena_eft_0.html"
 /// figure-caption | #figure-feature : Branques de funcionalitat.
 
 El flux de treball amb aquestes branques és el següent:
@@ -241,8 +239,15 @@ git checkout develop
 git merge --no-ff feature/A
 ```
 
-![Fusió de branques amb merge --no-ff](img/merge_no_ff.light.png#only-light)
-![Fusió de branques amb merge --no-ff](img/merge_no_ff.dark.png#only-dark)
+/// html | div.dgp-llista[data-diagrama=escena-enf-1 data-base="0"]
+
+1. __Estat inicial.__
+    `develop` i `feature/A` han avançat per separat des del mateix _commit_.
+2. __`git merge --no-ff feature/A`.__
+    Es crea un _commit_ de fusió en `develop` que manté la branca visible en la història.
+///
+
+--8<-- "docs/apunts/05_estrategies/img/escena_enf_1.html"
 /// figure-caption | #figure-merge-no-ff : Fusió de branques amb `merge --no-ff`.
 
 Les característiques d'aquesta opció són:
