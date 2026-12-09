@@ -30,6 +30,9 @@ EXTRA_CSS = [
     *[f'.dg[data-esc="{k}"][data-pas="1"] .esv {{ opacity: .45; }} '
       f'.dg[data-esc="{k}"][data-pas="1"] .res.esv {{ fill-opacity: 0 !important; stroke-dasharray: 5 4; }} '
       f'.dg[data-esc="{k}"][data-pas="1"] .res-s.esv {{ opacity: 0; }}' for k in ("asp", "asd")],
+    ".dg-a .orfes { fill: none; stroke: #d64545; stroke-width: 2.5; }",
+    ".dg-a .lg { font-size: 13px; text-anchor: start; }",
+    ".dg-a .lg .codi { font-family: var(--mono); font-weight: 700; }",
     ".dg-a .res-s { font-size: 11px; font-family: var(--mono); text-anchor: middle; fill: var(--dg-muted); }",
     ".dg-a .res-t { font-size: 14px; font-family: var(--mono); font-weight: 700; text-anchor: middle; }",
 ]
@@ -172,6 +175,12 @@ def escena_reset():
     s.add(edge_h((xs[2], Y), (xs[1], Y), "m") + node(xs[2], Y, "m", "Canvi B", "8999e85"), dim={1})
     s.add(edge_h((xs[3], Y), (xs[2], Y), "m") + node(xs[3], Y, "m", "Canvi C", "99d1cc1"), dim={1})
     branca(s, "main", "m", (xs[3], xs[1]), head=True)
+    # els commits orfes s'encerclen en roig i s'indica on van a parar els seus canvis segons el mode
+    s.add(f'<rect class="orfes" x="{xs[2]-65}" y="{Y-32}" width="{xs[3]-xs[2]+130}" height="90" rx="22"/>', vis={1})
+    s.add("".join(f'<text class="lg" x="{xs[2]-65}" y="{82 + 20 * k}"><tspan class="codi">{m}</tspan> {t}</text>'
+                  for k, (m, t) in enumerate((("--soft", "→ Àrea de preparació"),
+                                              ("--mixed", "→ Directori de treball"),
+                                              ("--hard", "→ es descarten")))), vis={1})
     notes(s, ("main apunta a Canvi C", "La història té quatre commits"),
           ("git reset ff64d47", "main torna a Canvi A: B i C queden orfes"))
     return s
