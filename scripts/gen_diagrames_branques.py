@@ -19,6 +19,7 @@ IMG = ROOT / "docs/apunts/02_branques/img"
 A = R.A()
 HW = HH = 11
 GAP = 7
+W_ARESTA = 4.5             # gruix de les arestes (CSS .edge)
 RAD = 18
 MOVE = "cubic-bezier(.4, 0, .2, 1)"
 POP = "cubic-bezier(.3, 1.5, .6, 1)"
@@ -75,7 +76,10 @@ def dash_edge(svg, dash=9.0, gap=GAP):
     n = max(1, round((long - s + gap) / (dash + gap)) - 1)
     dash = (long - s - n * gap) / (n + 1)
     u = 100 / long
-    return f"{dash * u:.3f} {gap * u:.3f}; stroke-dashoffset: {-s * u:.3f}"
+    # les arestes tenen els extrems arrodonits (gruix W): cada traç s'allarga W/2 per banda. Es manté així, sense
+    # canviar `stroke-linecap`, perquè el pas de contínua a discontínua no tinga cap salt visual.
+    d2, g2, s2 = dash - W_ARESTA, gap + W_ARESTA, s + W_ARESTA / 2
+    return f"{d2 * u:.3f} {g2 * u:.3f}; stroke-dashoffset: {-s2 * u:.3f}"
 
 
 def edge_h(child, parent, lane):
@@ -234,17 +238,28 @@ class Scene:
                     rule += f' transform: translate({dx:.1f}px, {dy:.1f}px);'
                 out.append(rule + " }")
                 if 'class="edge' in e["svg"]:      # les línies es dibuixen i els commits creixen
+                    patro = dash_edge(e["svg"]) if e["dim"] else None
                     if visible:
-                        out.append(f'{sel} .edge {{ stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }}')
+                        # si l'aresta s'atenua, passa de contínua a discontínua animant el patró a l'hora que l'opacitat
+                        if patro:
+                            # contínua = traços de la mateixa mida sense buit: en atenuar-se només s'obren els buits, uniformement
+                            sol = (f"stroke-dasharray: {patro.split()[0]} 0; "
+                                   if m not in e["dim"] else "")
+                            out.append(f'{sel} .edge {{ {sol}stroke-dashoffset: 0; transition: stroke-dashoffset .35s ease {retard}, '
+                                       f'stroke .5s, stroke-dasharray .35s ease {retard}; }}')
+                        else:
+                            out.append(f'{sel} .edge {{ stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }}')
                     else:
-                        out.append(f'{sel} .edge {{ stroke-dashoffset: 100; transition: stroke-dashoffset 0s .2s, stroke .5s; }}')
+                        # una aresta que ja entra atenuada es dibuixa directament discontínua
+                        fix = f"stroke-dasharray: {patro.split(';')[0]}; " if patro and min(e["vis"]) in e["dim"] else ""
+                        out.append(f'{sel} .edge {{ {fix}stroke-dashoffset: 100; transition: stroke-dashoffset 0s .2s, stroke .5s; }}')
                 if 'class="nd' in e["svg"]:
                     if visible:
                         out.append(f'{sel} .nd {{ transform: scale(1); transition: transform .45s {POP} .3s, fill .5s; }}')
                     else:
                         out.append(f'{sel} .nd {{ transform: scale(.3); transition: transform 0s .2s, fill .5s; }}')
                 if m in e["dim"]:
-                    out.append(f'{sel} .edge {{ stroke-dasharray: {dash_edge(e["svg"])}; stroke-linecap: butt; }}')
+                    out.append(f'{sel} .edge {{ stroke-dasharray: {dash_edge(e["svg"])}; }}')
                 if m in e["recolor"]:             # canvi de color sense amagar l'element
                     c = e["recolor"][m]
                     tn = {"m": "main", "p": "feat"}[c]
