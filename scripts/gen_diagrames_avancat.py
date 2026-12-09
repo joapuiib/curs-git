@@ -24,6 +24,13 @@ EXTRA_CSS = [
     ".dg-a .etq-t { font-size: 13px; font-weight: 700; fill: var(--c-tt); text-anchor: middle; }",
     ".dg-a .pendent { fill: var(--dg-bg); stroke: var(--c-note); stroke-width: 2.5; stroke-dasharray: 4 3; }",
     ".dg-a .res { fill: color-mix(in srgb, var(--c-main) 13%, var(--dg-bg)); stroke: color-mix(in srgb, var(--c-main) 55%, transparent); stroke-width: 1.5; }",
+    ".dg-a .res.nova { stroke: var(--c-feat); stroke-width: 2.5; }",   # la reserva nova, dalt de tot, ressaltada
+    ".dg-a .esv { transition: opacity .5s ease, fill-opacity .5s ease; }",
+    # la reserva eliminada passa a ser un fantasma: transparent i amb la vora discontínua
+    *[f'.dg[data-esc="{k}"][data-pas="1"] .esv {{ opacity: .45; }} '
+      f'.dg[data-esc="{k}"][data-pas="1"] .res.esv {{ fill-opacity: 0 !important; stroke-dasharray: 5 4; }} '
+      f'.dg[data-esc="{k}"][data-pas="1"] .res-s.esv {{ opacity: 0; }}' for k in ("asp", "asd")],
+    ".dg-a .res-s { font-size: 11px; font-family: var(--mono); text-anchor: middle; fill: var(--dg-muted); }",
     ".dg-a .res-t { font-size: 14px; font-family: var(--mono); font-weight: 700; text-anchor: middle; }",
 ]
 
@@ -186,38 +193,70 @@ def escena_resum_reset():
 
 # ============================================================================ git stash
 WX, PX = 108, 504           # centre del Directori de treball i de la pila
+ALT = 56                    # distància vertical entre reserves
 MISSATGES = {"A": "Canvi A", "B": "Canvi B", "C": "Canvi C"}
 
 
 def escena_stash(key, etiqueta_svg, piles, directori, ordre, cap_a_la_pila):
     """`piles`: entrades de la pila (de dalt a baix) en cada pas. `directori`: True si hi ha canvis."""
-    s = escena(key, 2, 196, etiqueta_svg)
+    s = escena(key, 2, 230, etiqueta_svg)
     s.add(IN.caixa1(WX, 20, IN.AREES[0]))
-    for n, brut in enumerate(directori):
-        s.add(IN.calaix(WX, 116, [("Modified", "r"), ("README.md", "r")] if brut else [("nothing to", "n"), ("commit", "n")]),
-              vis={n})
+    # un sol calaix per a cada contingut: si no canvia entre passos, no s'apaga ni es torna a encendre
+    for brut in (True, False):
+        quan = {n for n, b in enumerate(directori) if b == brut}
+        if quan:
+            s.add(IN.calaix(WX, 116, [("Modified", "r"), ("README.md", "r")] if brut else [("nothing to", "n"), ("commit", "n")]),
+                  vis=quan)
     s.add(IN.text(PX, 36, "Reserves de canvis (stash)", "ent"))
     for n, pila in enumerate(piles):
         if not pila:
-            s.add(f'<rect class="res" x="{PX-110}" y="50" width="220" height="36" rx="8" style="fill:none;stroke-dasharray:5 4"/>'
-                  f'<text class="ent" x="{PX}" y="73">buida</text>', vis={n})
+            s.add(f'<rect class="res" x="{PX-110}" y="50" width="220" height="48" rx="8" style="fill:none;stroke-dasharray:5 4"/>'
+                  f'<text class="ent" x="{PX}" y="79">buida</text>', vis={n})
     for lletra in "ABC":
         llocs = [pila.index(lletra) if lletra in pila else None for pila in piles]
         if llocs == [None, None]:
             continue
         base = next(i for i in llocs if i is not None)
-        move = {n: (0, 44 * (i - base)) for n, i in enumerate(llocs) if i is not None}
-        y = 50 + 44 * base
-        for i in range(3):   # l'índex canvia amb la posició: un text per a cada una
+        # en el pop les reserves que queden no pugen: es queden al seu lloc i només es renumeren
+        fixa = key in ("asp", "asd")
+        move = {n: (0, 0 if fixa else ALT * (i - base)) for n, i in enumerate(llocs) if i is not None}
+        y = 50 + ALT * base
+        # una reserva nova baixa un poc des de dalt (sense creuar la fletxa) i es fa opaca, per col·locar-se dalt de tot
+        entra = llocs[0] is None
+        if entra:
+            move[0] = (0, -18)
+        # només canvia el número: `stash@{`, `}: Canvi X` i la nota es mouen amb la reserva i hi ha un dígit per a cada posició
+        cw = 8.4                                         # amplada d'un caràcter de 14 px en monoespaiada
+        x0 = PX - 18 * cw / 2                           # «stash@{n}: Canvi X» té 18 caràcters
+        ex = dict(move=(dict(move) if not entra else {**move}), entra=entra)
+        quan_tot = {n for n, i in enumerate(llocs) if i is not None}
+        esv = fixa and llocs[-1] is None             # reserva eliminada: es manté i només canvia d'estil
+        if esv:
+            quan_tot = set(range(len(llocs)))
+        c = " esv" if esv else ""
+        s.add(f'<text class="res-t{c}" style="text-anchor:start" x="{x0:.1f}" y="{50 + ALT * base + 21}">stash@{{</text>'
+              f'<text class="res-t{c}" style="text-anchor:start" x="{x0 + 8 * cw:.1f}" y="{50 + ALT * base + 21}">}}: {MISSATGES[lletra]}</text>'
+              f'<text class="res-s{c}" x="{PX}" y="{50 + ALT * base + 38}">README.md modificat</text>', vis=quan_tot, **ex)
+        for i in range(3):
             quan = {n for n, lloc in enumerate(llocs) if lloc == i}
+            if esv and quan:
+                quan = set(range(len(llocs)))        # el número de la reserva eliminada es manté
             if quan:
-                s.add(f'<text class="res-t" x="{PX}" y="{50 + 44 * i + 23}">stash@{{{i}}}: {MISSATGES[lletra]}</text>', vis=quan)
-        s.add(f'<rect class="res" x="{PX-110}" y="{y}" width="220" height="36" rx="8" style="fill-opacity:.35"/>',
-              vis={n for n, i in enumerate(llocs) if i is not None}, move=move)
+                s.add(f'<text class="res-t{c}" style="text-anchor:start" x="{x0 + 7 * cw:.1f}" y="{50 + ALT * base + 21}">{i}</text>',
+                      vis=quan, **ex)
+        s.add(f'<rect class="res{" nova" if entra else ""}{c}" x="{PX-110}" y="{y}" width="220" height="48" rx="8" style="fill-opacity:.35"/>',
+              vis=quan_tot, move=move, entra=entra)
+    if key in ("asp", "asd"):      # la reserva eliminada es queda al seu lloc, atenuada, i entra la nota «eliminada»
+        s.add(f'<text class="res-s" x="{PX}" y="88">eliminada</text>', vis={1})
+    if key == "asa":      # la reserva que s'aplica (la de dalt de tot) es ressalta amb la vora taronja
+        s.add(f'<rect class="res nova" x="{PX-110}" y="50" width="220" height="48" rx="8" style="fill:none"/>', vis={1})
     x1, x2 = WX + 90, PX - 118
     if not cap_a_la_pila:
         x1, x2 = x2, x1
-    s.add(IN.fletxa(x1, x2, 132, ordre), vis={1})
+    if key == "asd":      # descartar no mou res al Directori de treball: només l'ordre, sense fletxa
+        s.add(IN.text((x1 + x2) / 2, 78, ordre), vis={1})
+    else:
+        s.add(IN.fletxa(x1, x2, 74, ordre), vis={1})      # apunta a la reserva de dalt de tot, la `stash@{0}`
     return s
 
 
@@ -228,6 +267,8 @@ STASH = [
      'git stash -m "Canvi C"', True),
     ("asa", "git stash apply recupera els canvis i manté la reserva", (["C", "B", "A"], ["C", "B", "A"]), (False, True),
      "git stash apply", False),
+    ("asd", "git stash drop esborra la reserva sense recuperar-ne els canvis", (["C", "B", "A"], ["B", "A"]), (False, False),
+     "git stash drop", False),
     ("asp", "git stash pop recupera els canvis i esborra la reserva", (["C", "B", "A"], ["B", "A"]), (False, True),
      "git stash pop", False),
 ]

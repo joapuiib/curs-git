@@ -228,6 +228,17 @@ git stash drop [<index>]
 
 - `[<index>]`: (opcional) índex de la reserva que es vol descartar. Per defecte, `stash@{0}`.
 
+/// html | div.dgp-llista[data-diagrama=escena-asd-1 data-base="0"]
+
+1. __Estat inicial.__
+    El __Directori de treball__ està net i la pila té tres reserves.
+2. __`git stash drop`.__
+    La reserva `stash@{0}` s'esborra de la pila __sense aplicar-ne els canvis__. Les reserves que queden es renumeren.
+///
+
+--8<-- "docs/apunts/04_avancat/img/stash/escena_asd_1.html"
+/// figure-caption | #figure-drop : Descartar una reserva amb `stash drop`.
+
 ??? example "Exemple: Descartar els canvis"
     Es descarta la reserva més recent.
 

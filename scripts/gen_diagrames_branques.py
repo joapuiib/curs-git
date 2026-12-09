@@ -132,7 +132,7 @@ class Scene:
             v.cmds = [self.cmds[m] for m in estats]
         return v
 
-    def add(self, svg, vis="all", move=None, dim=(), nota=False, recolor=None, solo=None):
+    def add(self, svg, vis="all", move=None, dim=(), nota=False, recolor=None, solo=None, entra=False):
         vis = set(range(self.n + 1)) if vis == "all" else set(vis)
         trossos = [(vis, move or {})]
         if es_pal(svg) and move:
@@ -145,7 +145,7 @@ class Scene:
             trossos = [(estats, {0: pos}) for pos, estats in posicions.items()]
         for estats, mou in trossos:
             self.els.append(dict(cls=f"{self.key}{len(self.els)}", svg=svg, vis=estats,
-                                 move=mou, dim=set(dim), nota=nota, recolor=recolor or {}, solo=solo))
+                                 move=mou, dim=set(dim), nota=nota, recolor=recolor or {}, solo=solo, entra=entra))
 
     def note(self, step, l1, l2, x, y):
         def linia(text):
@@ -192,7 +192,11 @@ class Scene:
                 # ordre: primer es mou el que ja hi era, després apareix el nou i al final la nota
                 # els pals sols esperen que l'etiqueta haja arribat (el moviment dura .6s)
                 retard = ".6s" if e["nota"] or es_pal(e["svg"]) else ".3s"
-                if visible:
+                if visible and e.get("entra"):
+                    # element que entra: espera un moment que els altres s'aparten i llavors es mou i es va fent opac,
+                    # fins a estar del tot opac en arribar al seu lloc
+                    trans = f"opacity .5s ease-in .3s, transform .5s {MOVE} .3s"
+                elif visible:
                     trans = f"opacity .35s ease {retard}, transform .6s {MOVE}"
                 else:
                     trans = f"opacity .15s ease, transform .6s {MOVE}"
