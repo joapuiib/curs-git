@@ -14,7 +14,9 @@ Aquest exercici permet practicar el treball amb repositoris remots. En acabar, h
 - Associar una branca local a una branca remota.
 - Publicar els canvis d'una branca en el repositori remot.
 - Sincronitzar l'estat dels repositoris local i remot.
-- Incorporar canvis d'una branca remota en una branca local.
+- Incorporar canvis d'una branca remota en una branca local, amb una __fusió__ o amb un
+    __canvi de base__.
+- Resoldre els conflictes que apareixen en incorporar canvis.
 - Clonar un repositori remot.
 - Eliminar una branca remota.
 
@@ -59,7 +61,8 @@ cadascuna amb el seu repositori local.
     repos: clone=~/bloc3_exercici_clone;github=/srv/github.com/alumne/bloc3_exercici.git
 __Practica aquest exercici en el simulador de Git__
 
-Escriu les ordres en la terminal del navegador. Cada pas es marca automàticament quan el repositori arriba a l'estat que demana l'enunciat.
+Escriu les ordres en la terminal del navegador. Cada pas es marca automàticament quan el repositori
+arriba a l'estat que demana l'enunciat.
 
 !!! warning "El simulador no substitueix un entorn de treball real. Et pot servir per fer l'exercici, però aprendràs més si el fas en el teu ordinador, amb Git i les teues ferramentes habituals."
 ///
@@ -76,7 +79,10 @@ Abans de publicar canvis, cal que GitHub puga comprovar la teua identitat.
         ```
 
     - __Clau SSH manual__:
-        Genera la clau i afig la clau __pública__ al teu compte de GitHub.
+        genera la clau i afig la clau __pública__ al teu compte de GitHub, des de la web o amb la
+        GitHub CLI (vegeu [[auth#generacio-de-la-clau-ssh|Generació]] i
+        [[auth#configuracio-de-la-clau-ssh|configuració]] de la clau SSH).
+        En el simulador, només es pot fer amb la GitHub CLI:
 
         ```bash
         ssh-keygen -t rsa -b 4096 -C "correu@example.com"
@@ -86,9 +92,10 @@ Abans de publicar canvis, cal que GitHub puga comprovar la teua identitat.
 
     ///> check | file('../.config/gh/hosts.yml') && contains('../.gitconfig', 'gh auth git-credential') || github.contains('../../alumne.keys', content('../.ssh/id_ed25519.pub').trim() || '?') || github.contains('../../alumne.keys', content('../.ssh/id_rsa.pub').trim() || '?')
 
-1. Comprova l'autenticació:
-    - Protocol HTTPS: `gh auth status`
-    - Protocol SSH: `ssh -T git@github.com`
+1. Comprova l'autenticació segons el protocol que has configurat:
+
+    - __HTTPS__: `gh auth status`
+    - __SSH__: `ssh -T git@github.com`
 
 !!! important "Utilitza en tot l'exercici les URL del protocol que has configurat."
     - __HTTPS__: `https://github.com/<usuari>/bloc3_exercici.git`
@@ -96,9 +103,10 @@ Abans de publicar canvis, cal que GitHub puga comprovar la teua identitat.
 
 
 ### Creació del repositori remot
-1. Crea un repositori remot anomenat `bloc3_exercici` completament __buit__.
+1. Crea un repositori remot anomenat `bloc3_exercici` completament __buit__, és a dir, sense
+    _README_, `.gitignore` ni llicència.
 
-    En el simulador, pots fer-ho amb la GitHub CLI:
+    Pots fer-ho des de la web de GitHub o amb la GitHub CLI:
     ```bash
     gh repo create bloc3_exercici --public
     gh repo view bloc3_exercici
@@ -109,9 +117,9 @@ Abans de publicar canvis, cal que GitHub puga comprovar la teua identitat.
 
 ### Creació del repositori local
 
-!!! danger "Crea el repositori __en una carpeta independent__ per evitar problemes amb els altres exemples i exercicis."
+!!! danger "Crea el repositori __en un directori independent__ per evitar problemes amb els altres exemples i exercicis."
 
-1. Crea un directori anomenat `bloc3_exercici` en la teua carpeta de treball.
+1. Crea un directori anomenat `bloc3_exercici` en el teu directori de treball.
 
     ///> check | exists()
 
@@ -134,13 +142,12 @@ Abans de publicar canvis, cal que GitHub puga comprovar la teua identitat.
 
 
 ### Enllaç amb el repositori remot
-1. Configura el repositori local per a afegir com a `origin` el repositori remot creat anteriorment.
+1. Afig el repositori remot creat anteriorment com a `origin` del repositori local.
 
     ///> check | remoteIs('origin', 'alumne/bloc3_exercici')
     ///# error | !!remoteUrl('origin') && !remoteIs('origin', 'alumne/bloc3_exercici') # El remot `origin` apunta a una altra URL. Corregeix-la amb `git remote set-url origin <url>`.
 
-1. Publica la branca `main` al repositori remot, associant-la a la branca `origin/main`
-    del repositori remot.
+1. Publica la branca `main` al repositori remot i associa-la a la branca `origin/main`.
 
     ///> check | upstream('main') === 'origin/main' && github.oid('main') === oid('main')
     ///# error | !!oid('main') && github.oid('main') === oid('main') && upstream('main') !== 'origin/main' # Has publicat la branca `main`, però no l'has associada a `origin/main`. Associa-la amb `git push -u origin main`.
@@ -149,16 +156,15 @@ Abans de publicar canvis, cal que GitHub puga comprovar la teua identitat.
 
 
 ### Clonació del repositori remot
-!!! danger "Clona el repositori __en una carpeta independent__ per evitar problemes amb els altres exemples i exercicis."
+!!! danger "Clona el repositori __en un directori independent__ per evitar problemes amb els altres exemples i exercicis."
 
-1. Clona el repositori remot a un directori anomenat
-    `bloc3_exercici_clone` en la teua carpeta de treball.
+1. Clona el repositori remot a un directori anomenat `bloc3_exercici_clone`
+    en el teu directori de treball.
 
     ///> check | clone.remoteIs('origin', 'alumne/bloc3_exercici')
-    ///# error | dir('bloc3_exercici') || dir('bloc3_exercici_clone') # Has clonat el repositori dins del directori `bloc3_exercici`. Esborra la còpia amb `rm -rf` i torna a clonar des de la carpeta de treball (`cd ..`).
+    ///# error | dir('bloc3_exercici') || dir('bloc3_exercici_clone') # Has clonat el repositori dins del directori `bloc3_exercici`. Esborra la còpia amb `rm -rf` i torna a clonar des del directori de treball (`cd ..`).
 
-1. Comprova que el directori `bloc3_exercici_clone` conté el fitxer
-    `llibres.txt`.
+1. Comprova que el directori `bloc3_exercici_clone` conté el fitxer `llibres.txt`.
 
     ///> check | clone.file('llibres.txt')
 
@@ -179,12 +185,12 @@ Abans de publicar canvis, cal que GitHub puga comprovar la teua identitat.
 
 ### Publicació de canvis
 !!! important "A partir d'aquest punt, treballaràs amb els dos repositoris locals: `bloc3_exercici` i `bloc3_exercici_clone`."
-    Et recomane obrir cada directori a una finestra de :material-microsoft-visual-studio-code: Visual Studio Code
+    Et recomane obrir cada directori en una finestra de :material-microsoft-visual-studio-code: Visual Studio Code
     diferent o utilitzar dues terminals per a treballar amb els dos repositoris alhora.
 
 Des del repositori `bloc3_exercici_clone`:
 
-1. Afig la pel·lícula __La vida de Brian__ al fitxer `pelicules.txt`.
+1. Crea el fitxer `pelicules.txt` i afig-hi la pel·lícula __La vida de Brian__.
 
     ///> check | clone.contains('pelicules.txt', 'Brian')
     /// error | contains('pelicules.txt', 'Brian')
@@ -213,7 +219,7 @@ Des del repositori `bloc3_exercici`:
 
     ///> check | inTree('origin/main', 'pelicules.txt')
 
-1. Observa el `log` de canvis.
+1. Observa l'històric de canvis amb `git lga`.
 1. Incorpora els canvis de la branca `origin/main` a la branca `main` local.
 
     ///> check | inTree('main', 'pelicules.txt')
@@ -328,7 +334,7 @@ Des del repositori `bloc3_exercici`:
 
     ///> check | branch('musica') || inTree('main', 'musica.txt')
 
-1. Afig una cançó a `musica.txt`, en una línia nova.
+1. Crea el fitxer `musica.txt` i afig-hi una cançó.
 
     ///> check | file('musica.txt')
 
@@ -382,8 +388,8 @@ jpuigcerver@fp:~/bloc3_exercici (main) $ git lga
 A continuació es recullen els errors que apareixen amb més freqüència en aquest exercici.
 
 ### No incorporar els canvis remots amb un canvi de base
-Executar directament `git pull` crea un __commit de fusió__, i la història del repositori deixa de ser lineal
-(vegeu [:lucide-book-open: Remots - Incorporació de canvis][pull-rebase]).
+Executar directament `git pull` crea un _commit_ de __fusió__, i la història del repositori deixa de ser
+lineal (vegeu [:lucide-book-open: Remots - Incorporació de canvis][pull-rebase]).
 
 [pull-rebase]: remots.md#git-pull-rebase
 
