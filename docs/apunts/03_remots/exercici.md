@@ -402,7 +402,7 @@ i `git rebase --continue` (vegeu
 
 !!! failure "Fer `git add` i `git commit` en lloc de `git rebase --continue` crea un _commit_ nou sense cap branca associada."
     ```shellconsole
-    jpuigcerver@fp:~/bloc3_exercici (main) $ git lga
+    jpuigcerver@fp:~/bloc3_exercici (main|REBASE 1/1) $ git lga
     * 1abc468 - (2 minutes ago) Pel·lícula: El sentit de la vida - Brian (HEAD) # Commit sense branca associada
     * 93cc993 - (2 minutes ago) Afegida altra pel·lícula - Joan Puigcerver (origin/main) # Canvis en el remot 'origin/main'
     | * 5959e77 - (2 minutes ago) Pel·lícula: El sentit de la vida - Brian (main) # Canvis locals 'main'
