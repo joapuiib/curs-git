@@ -21,8 +21,11 @@ RBH = 156                        # la remota és més alta: du l'URL
 RR, LR = RY + 100, LY + 92        # carrils (y dels commits)
 H = LY + BH + RY                 # mateix marge davall que damunt
 # les escenes amb HEAD, main i origin/main apilades necessiten una franja local més alta
-BHP, LRP, HP = BH + 30, LR + 30, H + 30
+BHP, LRP, HP = BH + 50, LR + 50, H + 50     # prou alta perquè la pila no toque el títol «Repositori local»
 C0, C1 = 225, 350
+ESTRET = {"rma": (0, 582), "rmp": (0, 582), "rmf": (0, 570), "rml": (0, 570)}   # (x, ample) del requadre
+DESPL = {"rmf": 70, "rml": 70}      # píxels que s'acosta el dibuix a l'esquerra (les franges no es mouen)
+NX_ESTRET = 425
 HASH0, HASH1 = "8d2f6a4", "5e3a1c9"
 CSS = [
     ".dg-a .band { fill: color-mix(in srgb, var(--c-main) 7%, var(--dg-bg)); stroke: color-mix(in srgb, var(--c-main) 40%, transparent); stroke-width: 1.5; }",
@@ -85,6 +88,10 @@ def pila(s, y, estats):
         pals = ""
         for x, noms in columnes.items():
             pals += stem(x, y - 24, x, y - 13)
+            for j in range(len(noms) - 1):          # pal entre dues etiquetes (el de HEAD va amb ella)
+                if noms[j] != "HEAD":
+                    yt = y - 36 - (len(noms) - 1 - j) * PAS
+                    pals += stem(x, yt + 12, x, yt + PAS - 12)
             for i, nom in enumerate(reversed(noms)):
                 pos.setdefault(nom, {})[m] = (x, y - 36 - i * PAS)
         s.add(pals, vis=(m,))
@@ -133,21 +140,31 @@ def escena_remot():
     # etiquetes locals, apilades damunt del commit
     dos, tres = ["HEAD", "main"], ["HEAD", "main", "origin/main"]
     pila(s, LRP, [{C0: dos}, {C0: dos}, {C0: tres}, {C0: tres}, {C0: dos, C1: ["origin/main"]}, {C1: tres}])
+    # en integrar els canvis, HEAD i main avancen: queda l'estat anterior atenuat i una fletxa fins a on són ara
+    yh, ym = LRP - 36 - PAS, LRP - 36
+    x1, x2, y1, y2 = C0 + 38, C1 - 38, (yh + ym) / 2, (yh + ym) / 2 - PAS
+    d = (x2 - x1) / 2
+    B.fantasma(s, 5, [(C0, yh, "HEAD", "h"), (C0, ym, "main", "m")],
+               [(C0, yh + 12, C0, ym - 12), (C0, ym + 12, C0, LRP - 13)],
+               f'<path class="fletxa" d="M{x1},{y1} C{x1 + d},{y1} {x2 - d},{y2} {x2},{y2} {B.punta(x2, y2, 1, 0)}"/>')
     # fletxes de transferència
     gy1, gy2 = RY + RBH + 3, LY - 3
     # el vincle: discontínua perquè només s'anota on és el remot, no es transfereix res
     s.add(arrow(C0, gy2, gy1, "origin").replace('class="ar"', 'class="ar vincle" style="stroke-dasharray: 4 3"'), vis=(1,))
-    s.add(arrow(C0, gy2, gy1, "git push"), vis=(2,))
-    s.add(arrow(C1, gy1, gy2, "git fetch"), vis=(4,))
-    s.add(f'<text class="al" x="{C1+14}" y="{(gy1+gy2)/2+5}">git fetch + git merge</text>', vis=(5,))
+    s.add(arrow(C0, gy2, gy1, "git push origin main"), vis=(2,))
+    s.add(arrow(C1, gy1, gy2, "git fetch origin"), vis=(4,))
+    s.add(f'<text class="al" style="text-anchor: middle" x="{C1}" y="{(gy1+gy2)/2+5}">'
+          'git fetch origin + git merge origin/main</text>', vis=(5,))
     # notes
     nx = 505
-    s.note(0, "Només hi ha el local", "Encara no coneix cap remot", nx, LRP + 4)
-    s.note(1, "git remote add origin URL", "origin fa referència al remot", 505, RR + 4)
-    s.note(2, "El remot té la branca main", "origin/main ho recorda", nx, RR + 4)
+    ne = NX_ESTRET            # les notes dels dos primers diagrames, més a prop del dibuix (són més estrets)
+    s.note(0, "Només hi ha el local", "Encara no coneix cap remot", ne, LRP + 4)
+    s.note(1, "git remote add origin URL", "origin fa referència al\nrepositori remot especificat", ne, RR + 4)
+    s.note(2, "La branca main s'ha publicat\nen el remot", "", ne, RR - 4)
+    s.note(2, "origin/main fa referència a\nla branca main remota", "", ne, LRP - 40)   # al costat de l'etiqueta
     s.note(3, "El remot ha avançat un commit", "El local no ho sap encara", 495, RR + 4)
     s.note(4, "origin/main avança", "main no s'ha mogut", nx, LRP + 4)
-    s.note(5, "main arriba a origin/main", "Fusió directa: història lineal", nx, LRP + 4)
+    s.note(5, "Incorpora els canvis\nd'origin/main", "En aquest cas, mitjançant\nuna fusió directa", nx, LRP - 24)
     return s
 
 
@@ -180,10 +197,21 @@ def escena_pull_divergent():
     s.add(stem(MGX, Y2 - 21, MGX, Y2 - 13), vis={2})
     s.add(tag(M1X, HEADY, "HEAD", "h") + stem(M1X, HEADY + 13, M1X, TAGY - 13), move=mou)
     s.add(tag(M1X, Y2 - 34, "origin/main", "o") + stem(M1X, Y2 - 21, M1X, Y2 - 13))
-    nx = 520
-    s.note(0, "Cada branca ha avançat", "No es pot fer una fusió directa", nx, 40)
-    s.note(1, "git pull --no-ff", "La història no és lineal", nx, 40)
-    s.note(2, "git pull --rebase", "Història lineal, hash nou", nx, 40)
+    # HEAD i main avancen: queda l'estat anterior atenuat, amb una fletxa fins a on són ara
+    ym = (HEADY + TAGY) / 2
+    ghost = [(M1X, HEADY, "HEAD", "h"), (M1X, TAGY, "main", "m")]
+    pals = [(M1X, HEADY + 13, M1X, TAGY - 13), (M1X, TAGY + 13, M1X, top)]
+    xa, xb = M1X + 38, MGX - 38
+    B.fantasma(s, 1, ghost, pals, B.fletxa_h(xa, xb, ym))
+    xv, r, yb = xb - 22, 10, ym + BAIX          # recorregut amb angles rectes arrodonits, com el del rebase de les branques
+    B.fantasma(s, 2, ghost, pals,
+               f'<path class="fletxa" d="M{xa},{ym} H{xv - r} Q{xv},{ym} {xv},{ym + r} V{yb - r} Q{xv},{yb} {xv + r},{yb} '
+               f'H{xb} {B.punta(xb, yb, 1, 0)}"/>')
+    # notes a la dreta i a sota de les etiquetes (no hi ha lloc a dalt, on es mou HEAD)
+    nx = 530
+    s.note(0, "Les branques han divergit", "No es pot fer una fusió directa", nx, 185)
+    s.note(1, "git pull --no-ff", "S'incorpora amb un commit de fusió", nx + 10, 185)
+    s.note(2, "git pull --rebase", "S'incorpora amb un canvi de base", nx, 100)   # a la dreta, per damunt de HEAD i main, que han baixat
     return s
 
 
@@ -221,7 +249,7 @@ SCENES = _PASSOS
 # en la secció de publicació, el primer pas explica què falta al remot, no com s'ha vinculat
 _rmp = _PASSOS[1]
 _rmp.els = [e for e in _rmp.els if not (e["vis"] == {1} and (e["nota"] or "vincle" in e["svg"]))]
-_rmp.note(1, "El remot no té els canvis locals", "main només està en local", 495, RR + 4)
+_rmp.note(1, "El remot no té els canvis locals", "main només està en local", NX_ESTRET, RR + 4)
 _rmp.steps[0] = ("El remot no té els canvis locals",
                  "`origin` està vinculat, però encara està buit: el _commit_ de `main` només existeix en local.")
 _rmp.cmds[0] = ["# el remot encara és buit"]
@@ -230,6 +258,22 @@ _PASSOS += [_RP.vista("rnf", (0, 1)), _RP.vista("rrb", (0, 2))]
 for _s in _PASSOS:
     _s.diapo_w = 66
     _s.crop = (0, 0, W, _s.h)
+# els diagrames que només tenen notes a la dreta del dibuix, més estrets: sense l'espai buit del mig
+for _s in _PASSOS:
+    if _s.key in ESTRET:
+        # còpies dels elements: les altres vistes de l'escena els comparteixen i no s'han d'estrènyer
+        _dx, _ample = DESPL.get(_s.key, 0), ESTRET[_s.key][1]
+        _els = []
+        for _e in _s.els:
+            _svg = _e["svg"]
+            if _svg.startswith('<rect class="band"'):
+                _svg = _svg.replace(f'width="{BW}"', f'width="{BW - (W - _ample)}"')
+            elif _dx:
+                _svg = f'<g transform="translate({-_dx},0)">{_svg}</g>'
+            _els.append(dict(_e, svg=_svg))
+        _s.els = _els
+        _s.finestra = ESTRET[_s.key]
+        _s.crop = (0, 0, ESTRET[_s.key][1], _s.h)
 FIGS = {"rma": 1, "rmp": 1, "rmf": 1, "rml": 2, "rnf": 1, "rrb": 1}  # pas que mostren els apunts
 EXTRA_CSS = CSS
 
@@ -238,5 +282,4 @@ def write():
     for sc in _PASSOS:
         p = FIGS[sc.key]
         (IMG / f"escena_{sc.key}_{p}.html").write_text(sc.figura(p), encoding="utf-8")
-        if sc.key not in ("rnf", "rrb"):  # no tenen transparència
-            (IMG / f"escena_{sc.key}_diapo.html").write_text(sc.diapo(), encoding="utf-8")
+        (IMG / f"escena_{sc.key}_diapo.html").write_text(sc.diapo(), encoding="utf-8")

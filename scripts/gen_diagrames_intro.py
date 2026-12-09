@@ -229,6 +229,13 @@ def u_clone():
     s.add(text(centre, 18, RM.URL, "ent") + f'<rect class="cx" x="{centre-82}" y="30" width="164" height="70" rx="14"/>'
           f'<text class="cxt" x="{centre}" y="71">{REMOT}</text>' + icona("nuvol", centre - 122, 42, 46))
     s.add(local1(160, 146))
+    # el directori de treball i el repositori local, amb vora taronja: són els que s'omplin en clonar
+    s.add("".join(f'<rect class="bo" x="{cx-82}" y="194" width="164" height="96" rx="14"/>' for cx in (wd, repo)))
+    # descripció (en l'escena i no com a nota, perquè els apunts amaguen les notes dels diagrames sense passos)
+    nx = 125
+    s.add(text(nx, 44, "Es clona el repositori", "n1 n1-2") + text(nx, 63, "al dispositiu", "n1 n1-2")
+          + text(nx, 88, "Es crea un directori amb el", "n2") + text(nx, 107, "contingut i la història", "n2")
+          + text(nx, 126, "del repositori", "n2"))
     s.add(f'<path class="ar" d="M{centre},100 V130 M{wd},185 V130 H{repo} V185"/>'
           + punta(wd, 194, 0, 1) + punta(repo, 194, 0, 1) + text(centre, 150, "git clone"))
     return s

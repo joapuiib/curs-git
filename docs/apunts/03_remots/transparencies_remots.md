@@ -108,3 +108,23 @@ git pull [--ff-only | --no-ff | --rebase] [<remot> [<branca>]]
 ```
 
 --8<-- "docs/apunts/03_remots/img/escena_rml_diapo.html"
+
+---
+
+## Integració amb un _commit_ de fusió
+
+```bash
+git pull --no-ff [<remot> [<branca>]]
+```
+
+--8<-- "docs/apunts/03_remots/img/escena_rnf_diapo.html"
+
+---
+
+## Integració amb un canvi de base
+
+```bash
+git pull --rebase [<remot> [<branca>]]
+```
+
+--8<-- "docs/apunts/03_remots/img/escena_rrb_diapo.html"

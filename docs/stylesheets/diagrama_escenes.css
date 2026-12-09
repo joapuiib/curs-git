@@ -79,6 +79,14 @@ figure:has(> .dgp-conj) { width: 100%; } .dgp-conj { width: 100%; }
 @media screen and (max-width: 44.9375em) { .dgp[data-esc="del"]:not(.dgp-diapo):not(:fullscreen) { max-width: 462px; } }
 @media screen { .dgp[data-esc="ff"]:not(.dgp-diapo):not(:fullscreen) { max-width: min(639px, 81.9%); margin-inline: auto; } .dgp[data-esc="ff"]:not(.dgp-diapo):not(:fullscreen) .dgp-figura .dgp-svg { width: 100%; margin-left: 0; } }
 @media screen and (max-width: 44.9375em) { .dgp[data-esc="ff"]:not(.dgp-diapo):not(:fullscreen) { max-width: 524px; } }
+@media screen { .dgp[data-esc="rma"]:not(.dgp-diapo):not(:fullscreen) { max-width: min(709px, 90.9%); margin-inline: auto; } .dgp[data-esc="rma"]:not(.dgp-diapo):not(:fullscreen) .dgp-figura .dgp-svg { width: 100%; margin-left: 0; } }
+@media screen and (max-width: 44.9375em) { .dgp[data-esc="rma"]:not(.dgp-diapo):not(:fullscreen) { max-width: 582px; } }
+@media screen { .dgp[data-esc="rmp"]:not(.dgp-diapo):not(:fullscreen) { max-width: min(709px, 90.9%); margin-inline: auto; } .dgp[data-esc="rmp"]:not(.dgp-diapo):not(:fullscreen) .dgp-figura .dgp-svg { width: 100%; margin-left: 0; } }
+@media screen and (max-width: 44.9375em) { .dgp[data-esc="rmp"]:not(.dgp-diapo):not(:fullscreen) { max-width: 582px; } }
+@media screen { .dgp[data-esc="rmf"]:not(.dgp-diapo):not(:fullscreen) { max-width: min(695px, 89.1%); margin-inline: auto; } .dgp[data-esc="rmf"]:not(.dgp-diapo):not(:fullscreen) .dgp-figura .dgp-svg { width: 100%; margin-left: 0; } }
+@media screen and (max-width: 44.9375em) { .dgp[data-esc="rmf"]:not(.dgp-diapo):not(:fullscreen) { max-width: 570px; } }
+@media screen { .dgp[data-esc="rml"]:not(.dgp-diapo):not(:fullscreen) { max-width: min(695px, 89.1%); margin-inline: auto; } .dgp[data-esc="rml"]:not(.dgp-diapo):not(:fullscreen) .dgp-figura .dgp-svg { width: 100%; margin-left: 0; } }
+@media screen and (max-width: 44.9375em) { .dgp[data-esc="rml"]:not(.dgp-diapo):not(:fullscreen) { max-width: 570px; } }
 .dgp[data-esc="ini"][data-pas="0"] .br0 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="ini"][data-pas="0"] .br0 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
 .dgp[data-esc="ini"][data-pas="0"] .br1 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); transform: translate(96.6px, 0.0px); }
@@ -755,25 +763,31 @@ figure:has(> .dgp-conj) { width: 100%; } .dgp-conj { width: 100%; }
 .dgp[data-esc="rma"][data-pas="0"] .rm15 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rma"][data-pas="1"] .rm15 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rma"][data-pas="0"] .rm16 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="rma"][data-pas="1"] .rm16 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rma"][data-pas="1"] .rm16 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rma"][data-pas="0"] .rm17 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rma"][data-pas="1"] .rm17 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rma"][data-pas="0"] .rm18 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="rma"][data-pas="1"] .rm18 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rma"][data-pas="1"] .rm18 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rma"][data-pas="0"] .rm19 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rma"][data-pas="1"] .rm19 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="rma"][data-pas="0"] .rm20 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rma"][data-pas="0"] .rm20 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rma"][data-pas="1"] .rm20 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rma"][data-pas="0"] .rm21 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="rma"][data-pas="1"] .rm21 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="rma"][data-pas="0"] .rm22 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rma"][data-pas="1"] .rm21 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rma"][data-pas="0"] .rm22 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rma"][data-pas="1"] .rm22 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rma"][data-pas="0"] .rm23 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="rma"][data-pas="1"] .rm23 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rma"][data-pas="1"] .rm23 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rma"][data-pas="0"] .rm24 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rma"][data-pas="1"] .rm24 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rma"][data-pas="0"] .rm25 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rma"][data-pas="1"] .rm25 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rma"][data-pas="0"] .rm26 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rma"][data-pas="1"] .rm26 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rma"][data-pas="0"] .rm27 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rma"][data-pas="1"] .rm27 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rma"][data-pas="0"] .rm28 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rma"][data-pas="1"] .rm28 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rmp"][data-pas="0"] .rm0 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rmp"][data-pas="1"] .rm0 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rmp"][data-pas="0"] .rm1 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
@@ -818,24 +832,30 @@ figure:has(> .dgp-conj) { width: 100%; } .dgp-conj { width: 100%; }
 .dgp[data-esc="rmp"][data-pas="1"] .rm14 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); transform: translate(0.0px, -30.0px); }
 .dgp[data-esc="rmp"][data-pas="0"] .rm15 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rmp"][data-pas="1"] .rm15 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rmp"][data-pas="0"] .rm16 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rmp"][data-pas="1"] .rm16 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rmp"][data-pas="0"] .rm17 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="rmp"][data-pas="1"] .rm17 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="rmp"][data-pas="0"] .rm18 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="rmp"][data-pas="1"] .rm18 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rmp"][data-pas="1"] .rm17 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rmp"][data-pas="0"] .rm19 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="rmp"][data-pas="1"] .rm19 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rmp"][data-pas="1"] .rm19 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rmp"][data-pas="0"] .rm20 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rmp"][data-pas="1"] .rm20 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rmp"][data-pas="0"] .rm21 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rmp"][data-pas="1"] .rm21 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rmp"][data-pas="0"] .rm22 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="rmp"][data-pas="1"] .rm22 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="rmp"][data-pas="0"] .rm23 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="rmp"][data-pas="1"] .rm23 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rmp"][data-pas="1"] .rm22 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rmp"][data-pas="0"] .rm24 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="rmp"][data-pas="1"] .rm24 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rmp"][data-pas="1"] .rm24 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rmp"][data-pas="0"] .rm25 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="rmp"][data-pas="1"] .rm25 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="rmp"][data-pas="0"] .rmp24 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="rmp"][data-pas="1"] .rmp24 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rmp"][data-pas="1"] .rm25 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rmp"][data-pas="0"] .rm26 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rmp"][data-pas="1"] .rm26 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rmp"][data-pas="0"] .rm27 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rmp"][data-pas="1"] .rm27 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rmp"][data-pas="0"] .rm28 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rmp"][data-pas="1"] .rm28 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rmp"][data-pas="0"] .rmp27 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rmp"][data-pas="1"] .rmp27 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rmf"][data-pas="0"] .rm0 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rmf"][data-pas="1"] .rm0 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rmf"][data-pas="0"] .rm1 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
@@ -885,21 +905,27 @@ figure:has(> .dgp-conj) { width: 100%; } .dgp-conj { width: 100%; }
 .dgp[data-esc="rmf"][data-pas="0"] .rm17 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rmf"][data-pas="1"] .rm17 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rmf"][data-pas="0"] .rm18 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="rmf"][data-pas="1"] .rm18 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rmf"][data-pas="1"] .rm18 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rmf"][data-pas="0"] .rm19 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rmf"][data-pas="1"] .rm19 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rmf"][data-pas="0"] .rm20 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="rmf"][data-pas="1"] .rm20 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rmf"][data-pas="1"] .rm20 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rmf"][data-pas="0"] .rm21 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rmf"][data-pas="1"] .rm21 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rmf"][data-pas="0"] .rm22 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rmf"][data-pas="1"] .rm22 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="rmf"][data-pas="0"] .rm23 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rmf"][data-pas="0"] .rm23 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rmf"][data-pas="1"] .rm23 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rmf"][data-pas="0"] .rm24 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="rmf"][data-pas="1"] .rm24 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rmf"][data-pas="1"] .rm24 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rmf"][data-pas="0"] .rm25 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rmf"][data-pas="1"] .rm25 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rmf"][data-pas="0"] .rm26 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rmf"][data-pas="1"] .rm26 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rmf"][data-pas="0"] .rm27 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rmf"][data-pas="1"] .rm27 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rmf"][data-pas="0"] .rm28 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rmf"][data-pas="1"] .rm28 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rml"][data-pas="0"] .rm0 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rml"][data-pas="1"] .rm0 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rml"][data-pas="2"] .rm0 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
@@ -968,34 +994,43 @@ figure:has(> .dgp-conj) { width: 100%; } .dgp-conj { width: 100%; }
 .dgp[data-esc="rml"][data-pas="2"] .rm15 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); transform: translate(125.0px, 0.0px); }
 .dgp[data-esc="rml"][data-pas="0"] .rm16 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rml"][data-pas="1"] .rm16 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="rml"][data-pas="2"] .rm16 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rml"][data-pas="2"] .rm16 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rml"][data-pas="0"] .rm17 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rml"][data-pas="1"] .rm17 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="rml"][data-pas="2"] .rm17 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rml"][data-pas="2"] .rm17 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rml"][data-pas="0"] .rm18 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="rml"][data-pas="1"] .rm18 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rml"][data-pas="1"] .rm18 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rml"][data-pas="2"] .rm18 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rml"][data-pas="0"] .rm19 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rml"][data-pas="1"] .rm19 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="rml"][data-pas="2"] .rm19 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rml"][data-pas="2"] .rm19 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rml"][data-pas="0"] .rm20 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="rml"][data-pas="1"] .rm20 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rml"][data-pas="1"] .rm20 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rml"][data-pas="2"] .rm20 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rml"][data-pas="0"] .rm21 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rml"][data-pas="1"] .rm21 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="rml"][data-pas="2"] .rm21 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rml"][data-pas="2"] .rm21 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rml"][data-pas="0"] .rm22 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rml"][data-pas="1"] .rm22 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rml"][data-pas="2"] .rm22 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="rml"][data-pas="0"] .rm23 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rml"][data-pas="0"] .rm23 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rml"][data-pas="1"] .rm23 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rml"][data-pas="2"] .rm23 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rml"][data-pas="0"] .rm24 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="rml"][data-pas="1"] .rm24 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rml"][data-pas="1"] .rm24 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rml"][data-pas="2"] .rm24 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rml"][data-pas="0"] .rm25 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rml"][data-pas="1"] .rm25 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="rml"][data-pas="2"] .rm25 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rml"][data-pas="2"] .rm25 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rml"][data-pas="0"] .rm26 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rml"][data-pas="1"] .rm26 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rml"][data-pas="2"] .rm26 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rml"][data-pas="0"] .rm27 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rml"][data-pas="1"] .rm27 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rml"][data-pas="2"] .rm27 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rml"][data-pas="0"] .rm28 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rml"][data-pas="1"] .rm28 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rml"][data-pas="2"] .rm28 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rnf"][data-pas="0"] .rp0 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rnf"][data-pas="0"] .rp0 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
 .dgp[data-esc="rnf"][data-pas="1"] .rp0 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
@@ -1036,12 +1071,20 @@ figure:has(> .dgp-conj) { width: 100%; } .dgp-conj { width: 100%; }
 .dgp[data-esc="rnf"][data-pas="1"] .rp9 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); transform: translate(140.0px, 0.0px); }
 .dgp[data-esc="rnf"][data-pas="0"] .rp10 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rnf"][data-pas="1"] .rp10 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="rnf"][data-pas="0"] .rp11 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="rnf"][data-pas="1"] .rp11 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rnf"][data-pas="0"] .rp11 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rnf"][data-pas="1"] .rp11 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rnf"][data-pas="0"] .rp12 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="rnf"][data-pas="1"] .rp12 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rnf"][data-pas="1"] .rp12 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rnf"][data-pas="0"] .rp13 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rnf"][data-pas="1"] .rp13 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rnf"][data-pas="0"] .rp14 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rnf"][data-pas="1"] .rp14 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rnf"][data-pas="0"] .rp15 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rnf"][data-pas="1"] .rp15 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rnf"][data-pas="0"] .rp16 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rnf"][data-pas="1"] .rp16 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rnf"][data-pas="0"] .rp17 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rnf"][data-pas="1"] .rp17 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rrb"][data-pas="0"] .rp0 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rrb"][data-pas="0"] .rp0 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
 .dgp[data-esc="rrb"][data-pas="1"] .rp0 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
@@ -1083,12 +1126,20 @@ figure:has(> .dgp-conj) { width: 100%; } .dgp-conj { width: 100%; }
 .dgp[data-esc="rrb"][data-pas="1"] .rp9 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); transform: translate(140.0px, 134.0px); }
 .dgp[data-esc="rrb"][data-pas="0"] .rp10 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rrb"][data-pas="1"] .rp10 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="rrb"][data-pas="0"] .rp11 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rrb"][data-pas="0"] .rp11 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rrb"][data-pas="1"] .rp11 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rrb"][data-pas="0"] .rp12 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rrb"][data-pas="1"] .rp12 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rrb"][data-pas="0"] .rp13 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="rrb"][data-pas="1"] .rp13 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rrb"][data-pas="1"] .rp13 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rrb"][data-pas="0"] .rp14 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rrb"][data-pas="1"] .rp14 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rrb"][data-pas="0"] .rp15 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rrb"][data-pas="1"] .rp15 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rrb"][data-pas="0"] .rp16 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rrb"][data-pas="1"] .rp16 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rrb"][data-pas="0"] .rp17 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rrb"][data-pas="1"] .rp17 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="ka"][data-pas="0"] .ka0 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="ka"][data-pas="1"] .ka0 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="ka"][data-pas="2"] .ka0 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
@@ -1363,6 +1414,8 @@ figure:has(> .dgp-conj) { width: 100%; } .dgp-conj { width: 100%; }
 .dgp[data-esc="rc"][data-pas="0"] .rc0 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rc"][data-pas="0"] .rc1 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rc"][data-pas="0"] .rc2 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rc"][data-pas="0"] .rc3 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="rc"][data-pas="0"] .rc4 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="aam"][data-pas="0"] .aam0 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="aam"][data-pas="0"] .aam0 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
 .dgp[data-esc="aam"][data-pas="1"] .aam0 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }

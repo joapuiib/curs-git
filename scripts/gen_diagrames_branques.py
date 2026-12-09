@@ -152,9 +152,11 @@ class Scene:
             e = escape(text, quote=False)
             return f'<tspan class="codi">{e}</tspan>' if text.startswith("git ") else R.amb_codi(e)
 
-        self.add(f'<text class="n1 n1-2" x="{x}" y="{y}">{linia(l1)}</text>'
-                 + "".join(f'<text class="n2" x="{x}" y="{y + 19 * (k + 1)}">{R.amb_codi(escape(t, quote=False))}</text>'
-                           for k, t in enumerate(l2.split("\n"))), vis={step}, nota=True)    # `\n` separa línies
+        # `\n` separa línies, tant en el títol com en l'explicació
+        t1, t2 = (l1.split("\n") if l1 else []), (l2.split("\n") if l2 else [])      # sense títol, només l'explicació
+        self.add("".join(f'<text class="n1 n1-2" x="{x}" y="{y + 19 * k}">{linia(t)}</text>' for k, t in enumerate(t1))
+                 + "".join(f'<text class="n2" x="{x}" y="{y + 19 * (len(t1) + k)}">{R.amb_codi(escape(t, quote=False))}</text>'
+                           for k, t in enumerate(t2)), vis={step}, nota=True)
 
     def svg(self, diapo=False):
         x, ample = self.finestra or (0, self.w)
@@ -507,6 +509,7 @@ def main():
     import gen_diagrames_intro as IN
     import gen_diagrames_avancat as AV
     css += RM.EXTRA_CSS + FK.EXTRA_CSS + IN.EXTRA_CSS + AV.EXTRA_CSS
+    FINESTRES.update(RM.ESTRET)
     for key, (_, ample) in FINESTRES.items():
         sel = f'.dg[data-esc="{key}"]:not(.dg-diapo):not(:fullscreen)'
         # mateixa escala que les escenes de 640 d'ample, que ocupen la columna fins a 780 px (.dg-interactiu)
