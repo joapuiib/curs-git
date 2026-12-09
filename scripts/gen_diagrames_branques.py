@@ -11,6 +11,7 @@ Eixida: docs/stylesheets/diagrama_escenes.css i docs/apunts/02_branques/img/esce
 from html import escape
 from pathlib import Path
 
+import math
 import gen_diagrama_rebase as R
 
 ROOT = R.ROOT
@@ -49,16 +50,44 @@ def node(x, y, lane, msg, h, side="below"):
     return f'<circle class="nd n-{lane}" cx="{x}" cy="{y}" r="{HW}"/>{txt}'
 
 
+def dash_edge(svg, dash=9.0, gap=GAP):
+    """Patró de traços d'una aresta, amb la mateixa separació (`gap`) entre els traços i amb els nodes.
+
+    Les arestes `toca` comencen enganxades al node d'origen, però acaben `GAP` abans del de destinació:
+    es deixa un buit inicial de `gap` perquè els dos extrems queden igual. Retorna (dasharray, dashoffset)
+    en unitats de pathLength=100.
+    """
+    import re
+    d = re.search(r'class="edge[^>]*? d="([^"]+)"', svg).group(1)
+    pts = [tuple(map(float, m.split(","))) for m in re.findall(r"-?[\d.]+,-?[\d.]+", d)]
+    long, i, prev = 0.0, 0, None
+    for c in re.findall(r"[MLQ]", d):
+        n = 2 if c == "Q" else 1
+        seg = pts[i:i + n]
+        i += n
+        if prev is not None:
+            ctrl = [prev] + seg
+            corda = math.dist(ctrl[0], ctrl[-1])
+            poli = sum(math.dist(a, b) for a, b in zip(ctrl, ctrl[1:]))
+            long += (corda + poli) / 2 if c == "Q" else corda
+        prev = seg[-1]
+    s = gap if "toca" in svg.split(">")[0] or ' toca"' in svg else 0
+    n = max(1, round((long - s + gap) / (dash + gap)) - 1)
+    dash = (long - s - n * gap) / (n + 1)
+    u = 100 / long
+    return f"{dash * u:.3f} {gap * u:.3f}; stroke-dashoffset: {-s * u:.3f}"
+
+
 def edge_h(child, parent, lane):
     (cx, cy), (px, py) = child, parent
-    return f'<path class="edge e-{lane}" pathLength="100" d="M{cx-HW},{cy} L{px+HW+GAP},{py}"/>'
+    return f'<path class="edge e-{lane} toca" pathLength="100" d="M{cx-HW},{cy} L{px+HW+GAP},{py}"/>'
 
 
 def edge_down(child, px, end_y, lane):
     """Branca que ix cap avall: horitzontal des del fill, corba i vertical fins a `end_y`."""
     cx, cy = child
     d = f"M{cx-HW},{cy} L{px+RAD},{cy} Q{px},{cy} {px},{cy-RAD} L{px},{end_y}"
-    return f'<path class="edge e-{lane}" pathLength="100" d="{d}"/>'
+    return f'<path class="edge e-{lane} toca" pathLength="100" d="{d}"/>'
 
 
 def edge_merge(src, dst, lane):
@@ -215,7 +244,7 @@ class Scene:
                     else:
                         out.append(f'{sel} .nd {{ transform: scale(.3); transition: transform 0s .2s, fill .5s; }}')
                 if m in e["dim"]:
-                    out.append(f'{sel} .edge {{ stroke-dasharray: 3 3; }}')
+                    out.append(f'{sel} .edge {{ stroke-dasharray: {dash_edge(e["svg"])}; stroke-linecap: butt; }}')
                 if m in e["recolor"]:             # canvi de color sense amagar l'element
                     c = e["recolor"][m]
                     tn = {"m": "main", "p": "feat"}[c]

@@ -31,6 +31,9 @@ EXTRA_CSS = [
       f'.dg[data-esc="{k}"][data-pas="1"] .res.esv {{ fill-opacity: 0 !important; stroke-dasharray: 5 4; }} '
       f'.dg[data-esc="{k}"][data-pas="1"] .res-s.esv {{ opacity: 0; }}' for k in ("asp", "asd")],
     ".dg-a .orfes { fill: none; stroke: #d64545; stroke-width: 2.5; }",
+    ".dg-a .agrupa { fill: none; stroke: var(--c-b); stroke-width: 2.5; stroke-dasharray: 7 5; }",
+    ".dg-a .agrupa-f { fill: none; stroke: var(--c-b); stroke-width: 3; stroke-linecap: butt; stroke-dasharray: 8 5; }",
+    ".dg-a .agrupa-p { fill: var(--c-b); stroke: var(--c-b); stroke-width: 2; stroke-linejoin: round; }",
     ".dg-a .lg { font-size: 13px; text-anchor: start; }",
     ".dg-a .lg .codi { font-family: var(--mono); font-weight: 700; }",
     ".dg-a .res-s { font-size: 11px; font-family: var(--mono); text-anchor: middle; fill: var(--dg-muted); }",
@@ -83,12 +86,17 @@ def escena_amend():
     ini, a, c = XS[:3]
     s.add(node(ini, Y, "m", "Commit inicial", "c73703f"))
     s.add(edge_h((a, Y), (ini, Y), "m") + node(a, Y, "m", "Canvi A", "4f61eca"))
-    # l'original baixa i queda orfe; el nou ocupa el seu lloc
-    s.add(node(c, Y, "m", "Canvi C", "348d5ee"), move={1: (0, Y2 - Y)}, dim={1})
-    s.add(edge_h((c, Y), (a, Y), "m"), vis={0})
-    s.add(edge_down((c, Y2), a, Y + B.HH + B.GAP + 40, "m"), vis={1}, dim={1})
-    s.add(edge_h((c, Y), (a, Y), "p") + node(c, Y, "p", "Canvi B", "b1a44c4"), vis={1})
-    branca(s, "main", "m", (c, c), head=True)
+    # l'original es queda al seu lloc (atenuat); el nou apareix a la fila de baix i main el segueix
+    n = XS[3]
+    s.add(node(c, Y, "m", "Canvi C", "348d5ee") + edge_h((c, Y), (a, Y), "m"), dim={1})
+    s.add(edge_down((n, Y2), a, Y + B.HH + B.GAP + 40, "p") + node(n, Y2, "p", "Canvi B", "b1a44c4"), vis={1})
+    mv = {1: (n - c, Y2 - Y)}
+    s.add(tag(c, Y - 36, "main", "m"), move=mv)
+    s.add(tag(c, Y - 68, "HEAD", "h"), move=mv)
+    s.add(stem(c, Y - 24, c, Y - B.HH - 2), vis={0})
+    s.add(stem(n, Y2 - 24, n, Y2 - B.HH - 2), vis={1})
+    s.add(stem(c, Y - 56, c, Y - 48), vis={0})
+    s.add(stem(n, Y2 - 56, n, Y2 - 48), vis={1})
     notes(s, ("L'últim commit té un missatge erroni", "Es vol canviar Canvi C per Canvi B"),
           ('git commit --amend -m "Canvi B"', "Es crea un commit nou i l'original queda orfe"))
     return s
@@ -155,8 +163,14 @@ def escena_squash():
     s.add(edge_h((c3, Y2), (c2, Y2), "b") + node(c3, Y2, "b", "Canvi C", "824cb01"))
     s.add(tag(c3, Y2 - 36, "canvis", "b"))
     s.add(stem(c3, Y2 - 24, c3, Y2 - B.HH - 2))
+    # els tres commits que s'ajunten en un
+    s.add(f'<rect class="agrupa" x="{c1-38}" y="{Y2-20}" width="{c3-c1+76}" height="78" rx="26"/>', vis={1, 2})
+    # fletxa del grup cap als canvis preparats (pas 2) i al commit únic que en resulta (pas 3)
+    xe = c1 + B.HW + 5
+    s.add(f'<path class="agrupa-f" d="M{c2},{Y2-22} L{c2},{Y+14} Q{c2},{Y} {c2-14},{Y} L{xe+8},{Y}"/>'
+          f'<path class="agrupa-p" d="M{xe},{Y} L{xe+11},{Y-6.5} L{xe+11},{Y+6.5} Z"/>', vis={1, 2})
     # els canvis preparats encara no són cap commit
-    s.add(f'<circle class="pendent" cx="{c1}" cy="{Y}" r="{B.HW}"/>'
+    s.add(f'<circle class="pendent" cx="{c1}" cy="{Y}" r="{B.HW - 1.25}"/>'
           f'<text class="msg" x="{c1}" y="{Y+32}">Canvis preparats</text>'
           f'<text class="hash" x="{c1}" y="{Y+47}">sense commit</text>', vis={1})
     s.add(edge_h((c1, Y), (ini, Y), "p") + node(c1, Y, "p", "Canvis A, B i C", "00b7e27"), vis={2})
