@@ -17,6 +17,8 @@ matrix:
           - '.arithmatex, .md-nav__link, .md-footer-custom-text, .md-source__repository, .headerlink, .md-icon'
           - 'span.filename'
           - '.spell-ignore'
+          # hashes i ordres dins dels diagrames
+          - 'svg .hash, svg .codi'
           - '.md-footer__link--prev'
           - '.md-footer__link--next'
           - '.md-author'

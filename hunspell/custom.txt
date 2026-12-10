@@ -1,4 +1,5 @@
 -
+·
 Atlassian
 Bitbucket
 by-nc-sa
@@ -21,6 +22,7 @@ gitconfig
 gitflow
 Gitflow
 GitGraph
+github
 GitHub
 gitignore
 GitLab
@@ -33,6 +35,7 @@ intermodular
 JDK
 JetBrains
 Jira
+joapuiib
 Kanban
 l'
 LICENSE
@@ -42,6 +45,7 @@ macOS
 MaterialX
 md
 MkDocs
+mkdocs-material
 MoureDev
 OneDrive
 OneFlow
@@ -58,12 +62,15 @@ Quickstart
 README
 rebase
 rebasing
+renumeren
 Roadmap
 RSA
 ruleset
 Rulesets
 semilineal
+semilineals
 SemVer
+squidfunk
 StackOverflow
 TODO
 untracked
