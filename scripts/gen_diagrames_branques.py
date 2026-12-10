@@ -566,8 +566,14 @@ def main():
                    f"{sel} .dg-figura .dg-svg {{ width: 100%; margin-left: 0; }} }}")
         # en mòbil, tota l'amplada disponible, però sense passar d'escala 1
         css.append(f"@media screen and (max-width: 44.9375em) {{ {sel} {{ max-width: {ample}px; }} }}")
+    # el diagrama del rebase (574 d'ample) tampoc no s'amplia: mateixa escala que els de 640
+    css.append("@media screen { #diagrama-rebase.dg-interactiu:not(.dg-diapo):not(:fullscreen) { max-width: 700px; } }")
     for sc in SCENES + RM.SCENES + FK.SCENES + IN.SCENES + AV.SCENES + ES.SCENES:
         css.append(sc.css())
+        if sc.w > 640:
+            # mateixa mida de lletra que les escenes de 640 d'ample: el diagrama creix en lloc d'encongir el text
+            css.append(f"@media screen {{ .dg-interactiu[data-esc=\"{sc.key}\"]:not(.dg-diapo):not(:fullscreen) "
+                       f"{{ max-width: {sc.w * 780 / 640:.0f}px; }} }}")
     (ROOT / "docs/stylesheets/diagrama_escenes.css").write_text(R.pref("\n".join(css)) + "\n", encoding="utf-8")
     # només el que s'inclou: la figura de cada secció s'obri en l'últim pas
     for sc in SCENES:

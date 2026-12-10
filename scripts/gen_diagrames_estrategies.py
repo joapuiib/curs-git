@@ -261,7 +261,6 @@ EXTRA_CSS += [".dg-a .n-r { fill: var(--c-note); } .dg-a .e-r { stroke: var(--c-
 
 
 # el dibuix de Gitflow és més ample que la resta i s'escala més: el text del pas va més gran
-EXTRA_CSS.append('.dg-a[data-esc="egf"] .dg-svg .n1 { font-size: 20px; } .dg-a[data-esc="egf"] .dg-svg .n2 { font-size: 17px; }')
 
 
 def unio_avall(src, dst, lane):
@@ -478,8 +477,6 @@ def tecnica_no_ff_squash():
 
 
 # el text de cada pas va més gran, perquè estos dibuixos són amples i s'escalen més
-EXTRA_CSS.append(", ".join(f'.dg-a[data-esc="{k}"] .dg-svg .n1' for k in ("ir", "in", "is", "im")) + " { font-size: 19px; }")
-EXTRA_CSS.append(", ".join(f'.dg-a[data-esc="{k}"] .dg-svg .n2' for k in ("ir", "in", "is", "im")) + " { font-size: 16px; }")
 
 
 TECNIQUES = [tecnica_rebase_ff(), tecnica_rebase_no_ff(), tecnica_squash(), tecnica_no_ff_squash()]
@@ -883,9 +880,6 @@ def vista_rebase_no_ff(key="ern"):
 VISTES = [vista_squash(), vista_rebase_ff(), vista_rebase_no_ff()]
 # les mateixes visions generals, repetides en la comparativa (cada inclusió necessita el seu identificador)
 VISTES += [escena_gitflow("cgf"), vista_squash("csq"), vista_rebase_ff("crf"), vista_rebase_no_ff("crn")]
-EXTRA_CSS.append('.dg-a[data-esc="cgf"] .dg-svg .n1 { font-size: 20px; } .dg-a[data-esc="cgf"] .dg-svg .n2 { font-size: 17px; }')
-for k in ("esq", "erf", "ern", "csq", "crf", "crn"):
-    EXTRA_CSS.append(f'.dg-a[data-esc="{k}"] .dg-svg .n1 {{ font-size: 20px; }} .dg-a[data-esc="{k}"] .dg-svg .n2 {{ font-size: 17px; }}')
 
 
 # diagrames sense el text davall
