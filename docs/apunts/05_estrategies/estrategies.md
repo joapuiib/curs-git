@@ -33,14 +33,10 @@ No obstant això, utilitzar una estratègia de ramificació pot suposar una sobr
 en projectes xicotets o amb poques persones. És important adaptar la metodologia a les necessitats
 del projecte i no seguir-la de manera estricta si no aporta valor afegit.
 
-!!! note "No cal utilitzar tots els tipus de branques."
-    Per exemple, en projectes xicotets, potser no cal una branca de desenvolupament `develop`
-    ni branques de llançament `release/*`.
 
-
-## Branques amb un propòsit únic
-Les estratègies de ramificació més habituals es basen a crear diferents _tipologies_ de branques,
-cadascuna amb un __propòsit concret__ i una sèrie de regles per a crear-les, incorporar-les i eliminar-les:
+## Tipus de branques
+Les estratègies de ramificació es basen a crear diferents _tipologies_ de branques, cadascuna amb
+un __propòsit concret__ i unes regles per a crear-les, integrar-les i eliminar-les.
 
 - __[Branca principal](#branca-principal-i-de-desenvolupament) (`main`)__: branca on es troba
     la __versió estable__ del projecte.
@@ -75,8 +71,22 @@ cadascuna amb un __propòsit concret__ i una sèrie de regles per a crear-les, i
     - Es creen a partir de la branca `main`.
     - Es fusionen amb les branques `develop` i `main` una vegada acabades.
 
+La següent taula resumeix d'on ix cada branca i on s'integra.
 
-## Branca principal i de desenvolupament
+| Branca | Es crea a partir de | S'integra en | S'elimina |
+| --- | --- | --- | --- |
+| [Principal](#branca-principal-i-de-desenvolupament) (`main`) | – | – | No |
+| [Desenvolupament](#branca-principal-i-de-desenvolupament) (`develop`) | `main` | `main` | No |
+| [Funcionalitat](#branques-de-funcionalitat) (`feature/*`) | `develop` | `develop` | Sí |
+| [Llançament](#branques-de-llancament) (`release/*`) | `develop` | `develop` i `main` | Sí |
+| [Correcció](#branques-de-correccio) (`hotfix/*`) | `main` | `main` i `develop` | Sí |
+/// table-caption | #taula-tipus-branques : Tipus de branques.
+
+!!! note "No cal utilitzar tots els tipus de branques."
+    Per exemple, en projectes xicotets, potser no cal una branca de desenvolupament `develop`
+    ni branques de llançament `release/*`.
+
+### Branca principal i de desenvolupament
 La __branca principal__ és la branca on es troba la versió publicada i estable del projecte.
 Normalment s'anomena `main`.
 
@@ -88,7 +98,7 @@ no s'han publicat. Normalment s'anomena `dev`, `develop` o `development`.
 /// figure-caption | #figure-main-develop : Branca principal i de desenvolupament.
 
 
-## Branques de funcionalitat
+### Branques de funcionalitat
 Les __branques de funcionalitat__ són les branques on cada persona de l'equip fa les seues contribucions,
 de manera __paral·lela i independent__ de la resta.
 
@@ -120,12 +130,261 @@ El flux de treball amb aquestes branques és el següent:
         > per a evitar resolucions de conflictes enormes en el moment d'integrar-les.
 
 
-### Integració
-Per a integrar les funcionalitats en la branca de desenvolupament `develop`, se segueix un procés
-que varia en alguns passos segons la tècnica d'integració, explicada en els apartats següents.
-Selecciona un pas de la llista per a vore com canvia el repositori.
+### Branques de llançament
+Les __branques de llançament__ són branques temporals que s'utilitzen per a preparar el llançament d'una versió.
+Normalment, el seu prefix és `release/`.
 
-=== ":lucide-thumbs-up:{ .text-success title="Opció recomanada" } `merge --squash --ff-only`"
+Aquestes branques s'utilitzen per a fer tasques específiques de preparació del llançament, com ara:
+
+- __Versió__: actualitzar la versió del projecte.
+- __Configuració__: preparar paràmetres de configuració específics per al llançament.
+
+!!! tip "Si el teu projecte no necessita tasques específiques per a preparar el llançament, pots prescindir d'aquestes branques i fusionar directament la branca de desenvolupament `develop` amb la branca principal `main`."
+
+El flux de treball amb aquestes branques és el següent:
+
+1. Es creen a partir de la branca de desenvolupament `develop`.
+2. Es fan les tasques de preparació del llançament.
+3. [S'integren](#integracio) en les branques `develop` i `main`.
+4. Es crea una __:lucide-tag: etiqueta__ amb la versió publicada.
+5. Es poden eliminar després d'integrar-les.
+
+--8<-- "docs/apunts/05_estrategies/img/escena_rel_3.html"
+/// figure-caption | #figure-release : Branques de llançament.
+
+
+### Branques de correcció
+Les __branques de correcció__ són branques temporals que s'utilitzen per a corregir errors crítics
+en el codi estable del projecte, quan la correcció no pot esperar a la versió següent.
+Normalment, el seu prefix és `hotfix/`.
+
+!!! danger "Aquestes branques només s'han d'utilitzar per a corregir errors crítics que afecten la versió publicada del projecte i que s'han de corregir immediatament."
+    Aquestes branques poden dificultar el flux de treball, sobretot si es vol mantindre
+    una __història lineal__ del projecte.
+
+El flux de treball amb aquestes branques és el següent:
+
+1. Es creen a partir de la branca principal `main`.
+2. Es fan les correccions necessàries.
+3. [S'integren](#integracio) en les branques `main` i `develop`.
+4. Es poden eliminar després d'integrar-les.
+
+--8<-- "docs/apunts/05_estrategies/img/escena_hot_3.html"
+/// figure-caption | #figure-hotfix : Branques de correcció.
+
+
+## Estratègies de ramificació { #integracio }
+En aquesta secció es presenten quatre estratègies, que es diferencien en la manera d'__integrar__
+les branques, és a dir, d'incorporar els canvis d'una branca en una altra.
+
+### Procés general
+Siga quina siga l'estratègia, per a integrar una branca d'origen en una branca de destí
+se segueixen els passos següents:
+
+1. __Actualitza la branca de destí__ amb els canvis del repositori remot.
+2. __Actualitza la branca d'origen__ amb els canvis de la branca de destí.
+3. __Integra__ la branca d'origen en la branca de destí.
+4. __Publica__ la branca de destí.
+5. __Elimina__ la branca d'origen, si és temporal.
+
+!!! tip "Per a evitar conflictes i errors, configura `git pull` perquè només incorpore canvis de manera __directa (_fast-forward_)__."
+    ```bash
+    git config [--global] pull.ff only
+    ```
+
+!!! danger "És possible que, mentre feies aquest procés, altres persones hagen publicat canvis nous en la branca `develop`."
+    En aquest cas, la teua branca `develop` no està actualitzada i no es pot publicar.
+    Cal tornar la branca `develop` a l'estat del repositori remot i repetir el procés d'integració.
+
+    ```bash
+    git checkout develop
+    git fetch
+    git reset --hard origin/develop
+    ```
+
+    L'ordre `reset` descarta el _commit_ d'integració local, que es torna a crear en repetir el procés.
+
+
+### `merge --no-ff` { #merge-no-ff }
+__Gitflow__ és una de les estratègies de ramificació més conegudes i utilitzades en projectes
+de desenvolupament de programari. Es basa en la creació de les branques `main`, `develop`,
+`feature/*`, `release/*` i `hotfix/*`.
+
+La particularitat d'aquesta estratègia és que __totes les fusions de branques__ es fan amb
+`merge --no-ff`, tant les de les branques `feature/*` en `develop` com les de les branques `release/*`
+i `hotfix/*`. D'aquesta manera, es conserva la història de cada branca, que s'incorpora amb un
+__commit de fusió__.
+
+--8<-- "docs/apunts/05_estrategies/img/escena_egf_5.html"
+/// figure-caption | #figure-gitflow : Esquema de branques amb Gitflow.
+
+Les característiques d'aquesta estratègia són:
+
+- __Històric complet__: manté tot l'històric de canvis[^1].
+- __Història no lineal__: els _commits_ de fusió fan que la història no siga lineal.
+- __Fàcil de revertir__: per a revertir una funcionalitat, només cal revertir un únic _commit_.
+- __Difícil de seguir__: en projectes amb moltes funcionalitats, la història pot ser difícil de seguir.
+
+#### Funcionalitats { #funcionalitats-no-ff }
+```bash
+git checkout develop
+git merge --no-ff feature/A
+```
+
+/// html | div.dgp-llista[data-diagrama=escena-enf-1 data-base="0"]
+
+1. __Estat inicial.__
+    `develop` i `feature/A` han avançat per separat des del mateix _commit_.
+2. __`git merge --no-ff feature/A`.__
+    Es crea un _commit_ de fusió en `develop` que manté la branca visible en la història.
+3. __`git branch -D feature/A`.__
+    S'elimina la branca, però els seus _commits_ es conserven en la història de `develop`.
+///
+
+--8<-- "docs/apunts/05_estrategies/img/escena_enf_1.html"
+/// figure-caption | #figure-merge-no-ff : Fusió de branques amb `merge --no-ff`.
+
+??? example "Exemple: Integració d'una funcionalitat, pas a pas"
+    Selecciona un pas de la llista per a vore com canvia el repositori.
+
+    /// html | div.dgp-llista[data-diagrama=escena-eim-0 data-base="0"]
+
+    1. __Estat inicial.__
+        La branca `develop` té nous canvis en el repositori remot.
+
+    2. __Actualitza `develop`.__
+        Es descarrega el _commit_ nou i la branca local avança fins a `origin/develop`.
+
+        ```bash
+        git checkout develop
+        git pull --ff-only
+        ```
+
+    3. __Actualitza `feature/A`.__
+        No és necessari, però es recomana per a mantindre la branca actualitzada. Els canvis nous de `develop` s'incorporen amb un _commit_ de fusió.
+
+        ```bash
+        git checkout feature/A
+        git merge --no-ff develop
+        ```
+
+    4. __Integra la funcionalitat.__
+        Un _commit_ de fusió manté la branca visible en la història.
+
+        ```bash
+        git checkout develop
+        git merge --no-ff feature/A
+        ```
+
+    5. __Publica els canvis.__
+        La branca `develop` del remot avança.
+
+        ```bash
+        git push
+        ```
+
+    6. __Elimina la branca.__
+        S'elimina del repositori local i del remot. Els seus _commits_ es conserven en la història de `develop`.
+
+        ```bash
+        git branch -D feature/A
+        git push -d origin feature/A
+        ```
+
+    ///
+
+    --8<-- "docs/apunts/05_estrategies/img/escena_eim_0.html"
+
+#### Llançaments { #llancaments-no-ff }
+La branca `release/*` es fusiona en `develop` i en `main` amb un _commit_ de fusió.
+
+```bash
+git checkout develop
+git merge --no-ff release/v1.2.0
+
+git checkout main
+git merge --no-ff release/v1.2.0
+git tag -a v1.2.0 -m "Versió 1.2.0"
+
+# Elimina la branca temporal
+git branch -d release/v1.2.0
+```
+
+--8<-- "docs/apunts/05_estrategies/img/escena_rgf_3.html"
+/// figure-caption | #figure-gitflow-release : Branca de llançament amb `merge --no-ff`.
+
+#### Correccions { #correccions-no-ff }
+La branca `hotfix/*` es fusiona en `main` i en `develop` amb un _commit_ de fusió.
+
+```bash
+git checkout main
+git merge --no-ff hotfix/issue-241
+git tag -a v1.2.1 -m "Versió 1.2.1"
+
+git checkout develop
+git merge --no-ff hotfix/issue-241
+
+# Elimina la branca temporal
+git branch -d hotfix/issue-241
+```
+
+--8<-- "docs/apunts/05_estrategies/img/escena_hgf_3.html"
+/// figure-caption | #figure-gitflow-hotfix : Branca de correcció amb `merge --no-ff`.
+
+
+### `merge --squash --ff-only` { #merge-squash-ff-only }
+Aquesta estratègia consisteix a integrar les branques de funcionalitat i de llançament amb
+`merge --squash --ff-only`, de manera que tots els _commits_ de cada branca es fusionen en un
+__únic _commit___.
+
+!!! recommend "Aquesta és l'estratègia recomanada."
+
+--8<-- "docs/apunts/05_estrategies/img/escena_esq_5.html"
+/// figure-caption | #figure-estrategia-squash : Esquema de branques amb `merge --squash --ff-only`.
+
+Les característiques d'aquesta estratègia són:
+
+- __Històric parcial__: no manté tot l'històric de canvis[^1].
+- __Història lineal__: cada funcionalitat ocupa un únic _commit_ en la branca `develop`.
+- __Fàcil de revertir__: per a revertir una funcionalitat, només cal revertir un únic _commit_.
+- __Revisió senzilla__: facilita la revisió de codi, ja que tots els canvis es troben en un únic _commit_.
+- __Menys soroll__: evita la sobrecàrrega de _commits_ en la branca de desenvolupament `develop`.
+- __Llibertat en la branca de funcionalitat__: l'equip de desenvolupament no s'ha de preocupar
+    de com queda la història de la branca de funcionalitat i pot fer _micro-commits_,
+    ja que desapareixen quan la branca s'esborra després d'integrar-la.
+
+#### Funcionalitats { #funcionalitats-squash }
+```bash
+git checkout develop
+git merge --squash --ff-only feature/A
+git commit -m <missatge>
+```
+
+--8<-- "docs/apunts/05_estrategies/img/escena_is_1.html"
+/// figure-caption | #figure-merge-squash : Fusió de branques amb `merge --squash --ff-only`.
+
+Si la branca de funcionalitat no està actualitzada respecte de la branca de desenvolupament,
+es considera una bona pràctica integrar primer els canvis de `develop` en la branca de funcionalitat.
+A més, en aquest procés es poden resoldre els conflictes, si n'hi ha.
+Per a fer aquesta integració, es recomana utilitzar `git merge --no-ff`:
+
+```bash
+git checkout feature/A
+git merge --no-ff develop
+git checkout develop
+git merge --squash --ff-only feature/A
+git commit -m <missatge>
+```
+
+--8<-- "docs/apunts/05_estrategies/img/escena_im_2.html"
+/// figure-caption | #figure-merge-no-ff-squash : Fusió de branques amb `merge --no-ff` + `merge --squash --ff-only`.
+
+Com que la branca de funcionalitat s'elimina després de la fusió,
+no importa si la seua història queda neta o no.
+
+??? example "Exemple: Integració d'una funcionalitat, pas a pas"
+    Selecciona un pas de la llista per a vore com canvia el repositori.
+
     /// html | div.dgp-llista[data-diagrama=escena-eis-0 data-base="0"]
 
     1. __Estat inicial.__
@@ -175,56 +434,96 @@ Selecciona un pas de la llista per a vore com canvia el repositori.
 
     --8<-- "docs/apunts/05_estrategies/img/escena_eis_0.html"
 
-=== "`merge --no-ff`"
-    /// html | div.dgp-llista[data-diagrama=escena-eim-0 data-base="0"]
+#### Llançaments { #llancaments-squash }
+La branca `release/*` s'integra primer en `develop` com qualsevol funcionalitat i, després,
+`main` avança de manera directa fins a `develop`.
 
-    1. __Estat inicial.__
-        La branca `develop` té nous canvis en el repositori remot.
+Perquè la fusió amb `--squash --ff-only` siga possible, la branca `release/*` ha d'estar actualitzada.
+Si `develop` ha avançat, primer cal incorporar-ne els canvis:
 
-    2. __Actualitza `develop`.__
-        Es descarrega el _commit_ nou i la branca local avança fins a `origin/develop`.
+```bash
+git checkout release/v1.2.0
+git merge --no-ff develop
+```
 
-        ```bash
-        git checkout develop
-        git pull --ff-only
-        ```
+Després, s'integra el llançament:
 
-    3. __Actualitza `feature/A`.__
-        No és necessari, però es recomana per a mantindre la branca actualitzada. Els canvis nous de `develop` s'incorporen amb un _commit_ de fusió.
+```bash
+git checkout develop
+git merge --squash --ff-only release/v1.2.0
+git commit
 
-        ```bash
-        git checkout feature/A
-        git merge --no-ff develop
-        ```
+git checkout main
+git merge --ff-only develop
+git tag -a v1.2.0 -m "Versió 1.2.0"
 
-    4. __Integra la funcionalitat.__
-        Un _commit_ de fusió manté la branca visible en la història.
+# Elimina la branca temporal
+git branch -D release/v1.2.0
+```
 
-        ```bash
-        git checkout develop
-        git merge --no-ff feature/A
-        ```
+--8<-- "docs/apunts/05_estrategies/img/escena_rsq_3.html"
+/// figure-caption | #figure-squash-release : Branca de llançament amb `merge --squash --ff-only`.
 
-    5. __Publica els canvis.__
-        La branca `develop` del remot avança.
+!!! warning "En avançar `main` fins a `develop`, es publica tot el que conté `develop`."
+    Per tant, mentre es prepara el llançament, no s'han d'integrar en `develop` funcionalitats
+    que no hagen d'eixir en eixa versió. Això s'aplica a totes les estratègies lineals i semilineals.
 
-        ```bash
-        git push
-        ```
+#### Correccions { #correccions-squash }
+En cada branca s'intenta fer una fusió directa i, si no és possible, es crea un _commit_ de fusió.
+Normalment, `main` pot avançar de manera directa, però `develop` no, perquè ja té canvis nous.
 
-    6. __Elimina la branca.__
-        S'elimina del repositori local i del remot. Els seus _commits_ es conserven en la història de `develop`.
+```bash
+git checkout main
+git merge --ff-only hotfix/issue-241 || git merge --no-ff hotfix/issue-241 # (1)!
+git tag -a v1.2.1 -m "Versió 1.2.1"
 
-        ```bash
-        git branch -D feature/A
-        git push -d origin feature/A
-        ```
+git checkout develop
+git merge --ff-only hotfix/issue-241 || git merge --no-ff hotfix/issue-241
 
-    ///
+# Elimina la branca temporal
+git branch -d hotfix/issue-241
+```
 
-    --8<-- "docs/apunts/05_estrategies/img/escena_eim_0.html"
+1. L'operador `||` executa la segona ordre només si la primera falla, és a dir,
+    quan no és possible fer la fusió directa.
 
-=== "`rebase` + `merge --ff-only`"
+El _commit_ de fusió en `develop` trenca puntualment la linealitat, però `main` continua sent
+un antecessor de `develop`. Per això, el llançament següent encara es pot fer amb `--ff-only`.
+
+--8<-- "docs/apunts/05_estrategies/img/escena_hsq_3.html"
+/// figure-caption | #figure-squash-hotfix : Branca de correcció en les estratègies lineals i semilineal.
+
+
+
+### `rebase` + `merge --ff-only` { #rebase-merge-ff-only }
+Aquesta estratègia es basa a fer un canvi de base (`rebase`) de la branca de funcionalitat
+per a després fusionar-la de manera lineal amb `merge --ff-only`.
+
+--8<-- "docs/apunts/05_estrategies/img/escena_erf_5.html"
+/// figure-caption | #figure-estrategia-rebase-ff : Esquema de branques amb `rebase` + `merge --ff-only`.
+
+Les característiques d'aquesta estratègia són:
+
+- __Històric complet__: manté tot l'històric de canvis[^1].
+- __Història lineal__: els _commits_ s'apliquen un darrere de l'altre.
+- __Conflictes complicats__: el canvi de base de funcionalitats amb molts _commits_ pot ser complicat
+    quan hi ha conflictes.
+- __Difícil de revertir__: revertir una funcionalitat no és trivial, ja que cal revertir diversos _commits_.
+
+#### Funcionalitats { #funcionalitats-rebase-ff }
+```bash
+git checkout feature/A
+git rebase develop
+git checkout develop
+git merge --ff-only feature/A
+```
+
+--8<-- "docs/apunts/05_estrategies/img/escena_ir_2.html"
+/// figure-caption | #figure-rebase-merge-ff : Fusió de branques amb `rebase` + `merge --ff-only`.
+
+??? example "Exemple: Integració d'una funcionalitat, pas a pas"
+    Selecciona un pas de la llista per a vore com canvia el repositori.
+
     /// html | div.dgp-llista[data-diagrama=escena-eir-0 data-base="0"]
 
     1. __Estat inicial.__
@@ -273,7 +572,65 @@ Selecciona un pas de la llista per a vore com canvia el repositori.
 
     --8<-- "docs/apunts/05_estrategies/img/escena_eir_0.html"
 
-=== "`rebase` + `merge --no-ff`"
+#### Llançaments { #llancaments-rebase-ff }
+La branca `release/*` s'integra primer en `develop` com qualsevol funcionalitat i, després,
+`main` avança de manera directa fins a `develop`.
+
+```bash
+git checkout release/v1.2.0
+git rebase develop
+
+git checkout develop
+git merge --ff-only release/v1.2.0
+
+git checkout main
+git merge --ff-only develop
+git tag -a v1.2.0 -m "Versió 1.2.0"
+
+# Elimina la branca temporal
+git branch -d release/v1.2.0
+```
+
+--8<-- "docs/apunts/05_estrategies/img/escena_rff_3.html"
+/// figure-caption | #figure-rebase-ff-release : Branca de llançament amb `rebase` + `merge --ff-only`.
+
+#### Correccions { #correccions-rebase-ff }
+Les branques `hotfix/*` s'integren igual que
+[amb `merge --squash --ff-only`](#correccions-squash): es fa una fusió directa si és possible
+i, si no, es crea un _commit_ de fusió.
+
+--8<-- "docs/apunts/05_estrategies/img/escena_hrf_3.html"
+/// figure-caption | #figure-rebase-ff-hotfix : Branca de correcció amb `rebase` + `merge --ff-only`.
+
+### `rebase` + `merge --no-ff` { #rebase-merge-no-ff }
+Aquesta estratègia combina `rebase` i `merge --no-ff` per a aprofitar els avantatges de cadascuna
+i, alhora, minimitzar-ne els inconvenients. Consisteix a fer un canvi de base (`rebase`) i, després,
+fusionar la branca de funcionalitat amb un __commit de fusió__ mitjançant `merge --no-ff`.
+
+--8<-- "docs/apunts/05_estrategies/img/escena_ern_5.html"
+/// figure-caption | #figure-estrategia-rebase-no-ff : Esquema de branques amb `rebase` + `merge --no-ff`.
+
+Les característiques d'aquesta estratègia són:
+
+- __Històric complet__: manté tot l'històric de canvis[^1].
+- __Història semilineal__: la història queda neta i les funcionalitats s'integren una després de l'altra.
+- __Fàcil de revertir__: per a revertir una funcionalitat, només cal revertir un únic _commit_.
+- __Conflictes complicats__: el canvi de base de funcionalitats amb molts _commits_ pot ser complicat.
+
+#### Funcionalitats { #funcionalitats-rebase-no-ff }
+```bash
+git checkout feature/A
+git rebase develop
+git checkout develop
+git merge --no-ff feature/A
+```
+
+--8<-- "docs/apunts/05_estrategies/img/escena_in_2.html"
+/// figure-caption | #figure-rebase-merge-no-ff : Fusió de branques amb `rebase` + `merge --no-ff`.
+
+??? example "Exemple: Integració d'una funcionalitat, pas a pas"
+    Selecciona un pas de la llista per a vore com canvia el repositori.
+
     /// html | div.dgp-llista[data-diagrama=escena-ein-0 data-base="0"]
 
     1. __Estat inicial.__
@@ -322,198 +679,63 @@ Selecciona un pas de la llista per a vore com canvia el repositori.
 
     --8<-- "docs/apunts/05_estrategies/img/escena_ein_0.html"
 
-!!! tip "Per a evitar conflictes i errors, configura `git pull` perquè només incorpore canvis de manera __directa (_fast-forward_)__."
-    ```bash
-    git config [--global] pull.ff only
-    ```
-
-!!! danger "És possible que, mentre feies aquest procés, altres persones hagen publicat canvis nous en la branca `develop`."
-    En aquest cas, la teua branca `develop` no està actualitzada i no es pot publicar.
-    Cal tornar la branca `develop` a l'estat del repositori remot i repetir el procés d'integració.
-
-    ```bash
-    git checkout develop
-    git reset --hard origin/develop
-    ```
-
-
-### `merge --no-ff`
-__Gitflow__ és una de les estratègies de ramificació més conegudes i utilitzades en projectes
-de desenvolupament de programari. Es basa en la creació de les branques `main`, `develop`,
-`feature/*`, `release/*` i `hotfix/*`.
-
---8<-- "docs/apunts/05_estrategies/img/escena_egf_5.html"
-/// figure-caption | #figure-gitflow : Esquema de branques amb Gitflow.
-
-La particularitat d'aquesta estratègia és que __totes les fusions de branques__ es fan amb
-`merge --no-ff`, tant les de les branques `feature/*` en `develop` com les de les branques `release/*`
-i `hotfix/*`. D'aquesta manera, es conserva la història de cada branca, que s'incorpora amb un
-__commit de fusió__.
+#### Llançaments { #llancaments-rebase-no-ff }
+La branca `release/*` s'integra primer en `develop` com qualsevol funcionalitat i, després,
+`main` avança de manera directa fins a `develop`.
 
 ```bash
-git checkout develop
-git merge --no-ff feature/A
-```
-
-/// html | div.dgp-llista[data-diagrama=escena-enf-1 data-base="0"]
-
-1. __Estat inicial.__
-    `develop` i `feature/A` han avançat per separat des del mateix _commit_.
-2. __`git merge --no-ff feature/A`.__
-    Es crea un _commit_ de fusió en `develop` que manté la branca visible en la història.
-3. __`git branch -D feature/A`.__
-    S'elimina la branca, però els seus _commits_ es conserven en la història de `develop`.
-///
-
---8<-- "docs/apunts/05_estrategies/img/escena_enf_1.html"
-/// figure-caption | #figure-merge-no-ff : Fusió de branques amb `merge --no-ff`.
-
-Les característiques d'aquesta opció són:
-
-- __Històric complet__: manté tot l'històric de canvis[^1].
-- __Història no lineal__: els _commits_ de fusió fan que la història no siga lineal.
-- __Fàcil de revertir__: per a revertir una funcionalitat, només cal revertir un únic _commit_.
-- __Difícil de seguir__: en projectes amb moltes funcionalitats, la història pot ser difícil de seguir.
-
-
-### `rebase` + `merge --ff-only`
-Aquesta tècnica es basa a fer un canvi de base (`rebase`) de la branca de funcionalitat
-per a després fusionar-la de manera lineal amb `merge --ff-only`.
-
-```bash
-git checkout feature/A
+git checkout release/v1.2.0
 git rebase develop
+
 git checkout develop
-git merge --ff-only feature/A
+git merge --no-ff release/v1.2.0
+
+git checkout main
+git merge --ff-only develop
+git tag -a v1.2.0 -m "Versió 1.2.0"
+
+# Elimina la branca temporal
+git branch -d release/v1.2.0
 ```
 
---8<-- "docs/apunts/05_estrategies/img/escena_ir_2.html"
-/// figure-caption | #figure-rebase-merge-ff : Fusió de branques amb `rebase` + `merge --ff-only`.
+--8<-- "docs/apunts/05_estrategies/img/escena_rnf_3.html"
+/// figure-caption | #figure-rebase-no-ff-release : Branca de llançament amb `rebase` + `merge --no-ff`.
 
-Les característiques d'aquesta opció són:
+#### Correccions { #correccions-rebase-no-ff }
+Les branques `hotfix/*` s'integren igual que
+[amb `merge --squash --ff-only`](#correccions-squash): es fa una fusió directa si és possible
+i, si no, es crea un _commit_ de fusió.
 
-- __Històric complet__: manté tot l'històric de canvis[^1].
-- __Història lineal__: els _commits_ s'apliquen un darrere de l'altre.
-- __Conflictes complicats__: el canvi de base de funcionalitats amb molts _commits_ pot ser complicat
-    quan hi ha conflictes.
-- __Difícil de revertir__: revertir una funcionalitat no és trivial, ja que cal revertir diversos _commits_.
+--8<-- "docs/apunts/05_estrategies/img/escena_hrn_3.html"
+/// figure-caption | #figure-rebase-no-ff-hotfix : Branca de correcció amb `rebase` + `merge --no-ff`.
 
+### Comparativa
+Les quatre estratègies es diferencien, sobretot, en la forma de la història i en la facilitat
+per a revertir una funcionalitat.
 
-### `rebase` + `merge --no-ff`
-Aquesta tècnica combina les dues anteriors per a aprofitar els avantatges de cadascuna
-i, alhora, minimitzar-ne els inconvenients. Consisteix a fer un canvi de base (`rebase`) i, després,
-fusionar la branca de funcionalitat amb un __commit de fusió__ mitjançant `merge --no-ff`.
+| Estratègia | Història | Manté tots els _commits_[^1] | Revertir una funcionalitat |
+| --- | --- | --- | --- |
+| `merge --no-ff` | No lineal | Sí | Un _commit_ |
+| `merge --squash --ff-only` | Lineal | No | Un _commit_ |
+| `rebase` + `merge --ff-only` | Lineal | Sí | Diversos _commits_ |
+| `rebase` + `merge --no-ff` | Semilineal | Sí | Un _commit_ |
+/// table-caption | #taula-comparativa : Comparativa de les estratègies de ramificació.
 
-```bash
-git checkout feature/A
-git rebase develop
-git checkout develop
-git merge --no-ff feature/A
-```
+Els diagrames següents mostren el mateix flux de treball amb cada estratègia, per a poder comparar
+la història que genera cadascuna.
 
---8<-- "docs/apunts/05_estrategies/img/escena_in_2.html"
-/// figure-caption | #figure-rebase-merge-no-ff : Fusió de branques amb `rebase` + `merge --no-ff`.
+=== "`merge --no-ff`"
+    --8<-- "docs/apunts/05_estrategies/img/escena_cgf_5.html"
 
-Les característiques d'aquesta opció són:
+=== "`merge --squash --ff-only`"
+    --8<-- "docs/apunts/05_estrategies/img/escena_csq_5.html"
 
-- __Històric complet__: manté tot l'històric de canvis[^1].
-- __Història semilineal__: la història queda neta i les funcionalitats s'integren una després de l'altra.
-- __Fàcil de revertir__: per a revertir una funcionalitat, només cal revertir un únic _commit_.
-- __Conflictes complicats__: el canvi de base de funcionalitats amb molts _commits_ pot ser complicat.
+=== "`rebase` + `merge --ff-only`"
+    --8<-- "docs/apunts/05_estrategies/img/escena_crf_5.html"
 
+=== "`rebase` + `merge --no-ff`"
+    --8<-- "docs/apunts/05_estrategies/img/escena_crn_5.html"
 
-### `merge --squash --ff-only`
-Aquesta tècnica consisteix a fusionar les branques de funcionalitat amb la branca de desenvolupament `develop`
-amb `merge --squash --ff-only`, de manera que tots els _commits_ de la branca de funcionalitat
-es fusionen en un __únic _commit___.
-
-!!! recommend "Aquesta és la tècnica d'integració recomanada."
-
-```bash
-git checkout develop
-git merge --squash --ff-only feature/A
-git commit -m <missatge>
-```
-
---8<-- "docs/apunts/05_estrategies/img/escena_is_1.html"
-/// figure-caption | #figure-merge-squash : Fusió de branques amb `merge --squash --ff-only`.
-
-Si la branca de funcionalitat no està actualitzada respecte de la branca de desenvolupament,
-es considera una bona pràctica integrar primer els canvis de `develop` en la branca de funcionalitat.
-A més, en aquest procés es poden resoldre els conflictes, si n'hi ha.
-Per a fer aquesta integració, es recomana utilitzar `git merge --no-ff`:
-
-```bash
-git checkout feature/A
-git merge --no-ff develop
-git checkout develop
-git merge --squash --ff-only feature/A
-git commit -m <missatge>
-```
-
---8<-- "docs/apunts/05_estrategies/img/escena_im_2.html"
-/// figure-caption | #figure-merge-no-ff-squash : Fusió de branques amb `merge --no-ff` + `merge --squash --ff-only`.
-
-Com que la branca de funcionalitat s'elimina després de la fusió,
-no importa si la seua història queda neta o no.
-
-Les característiques d'aquesta opció són:
-
-- __Històric parcial__: no manté tot l'històric de canvis[^1].
-- __Història lineal__: cada funcionalitat ocupa un únic _commit_ en la branca `develop`.
-- __Fàcil de revertir__: per a revertir una funcionalitat, només cal revertir un únic _commit_.
-- __Revisió senzilla__: facilita la revisió de codi, ja que tots els canvis es troben en un únic _commit_.
-- __Menys soroll__: evita la sobrecàrrega de _commits_ en la branca de desenvolupament `develop`.
-- __Llibertat en la branca de funcionalitat__: l'equip de desenvolupament no s'ha de preocupar
-    de com queda la història de la branca de funcionalitat i pot fer _micro-commits_,
-    ja que desapareixen quan la branca s'esborra després d'integrar-la.
-
-## Branques de llançament
-Les __branques de llançament__ són branques temporals que s'utilitzen per a preparar el llançament d'una versió.
-Normalment, el seu prefix és `release/`.
-
-Aquestes branques s'utilitzen per a fer tasques específiques de preparació del llançament, com ara:
-
-- __Versió__: actualitzar la versió del projecte.
-- __Configuració__: preparar paràmetres de configuració específics per al llançament.
-
-!!! tip "Si el teu projecte no necessita tasques específiques per a preparar el llançament, pots prescindir d'aquestes branques i fusionar directament la branca de desenvolupament `develop` amb la branca principal `main`."
-
-En aquestes branques es treballa de la mateixa manera que en qualsevol branca de funcionalitat.
-L'única diferència és que també cal integrar els canvis en la __branca principal__.
-El flux de treball amb aquestes branques és el següent:
-
-1. Es creen a partir de la branca de desenvolupament `develop`.
-2. Es fan les tasques de preparació del llançament.
-3. S'integren els canvis en la branca de desenvolupament `develop`.
-4. S'integren els canvis en la branca principal `main`.
-
-!!! info "La integració de la branca `release/*` en `main` i `develop` depén de la tècnica d'integració triada."
-
-![Branques de llançament](img/release.light.png#only-light)
-![Branques de llançament](img/release.dark.png#only-dark)
-/// figure-caption | #figure-release : Branques de llançament.
-
-
-## Branques de correcció
-Les __branques de correcció__ són branques temporals que s'utilitzen per a corregir errors crítics
-en el codi estable del projecte, quan la correcció no pot esperar a la versió següent.
-Normalment, el seu prefix és `hotfix/`.
-
-!!! danger "Aquestes branques només s'han d'utilitzar per a corregir errors crítics que afecten la versió publicada del projecte i que s'han de corregir immediatament."
-    Aquestes branques poden dificultar el flux de treball, sobretot si es vol mantindre
-    una __història lineal__ del projecte.
-
-El flux de treball amb aquestes branques és el següent:
-
-1. Es creen a partir de la branca principal `main`.
-2. Es fan les correccions necessàries.
-3. S'integren els canvis en la branca de desenvolupament `develop`.
-4. S'integren els canvis en la branca principal `main`.
-
-![Branques de correcció](img/hotfix.light.png#only-light)
-![Branques de correcció](img/hotfix.dark.png#only-dark)
-/// figure-caption | #figure-hotfix : Branques de correcció.
 
 [^1]: Segons el punt de vista, mantindre l'històric de tots els _commits_ pot ser un avantatge o un inconvenient.
 

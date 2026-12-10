@@ -262,9 +262,9 @@ class Scene:
                     out.append(f'{sel} .edge {{ stroke-dasharray: {dash_edge(e["svg"])}; }}')
                 if m in e["recolor"]:             # canvi de color sense amagar l'element
                     c = e["recolor"][m]
-                    tn = {"m": "main", "p": "feat"}[c]
-                    out.append(f'{sel} .nd {{ fill: var(--c-{tn}); }} {sel} .edge {{ stroke: var(--c-{tn}); }} '
-                               f'{sel} .tg {{ fill: var(--c-{tn}-t); }}')
+                    tn = {"m": "main", "p": "feat", "n": "n", "b": "b"}[c]
+                    tg = f' {sel} .tg {{ fill: var(--c-{tn}-t); }}' if c in "mp" else ""
+                    out.append(f'{sel} .nd {{ fill: var(--c-{tn}); }} {sel} .edge {{ stroke: var(--c-{tn}); }}{tg}')
         return "\n".join(out)
 
     def nav(self):
