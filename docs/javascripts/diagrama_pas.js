@@ -106,7 +106,7 @@
             li.setAttribute("role", "button");
             li.addEventListener("click", (e) => { if (!e.target.closest("a")) triar(li); });
             li.addEventListener("keydown", (e) => {
-                if (e.key === "Enter" || e.key === " ") { e.preventDefault(); triar(li); }
+                if (e.target === li && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); triar(li); }
             });
         });
         // En les escenes, la llista és l'única font del text: s'omple el panell que hi ha davall del diagrama

@@ -42,7 +42,7 @@ CSS = [
     ".dg-a .cxs { font-size: 12.5px; font-style: italic; text-anchor: middle; opacity: .65; }",
     ".dg-a .ah { fill: var(--c-feat); }",
     ".dg-a .al { font-size: 13px; font-weight: 700; font-family: var(--mono); fill: var(--c-feat); text-anchor: start; }",
-    ".dg-a .tg.t-o { fill: var(--dg-bg); stroke: var(--c-main); stroke-width: 2; stroke-dasharray: 4 3; }",
+    ".dg-a .tg.t-o { fill: var(--dg-bg); stroke: var(--c-main); stroke-width: 2; }",
     ".dg-a .tg.t-o + .tt { fill: var(--c-main); }",
     "@media screen and (max-width: 44.9375em) { .dg[data-esc^=\"r\"] .dg-figura .dg-svg { width: 100%; margin-left: 0; } }",
     ".dg-diapo .dg-svg .bt { font-size: 17px; } .dg-diapo .dg-svg .bu { font-size: 12.5px; } .dg-diapo .dg-svg tspan.bu { font-size: 14px; } .dg-diapo .dg-svg .al { font-size: 15px; }",

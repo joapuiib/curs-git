@@ -258,7 +258,7 @@ class Scene:
                         out.append(f'{sel} .nd {{ transform: scale(1); transition: transform .45s {POP} .3s, fill .5s; }}')
                     else:
                         out.append(f'{sel} .nd {{ transform: scale(.3); transition: transform 0s .2s, fill .5s; }}')
-                if m in e["dim"]:
+                if m in e["dim"] and 'class="edge' in e["svg"]:
                     out.append(f'{sel} .edge {{ stroke-dasharray: {dash_edge(e["svg"])}; }}')
                 if m in e["recolor"]:             # canvi de color sense amagar l'element
                     c = e["recolor"][m]

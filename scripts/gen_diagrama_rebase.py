@@ -392,7 +392,10 @@ html.print-pdf .dg-diapo .dg-svg * { transition: none !important; }
     border: 1px solid var(--dg-soft); border-radius: .4em; cursor: pointer;
     transition: background .2s, border-color .2s; }
 .md-typeset .dg-llista ol > li { --c: var(--dg-f1); }
-.md-typeset .dg-llista ol > li::before { content: counter(dgpas); position: absolute; left: .8em; top: .55em; width: 1.7em; height: 1.7em;
+/* amb blocs de codi dins del pas, els marges dels paràgrafs desalinearien el text respecte del número */
+.md-typeset .dg-llista ol > li > :first-child { margin-top: 0; }
+.md-typeset .dg-llista ol > li > :last-child { margin-bottom: 0; }
+.md-typeset .dg-llista ol > li::before { content: counter(dgpas); position: absolute; left: .8em; top: .78em; width: 1.7em; height: 1.7em;
     display: grid; place-items: center; border-radius: 50%; background: var(--c); color: #fff; font-weight: 700; font-size: .85em; }
 .md-typeset .dg-llista ol > li:hover { border-color: var(--c); }
 .md-typeset .dg-llista ol > li.activa { --c: var(--md-primary-fg-color); background: color-mix(in srgb, var(--c) 10%, transparent); border-color: var(--c); }

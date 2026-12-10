@@ -121,104 +121,219 @@ El flux de treball amb aquestes branques és el següent:
 
 
 ### Integració
-Per a integrar les funcionalitats en la branca de desenvolupament `develop`, se segueix aquest procés:
+Per a integrar les funcionalitats en la branca de desenvolupament `develop`, se segueix un procés
+que varia en alguns passos segons la tècnica d'integració, explicada en els apartats següents.
+Selecciona un pas de la llista per a vore com canvia el repositori.
 
-1. Sincronitza l'estat del repositori local amb el remot.
+=== ":lucide-thumbs-up:{ .text-success title="Opció recomanada" } `merge --squash --ff-only`"
+    /// html | div.dgp-llista[data-diagrama=escena-eis-0 data-base="0"]
 
-    ```bash
-    git fetch
-    ```
+    1. __Estat inicial.__
+        La branca `develop` té nous canvis en el repositori remot.
 
-2. Actualitza la branca local `develop` amb els canvis del remot amb `git pull`.
+    2. __Actualitza `develop`.__
+        Es descarrega el _commit_ nou i la branca local avança fins a `origin/develop`.
 
-    ```bash
-    git checkout develop
-    git pull --ff-only # (1)!
-    ```
-
-    1. Per a evitar possibles conflictes i errors, es recomana configurar `git pull`
-        perquè només puga incorporar els canvis de manera __directa (_fast-forward_)__.
-
-        ```bash
-        git config [--global] pull.ff only
-        ```
-
-3. Actualitza la branca `feature/*` amb els canvis nous de `develop`.
-    Aquest pas varia segons la tècnica triada per a la integració,
-    que s'explica en els apartats dedicats a cada tècnica.
-
-    === ":lucide-thumbs-up:{ .text-success title="Opció recomanada" } `merge --squash --ff-only`"
-        ```bash
-        git checkout feature/nom-funcionalitat
-        git merge --no-ff develop
-        ```
-
-    === "`merge --no-ff`"
-        No és necessari, però es recomana per a mantindre la branca de funcionalitat actualitzada.
-
-        ```bash
-        git checkout feature/nom-funcionalitat
-        git merge --no-ff develop
-        ```
-
-    === "`rebase` + `merge --ff-only`"
-        ```bash
-        git checkout feature/nom-funcionalitat
-        git rebase develop
-        ```
-
-    === "`rebase` + `merge --no-ff`"
-        ```bash
-        git checkout feature/nom-funcionalitat
-        git rebase develop
-        ```
-
-
-4. Incorpora els canvis de la branca `feature/*` en la branca `develop` amb la tècnica triada.
-
-    === ":lucide-thumbs-up:{ .text-success title="Opció recomanada" } `merge --squash --ff-only`"
         ```bash
         git checkout develop
-        git merge --squash --ff-only feature/nom-funcionalitat
+        git pull --ff-only
+        ```
+
+    3. __Actualitza `feature/A`.__
+        Els canvis nous de `develop` s'incorporen amb un _commit_ de fusió.
+
+        ```bash
+        git checkout feature/A
+        git merge --no-ff develop
+        ```
+
+    4. __Integra la funcionalitat.__
+        Tots els canvis de la funcionalitat queden en un únic _commit_ nou.
+
+        ```bash
+        git checkout develop
+        git merge --squash --ff-only feature/A
         git commit
         ```
 
-    === "`merge --no-ff`"
-        ```bash
-        git checkout develop
-        git merge --no-ff feature/nom-funcionalitat
-        ```
-
-    === "`rebase` + `merge --ff-only`"
-        ```bash
-        git checkout develop
-        git merge --ff-only feature/nom-funcionalitat
-        ```
-
-    === "`rebase` + `merge --no-ff`"
-        ```bash
-        git checkout develop
-        git merge --no-ff feature/nom-funcionalitat
-        ```
-
-
-5. Publica els canvis de la branca `develop` en el repositori remot amb `git push`.
-
-    !!! danger "És possible que, mentre feies aquest procés, altres persones hagen publicat canvis nous en la branca `develop`."
-        En aquest cas, la teua branca `develop` no està actualitzada i no es pot publicar.
-        Cal tornar la branca `develop` a l'estat del repositori remot i repetir el procés d'integració.
+    5. __Publica els canvis.__
+        La branca `develop` del remot avança.
 
         ```bash
-        git checkout develop
-        git reset --hard origin/develop
+        git push
         ```
 
+    6. __Elimina la branca.__
+        S'elimina del repositori local i del remot. Els seus _commits_ queden __orfes__, ja que els canvis estan en el _commit_ nou.
 
-6. Elimina la branca `feature/*` del repositori local i del remot.
+        ```bash
+        git branch -D feature/A
+        git push -d origin feature/A
+        ```
+
+    ///
+
+    --8<-- "docs/apunts/05_estrategies/img/escena_eis_0.html"
+
+=== "`merge --no-ff`"
+    /// html | div.dgp-llista[data-diagrama=escena-eim-0 data-base="0"]
+
+    1. __Estat inicial.__
+        La branca `develop` té nous canvis en el repositori remot.
+
+    2. __Actualitza `develop`.__
+        Es descarrega el _commit_ nou i la branca local avança fins a `origin/develop`.
+
+        ```bash
+        git checkout develop
+        git pull --ff-only
+        ```
+
+    3. __Actualitza `feature/A`.__
+        No és necessari, però es recomana per a mantindre la branca actualitzada. Els canvis nous de `develop` s'incorporen amb un _commit_ de fusió.
+
+        ```bash
+        git checkout feature/A
+        git merge --no-ff develop
+        ```
+
+    4. __Integra la funcionalitat.__
+        Un _commit_ de fusió manté la branca visible en la història.
+
+        ```bash
+        git checkout develop
+        git merge --no-ff feature/A
+        ```
+
+    5. __Publica els canvis.__
+        La branca `develop` del remot avança.
+
+        ```bash
+        git push
+        ```
+
+    6. __Elimina la branca.__
+        S'elimina del repositori local i del remot. Els seus _commits_ es conserven en la història de `develop`.
+
+        ```bash
+        git branch -D feature/A
+        git push -d origin feature/A
+        ```
+
+    ///
+
+    --8<-- "docs/apunts/05_estrategies/img/escena_eim_0.html"
+
+=== "`rebase` + `merge --ff-only`"
+    /// html | div.dgp-llista[data-diagrama=escena-eir-0 data-base="0"]
+
+    1. __Estat inicial.__
+        La branca `develop` té nous canvis en el repositori remot.
+
+    2. __Actualitza `develop`.__
+        Es descarrega el _commit_ nou i la branca local avança fins a `origin/develop`.
+
+        ```bash
+        git checkout develop
+        git pull --ff-only
+        ```
+
+    3. __Actualitza `feature/A`.__
+        Els _commits_ de la funcionalitat es tornen a aplicar damunt de `develop`.
+
+        ```bash
+        git checkout feature/A
+        git rebase develop
+        ```
+
+    4. __Integra la funcionalitat.__
+        `develop` avança fins a `feature/A`, sense crear cap _commit_.
+
+        ```bash
+        git checkout develop
+        git merge --ff-only feature/A
+        ```
+
+    5. __Publica els canvis.__
+        La branca `develop` del remot avança.
+
+        ```bash
+        git push
+        ```
+
+    6. __Elimina la branca.__
+        S'elimina del repositori local i del remot. Els seus _commits_ es conserven en la història de `develop`.
+
+        ```bash
+        git branch -D feature/A
+        git push -d origin feature/A
+        ```
+
+    ///
+
+    --8<-- "docs/apunts/05_estrategies/img/escena_eir_0.html"
+
+=== "`rebase` + `merge --no-ff`"
+    /// html | div.dgp-llista[data-diagrama=escena-ein-0 data-base="0"]
+
+    1. __Estat inicial.__
+        La branca `develop` té nous canvis en el repositori remot.
+
+    2. __Actualitza `develop`.__
+        Es descarrega el _commit_ nou i la branca local avança fins a `origin/develop`.
+
+        ```bash
+        git checkout develop
+        git pull --ff-only
+        ```
+
+    3. __Actualitza `feature/A`.__
+        Els _commits_ de la funcionalitat es tornen a aplicar damunt de `develop`.
+
+        ```bash
+        git checkout feature/A
+        git rebase develop
+        ```
+
+    4. __Integra la funcionalitat.__
+        Un _commit_ de fusió marca on s'integra la funcionalitat.
+
+        ```bash
+        git checkout develop
+        git merge --no-ff feature/A
+        ```
+
+    5. __Publica els canvis.__
+        La branca `develop` del remot avança.
+
+        ```bash
+        git push
+        ```
+
+    6. __Elimina la branca.__
+        S'elimina del repositori local i del remot. Els seus _commits_ es conserven en la història de `develop`.
+
+        ```bash
+        git branch -D feature/A
+        git push -d origin feature/A
+        ```
+
+    ///
+
+    --8<-- "docs/apunts/05_estrategies/img/escena_ein_0.html"
+
+!!! tip "Per a evitar conflictes i errors, configura `git pull` perquè només incorpore canvis de manera __directa (_fast-forward_)__."
+    ```bash
+    git config [--global] pull.ff only
+    ```
+
+!!! danger "És possible que, mentre feies aquest procés, altres persones hagen publicat canvis nous en la branca `develop`."
+    En aquest cas, la teua branca `develop` no està actualitzada i no es pot publicar.
+    Cal tornar la branca `develop` a l'estat del repositori remot i repetir el procés d'integració.
 
     ```bash
-    git branch -D feature/nom-funcionalitat
-    git push -d origin feature/nom-funcionalitat
+    git checkout develop
+    git reset --hard origin/develop
     ```
 
 
@@ -227,12 +342,13 @@ __Gitflow__ és una de les estratègies de ramificació més conegudes i utilitz
 de desenvolupament de programari. Es basa en la creació de les branques `main`, `develop`,
 `feature/*`, `release/*` i `hotfix/*`.
 
-![Esquema de branques amb Gitflow](img/gitflow_branches.svg){: style="min-height: 400px;"}
+--8<-- "docs/apunts/05_estrategies/img/escena_egf_5.html"
 /// figure-caption | #figure-gitflow : Esquema de branques amb Gitflow.
 
-La particularitat d'aquesta estratègia és que les branques de funcionalitat `feature/*` es fusionen
-amb la branca de desenvolupament `develop` amb `merge --no-ff`. D'aquesta manera, es conserva
-la història de les branques de funcionalitat, que s'incorporen amb un __commit de fusió__.
+La particularitat d'aquesta estratègia és que __totes les fusions de branques__ es fan amb
+`merge --no-ff`, tant les de les branques `feature/*` en `develop` com les de les branques `release/*`
+i `hotfix/*`. D'aquesta manera, es conserva la història de cada branca, que s'incorpora amb un
+__commit de fusió__.
 
 ```bash
 git checkout develop
@@ -245,6 +361,8 @@ git merge --no-ff feature/A
     `develop` i `feature/A` han avançat per separat des del mateix _commit_.
 2. __`git merge --no-ff feature/A`.__
     Es crea un _commit_ de fusió en `develop` que manté la branca visible en la història.
+3. __`git branch -D feature/A`.__
+    S'elimina la branca, però els seus _commits_ es conserven en la història de `develop`.
 ///
 
 --8<-- "docs/apunts/05_estrategies/img/escena_enf_1.html"
@@ -269,8 +387,7 @@ git checkout develop
 git merge --ff-only feature/A
 ```
 
-![Fusió de branques amb rebase](img/rebase_merge_ff.light.png#only-light)
-![Fusió de branques amb rebase](img/rebase_merge_ff.dark.png#only-dark)
+--8<-- "docs/apunts/05_estrategies/img/escena_ir_2.html"
 /// figure-caption | #figure-rebase-merge-ff : Fusió de branques amb `rebase` + `merge --ff-only`.
 
 Les característiques d'aquesta opció són:
@@ -294,8 +411,7 @@ git checkout develop
 git merge --no-ff feature/A
 ```
 
-![Fusió de branques amb rebase + merge --no-ff](img/rebase_merge_no_ff.light.png#only-light)
-![Fusió de branques amb rebase + merge --no-ff](img/rebase_merge_no_ff.dark.png#only-dark)
+--8<-- "docs/apunts/05_estrategies/img/escena_in_2.html"
 /// figure-caption | #figure-rebase-merge-no-ff : Fusió de branques amb `rebase` + `merge --no-ff`.
 
 Les característiques d'aquesta opció són:
@@ -319,8 +435,7 @@ git merge --squash --ff-only feature/A
 git commit -m <missatge>
 ```
 
-![Fusió de branques amb merge --squash --ff-only](img/merge_squash.light.png#only-light)
-![Fusió de branques amb merge --squash --ff-only](img/merge_squash.dark.png#only-dark)
+--8<-- "docs/apunts/05_estrategies/img/escena_is_1.html"
 /// figure-caption | #figure-merge-squash : Fusió de branques amb `merge --squash --ff-only`.
 
 Si la branca de funcionalitat no està actualitzada respecte de la branca de desenvolupament,
@@ -336,8 +451,7 @@ git merge --squash --ff-only feature/A
 git commit -m <missatge>
 ```
 
-![Fusió de branques amb merge --no-ff + merge --squash --ff-only](img/merge_no_ff_squash.light.png#only-light)
-![Fusió de branques amb merge --no-ff + merge --squash --ff-only](img/merge_no_ff_squash.dark.png#only-dark)
+--8<-- "docs/apunts/05_estrategies/img/escena_im_2.html"
 /// figure-caption | #figure-merge-no-ff-squash : Fusió de branques amb `merge --no-ff` + `merge --squash --ff-only`.
 
 Com que la branca de funcionalitat s'elimina després de la fusió,
