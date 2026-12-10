@@ -306,7 +306,7 @@ class Scene:
         svg = self.svg()
         ident = f"escena-{self.key}-{pas}"
         inter = (f'<div class="dg dg-a dg-interactiu" id="{ident}" data-esc="{self.key}" data-pas="{pas}" data-passos="{self.n}">'
-                 f'<div class="dg-figura">{svg}{R.FS_BTN}{self.nav()}</div>{self.panel(buit=True) if self.n else ""}</div>')
+                 f'<div class="dg-figura"><div class="dg-scroll">{svg}</div>{R.FS_BTN}{self.nav()}</div>{self.panel(buit=True) if self.n else ""}</div>')
         est = (f'<div class="dg-print"><div class="dg dg-a dg-estatic" data-esc="{self.key}" data-pas="{pas}">'
                f'<div class="dg-figura">{svg}</div></div></div>')
         return R.pref(f'<div class="dg-conj">{inter}{est}</div>\n')
@@ -583,12 +583,16 @@ def main():
                    f"{sel} .dg-figura .dg-svg {{ width: 100%; margin-left: 0; }} }}")
         # en mòbil, tota l'amplada disponible, però sense passar d'escala 1
         css.append(f"@media screen and (max-width: 44.9375em) {{ {sel} {{ max-width: {ample}px; }} }}")
-    sel = ", ".join(f'.dg[data-esc="{k}"] .dg-svg' for k in SENSE_ZOOM)
-    css.append(f"@media screen and (max-width: 44.9375em) {{ {sel} {{ width: 100%; margin-left: 0; }} }}")
     # el diagrama del rebase (574 d'ample) tampoc no s'amplia: mateixa escala que els de 640
     css.append("@media screen { #diagrama-rebase.dg-interactiu:not(.dg-diapo):not(:fullscreen) { max-width: 700px; } }")
+    mobil = "@media screen and (max-width: 44.9375em)"
+    css.append(f"{mobil} {{ .dg-scroll {{ overflow-x: auto; }} }}")
     for sc in SCENES + RM.SCENES + FK.SCENES + IN.SCENES + AV.SCENES + ES.SCENES:
         css.append(sc.css())
+        if sc.key in SENSE_ZOOM or sc.w > 640:
+            # amples o que arriben a les vores: no s'amplien i, si queden massa menuts, es desplacen en horitzontal
+            sel = f'.dg[data-esc="{sc.key}"]:not(.dg-diapo):not(:fullscreen) .dg-svg'
+            css.append(f"{mobil} {{ {sel} {{ width: 100%; min-width: {sc.w * .65:.0f}px; margin-left: 0; }} }}")
         if sc.w > 640:
             # mateixa mida de lletra que les escenes de 640 d'ample: el diagrama creix en lloc d'encongir el text
             css.append(f"@media screen {{ .dg-interactiu[data-esc=\"{sc.key}\"]:not(.dg-diapo):not(:fullscreen) "
