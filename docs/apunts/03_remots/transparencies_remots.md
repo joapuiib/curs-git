@@ -3,6 +3,7 @@ template: slides.html
 title: "Transparències: Remots"
 icon: lucide/presentation
 alias: remots-slides
+transition: fade
 ---
 
 <div class="slide-header-logos">
@@ -35,13 +36,13 @@ alias: remots-slides
 
 ## Repositori remot
 
-![Estructura d'un repositori local i remot](../01_introduccio/img/components.light.png){ .r-stretch }
+--8<-- "docs/apunts/01_introduccio/img/escena_i1c_diapo.html"
 
 ---
 
 ## Desenvolupament distribuït
 
-![Repositori remot vinculat a diversos repositoris locals](img/multiple_local_repo.light.png){ .r-stretch }
+--8<-- "docs/apunts/03_remots/img/escena_rd_diapo.html"
 
 ---
 
@@ -54,7 +55,11 @@ git remote add origin <url>
 - (_HTTPS_) Personal Access Token (PAT)
 - (_SSH_) Clau SSH
 
-![Repositori local vinculat amb un repositori remot](img/add_remote.light.png){ .r-stretch }
+---
+
+## Vincular el remot
+
+--8<-- "docs/apunts/03_remots/img/escena_rma_diapo.html"
 
 ---
 
@@ -68,7 +73,11 @@ git push [-u | --set-upstream] origin <branca>
 - `git push` i `git pull` sense arguments
 - `git branch -vv` mostra l'_upstream_ de cada branca
 
-![Publicació d'una branca local en una branca remota](img/push.light.png){ .r-stretch }
+---
+
+## Publicar una branca
+
+--8<-- "docs/apunts/03_remots/img/escena_rmp_diapo.html"
 
 ---
 
@@ -78,23 +87,44 @@ git push [-u | --set-upstream] origin <branca>
 git clone <url> [<directori>]
 ```
 
-![Clonació d'un repositori remot](img/clone.light.png){ .r-stretch }
+--8<-- "docs/apunts/03_remots/img/escena_rc_diapo.html"
 
 ---
 
-## Sincronització
+## Sincronitzar els canvis
 
 ```bash
-git fetch
+git fetch [--prune] [<remot>]
 ```
-![Sincronització amb git fetch](img/fetch.light.png){ .r-stretch }
+
+--8<-- "docs/apunts/03_remots/img/escena_rmf_diapo.html"
 
 ---
 
 ## Integració de canvis
 
 ```bash
-git pull [--rebase]
+git pull [--ff-only | --no-ff | --rebase] [<remot> [<branca>]]
 ```
 
-![Incorporació de canvis amb git pull](img/pull.light.png){ .r-stretch }
+--8<-- "docs/apunts/03_remots/img/escena_rml_diapo.html"
+
+---
+
+## Integració amb un _commit_ de fusió
+
+```bash
+git pull --no-ff [<remot> [<branca>]]
+```
+
+--8<-- "docs/apunts/03_remots/img/escena_rnf_diapo.html"
+
+---
+
+## Integració amb un canvi de base
+
+```bash
+git pull --rebase [<remot> [<branca>]]
+```
+
+--8<-- "docs/apunts/03_remots/img/escena_rrb_diapo.html"

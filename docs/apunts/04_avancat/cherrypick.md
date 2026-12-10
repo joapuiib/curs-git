@@ -24,8 +24,15 @@ git cherry-pick <ref>
 
 !!! docs "Documentació oficial: [:lucide-external-link: `git cherry-pick`](https://git-scm.com/docs/git-cherry-pick) – :simple-git: Git"
 
-![Funcionament de git cherry-pick](img/cherrypick/cherrypick.light.png#only-light)
-![Funcionament de git cherry-pick](img/cherrypick/cherrypick.dark.png#only-dark)
+/// html | div.dgp-llista[data-diagrama=escena-acp-1 data-base="0"]
+
+1. __Estat inicial.__
+    El _commit_ __Menjar: pa__ s'ha fet per error en la branca `begudes`.
+2. __`git cherry-pick`.__
+    Des de la branca `menjar`, es copia el _commit_. La còpia té un _hash_ diferent i l'original continua en `begudes`.
+///
+
+--8<-- "docs/apunts/04_avancat/img/cherrypick/escena_acp_1.html"
 /// figure-caption | #figure-cherrypick : Funcionament de `git cherry-pick`.
 
 ??? prep "Preparació del repositori"

@@ -388,8 +388,8 @@ jpuigcerver@fp:~/bloc3_exercici (main) $ git lga
 A continuació es recullen els errors que apareixen amb més freqüència en aquest exercici.
 
 ### No incorporar els canvis remots amb un canvi de base
-Executar directament `git pull` crea un _commit_ de __fusió__, i la història del repositori deixa de ser
-lineal (vegeu [:lucide-book-open: Remots - Incorporació de canvis][pull-rebase]).
+Incorporar els canvis amb una fusió (`git pull --no-ff`) crea un _commit_ de __fusió__, i la història
+del repositori deixa de ser lineal (vegeu [:lucide-book-open: Remots - Incorporació de canvis][pull-rebase]).
 
 [pull-rebase]: remots.md#git-pull-rebase
 

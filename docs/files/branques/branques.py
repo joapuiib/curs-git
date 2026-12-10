@@ -157,8 +157,9 @@ def after_no_ff():
     x.log_file('stdout/branques/after_no_ff.txt')
     print('==================== AFTER NO FF ========================')
     x.x('git checkout main')
-    x.x('git merge beguda --no-ff -m "Merge branch \'beguda\' into \'main\'" # (1)!')
-    x.x('ls # (2)!')
+    x.x('git merge --ff-only beguda # (1)!')
+    x.x('git merge beguda --no-ff -m "Merge branch \'beguda\' into \'main\'" # (2)!')
+    x.x('ls # (3)!')
     x.x('cat beguda.txt')
     x.x('git lga')
 

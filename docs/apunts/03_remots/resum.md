@@ -33,9 +33,11 @@ Aquestes ordres permeten sincronitzar les branques locals i les remotes:
 
     - __`--prune`__: elimina les referències de branques remotes que ja no existeixen en el repositori remot.
 
-- __`git pull`__: actualitza la branca local actual (`HEAD`) amb els canvis de la branca remota associada,
-    amb `git fetch` i `git merge`.
+- __`git pull`__: actualitza la branca local actual amb els canvis de la branca remota associada,
+    amb `git fetch` i `git merge`. Si les branques han divergit, cal indicar com incorporar-los,
+    amb una opció o amb la configuració.
 
+    - __`--no-ff`__: incorpora els canvis amb un _commit_ de fusió.
     - __`--ff-only`__: si no es pot fer _fast-forward_, el procés es cancel·la.
     - __`--rebase`__: fa un `rebase` en lloc d'un `merge` per a incorporar els canvis remots.
 

@@ -123,26 +123,46 @@ Les incidències es poden enllaçar a una PR de dues maneres:
 
 ### Incorporació d'una Pull Request
 Quan s'accepta una PR, els canvis s'incorporen en la branca de destí i la PR es marca com a fusionada.
-La incorporació es pot fer de tres maneres diferents:
+La incorporació es pot fer de tres maneres diferents, que donen lloc a històries diferents:
 
-- __Crear un _commit_ de fusió__: es crea un _commit_ nou que incorpora els canvis de la PR,
+![Tipus de fusió d'una Pull Request](./img/pr/merge-pull-request-options.webp){: style="max-height: 300px;"}
+/// shadow-figure-caption | #figure-merge-options : Tipus de fusió d'una Pull Request.
+
+=== "Commit de fusió"
+    Es crea un _commit_ nou que incorpora els canvis de la PR,
     com en una [[branques#fusio-de-branques-divergents]].
-- __Fusió en un sol _commit_ (`squash`)__: es fusionen tots els canvis de la PR en un sol _commit_
-    amb [[squash]].
-- __Canvi de base (`rebase`)__: es fa un [[branques#canvi-de-base-git-rebase]] de la branca de la PR
-    respecte de la branca de destí i es fusiona amb una [[branques#fusio-directa]].
+
+    Aquesta és la fusió que s'utilitza en l'estratègia [`merge --no-ff`](../05_estrategies/estrategies.md#merge-no-ff).
+
+    --8<-- "docs/apunts/05_estrategies/img/escena_enf_1.html"
+    /// figure-caption | #figure-pr-merge : Incorporació d'una PR amb un _commit_ de fusió.
+
+=== "Squash"
+    Es fusionen tots els canvis de la PR en un sol _commit_ amb [[squash]].
+
+    Aquesta és la fusió que s'utilitza en l'estratègia [`merge --squash --ff-only`](../05_estrategies/estrategies.md#merge-squash-ff-only).
+
+    --8<-- "docs/apunts/05_estrategies/img/escena_is_1.html"
+    /// figure-caption | #figure-pr-squash : Incorporació d'una PR amb `squash`.
+
+=== "Rebase"
+    Es fa un [[branques#canvi-de-base-git-rebase]] de la branca de la PR respecte de la branca
+    de destí i es fusiona amb una [[branques#fusio-directa]].
+
+    Aquesta és la fusió que s'utilitza en l'estratègia [`rebase` + `merge --ff-only`](../05_estrategies/estrategies.md#rebase-merge-ff-only).
+
+    --8<-- "docs/apunts/05_estrategies/img/escena_ir_2.html"
+    /// figure-caption | #figure-pr-rebase : Incorporació d'una PR amb `rebase`.
 
 !!! recommend "La fusió en un sol _commit_ (`squash`) és útil per a mantindre una història de _commits_ més clara, ordenada i concisa."
     Si cal consultar el procés de revisió de la branca, sempre es pot accedir a la PR,
     on es troben tots els canvis realitzats.
 
-![Tipus de fusió d'una Pull Request](./img/pr/merge-pull-request-options.webp){: style="max-height: 300px;"}
-/// shadow-figure-caption | #figure-merge-options : Tipus de fusió d'una Pull Request.
-
-
 ### Configuració de les Pull Requests
 Les tècniques d'incorporació habilitades, entre altres opcions, es configuren en l'__apartat Pull Requests__
 de la configuració del repositori (__:octicons-gear-16: Settings__).
+
+!!! recommend "Deshabilita les tècniques d'incorporació que no formen part de la teua estratègia de ramificació."
 
 ![Configuració de les opcions de les Pull Requests](./img/pr/pull_request_config.png)
 /// shadow-figure-caption | #figure-pull-request-config : Configuració de les opcions de les Pull Requests.
@@ -158,7 +178,7 @@ El flux de treball pot ser el següent:
     1. Crea una PR per a incorporar els canvis en la branca principal o de desenvolupament.
     1. Revisa i debat els canvis amb les persones revisores.
     1. Actualitza la PR amb els canvis necessaris o amb l'estat més recent de la branca de destí.
-    1. Incorpora els canvis al repositori original.
+    1. Incorpora els canvis al repositori principal.
 
 === "En un _fork_ (:material-open-source-initiative: codi obert)"
     1. Crea un _fork_ del repositori principal.
@@ -169,8 +189,8 @@ El flux de treball pot ser el següent:
     1. Crea una PR per a incorporar els canvis del _fork_ al repositori principal.
     1. Revisa i debat els canvis amb les persones revisores.
     1. Actualitza la PR amb els canvis necessaris o amb l'estat més recent de la branca de destí.
-    1. Incorpora els canvis al repositori original.
-    1. Sincronitza (:octicons-sync-16: _Sync_) el _fork_ amb els canvis nous del repositori original.
+    1. Incorpora els canvis al repositori principal.
+    1. Sincronitza (:octicons-sync-16: _Sync_) el _fork_ amb els canvis nous del repositori principal.
 
 ## Protecció de branques
 Per a evitar canvis no desitjats en les branques principals i problemes deguts a una mala aplicació

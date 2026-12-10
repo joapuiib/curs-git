@@ -46,9 +46,8 @@ una vegada acabades, s'integren en la branca principal. Aquesta branca s'anomena
 Una __branca__ és una línia de desenvolupament independent.
 En Git, una branca és simplement un __punter__ a un _commit_, que avança a mesura que es fan nous _commits_.
 
-![Estructura de branques inicial](img/branques_inicial.light.png#only-light)
-![Estructura de branques inicial](img/branques_inicial.dark.png#only-dark)
-/// figure-caption | #figure-estat-inicial : Estructura de branques inicial.
+--8<-- "docs/apunts/02_branques/img/escena_ini_0.html"
+/// figure-caption | #figure-estat-inicial : Branca `main` apunta al _commit_ inicial.
 
 ??? example "Exemple: Estructura de branques inicial"
     L'estructura de branques inicial del repositori d'aquests apunts és la que mostra
@@ -95,11 +94,11 @@ git branch [--list] [-a | --all] [-v | --verbose]
 Per a crear una branca nova, s'utilitza l'ordre:
 
 ```bash
-git branch [-f | --force] <nom> [<ref>]
+git branch [-f | --force] <nom_branca> [<ref>]
 ```
 
 - `[-f | --force]`: (opcional) força la creació de la branca, encara que ja n'existisca una amb el mateix nom.
-- `<nom>`: nom de la branca nova.
+- `<nom_branca>`: nom de la branca nova.
 - `[<ref>]`: (opcional) referència on es crea la branca nova.
     Si no s'especifica, es crea en el _commit_ actual, on es troba el `HEAD`.
 
@@ -116,8 +115,15 @@ git branch [-f | --force] <nom> [<ref>]
     Les branques s'han creat en el mateix _commit_ on es trobava el `HEAD`.
     Tot i això, la branca activa (`HEAD`) continua sent `main`.
 
-![Estructura de branques després de crear les branques](img/create_branches.light.png#only-light)
-![Estructura de branques després de crear les branques](img/create_branches.dark.png#only-dark)
+/// html | div.dgp-llista[data-diagrama=escena-cr-1 data-base="0"]
+
+1. __Estat inicial.__
+    La branca `main` apunta al _commit_ inicial.
+2. __Es creen les branques.__
+    `git branch` crea tres punters nous que apunten al mateix _commit_.
+///
+
+--8<-- "docs/apunts/02_branques/img/escena_cr_1.html"
 /// figure-caption | #figure-create-menjar : Estructura de branques després de crear les branques `menjar`, `beguda` i `neteja`.
 
 
@@ -128,25 +134,22 @@ També, el contingut del __Directori de treball__ passa a l'estat del _commit_ a
 Hi ha dues ordres per a canviar de branca, cadascuna amb la seua sintaxi i opcions:
 
 ```bash
-git checkout <nom>
-git switch <nom>
+git checkout <nom_branca>
+git switch <nom_branca>
 ```
 
-- `<nom>`: nom de la branca a la qual es vol canviar.
+- `<nom_branca>`: nom de la branca a la qual es vol canviar.
 
 !!! docs "Documentació oficial de :simple-git: Git"
+    Originalment, s'utilitzava l'ordre `git checkout` per a canviar de branca. No obstant això, com que
+    aquesta ordre té moltes altres funcions, a partir de la versió 2.23 de Git es va introduir l'ordre
+    `git switch` per a evitar confusions[^switch].
+
     - [:lucide-external-link: `git checkout`](https://git-scm.com/docs/git-checkout)
     - [:lucide-external-link: `git switch`](https://git-scm.com/docs/git-switch)
 
-!!! info "Originalment, s'utilitzava l'ordre `git checkout` per a canviar de branca."
-    No obstant això, com que aquesta ordre té moltes altres funcions, a partir de la versió 2.23 de Git
-    es va introduir l'ordre `git switch` per a evitar confusions[^switch].
-
 [^switch]: [:lucide-external-link: What's the difference between `git switch` and `git checkout` &lt;branch&gt;?](https://stackoverflow.com/questions/57265785/whats-the-difference-between-git-switch-and-git-checkout-branch)
     – :simple-stackoverflow: StackOverflow
-
-La [@figure-create-menjar] mostra l'estat del repositori quan el `HEAD` apunta a la branca `main`
-i la [@figure-checkout-menjar], l'estat després de canviar a la branca `menjar`.
 
 ??? example "Exemple: Canviar a la branca `menjar`"
     L'estat del repositori abans de canviar a la branca `menjar` és el següent:
@@ -164,18 +167,25 @@ i la [@figure-checkout-menjar], l'estat després de canviar a la branca `menjar`
     Ara el `HEAD` s'ha desplaçat a la branca `menjar`.
     Malgrat això, el contingut del repositori és el mateix, ja que les dues branques apunten al mateix _commit_.
 
-![Estructura de branques després de canviar a la branca menjar](img/checkout_branch.light.png#only-light)
-![Estructura de branques després de canviar a la branca menjar](img/checkout_branch.dark.png#only-dark)
+/// html | div.dgp-llista[data-diagrama=escena-sw-1 data-base="0"]
+
+1. __Es creen les branques.__
+    `git branch` crea tres punters nous (`menjar`, `beguda` i `neteja`) que apunten al mateix _commit_.
+2. __Canvi a la branca menjar.__
+    `git checkout menjar` fa que `HEAD` apunte ara a `menjar`: els _commits_ nous s'afegiran a aquesta branca.
+///
+
+--8<-- "docs/apunts/02_branques/img/escena_sw_1.html"
 /// figure-caption | #figure-checkout-menjar : Estructura de branques després de canviar a la branca `menjar`.
 
 ### Canvis en una branca
 Per a fer canvis en una branca, cal seguir aquests passos:
 
-1. [Situar-se en la branca](#canviar-de-branca) on es vol fer el canvi (`git checkout` o `git switch`).
+1. [Situar-se en la branca](#canviar-de-branca) on es vol fer el canvi, amb `git checkout` o `git switch`.
 2. Fer els canvis desitjats.
 3. Confirmar els canvis amb `git commit`.
 
-Quan es fa un _commit_ en una branca, el punter de la branca actual (`HEAD`) avança al nou _commit_.
+Quan es fa un _commit_ en una branca, el punter de la branca actual avança al nou _commit_.
 
 ??? example "Exemple: Canvis en la branca `menjar`"
     S'afigen dos productes al fitxer `menjar.txt` en la branca `menjar`.
@@ -187,10 +197,6 @@ Quan es fa un _commit_ en una branca, el punter de la branca actual (`HEAD`) ava
     La branca `menjar` i el `HEAD` han avançat al nou _commit_,
     mentre que les altres branques continuen apuntant al _commit_ anterior.
 
-![Estructura de branques després de fer un commit en la branca menjar](img/commit_menjar.light.png#only-light)
-![Estructura de branques després de fer un commit en la branca menjar](img/commit_menjar.dark.png#only-dark)
-/// figure-caption | #figure-commit-menjar : Estructura de branques després de fer un _commit_ en la branca `menjar`.
-
 ??? example "Exemple: Canvis en la branca `beguda`"
     S'afigen dos productes al fitxer `beguda.txt` en la branca `beguda`.
 
@@ -199,10 +205,6 @@ Quan es fa un _commit_ en una branca, el punter de la branca actual (`HEAD`) ava
     ```
 
     Igual que abans, la branca `beguda` i el `HEAD` han avançat al nou _commit_.
-
-![Estructura de branques després de fer un commit en la branca beguda](img/commit_beguda.light.png#only-light)
-![Estructura de branques després de fer un commit en la branca beguda](img/commit_beguda.dark.png#only-dark)
-/// figure-caption | #figure-commit-beguda : Estructura de branques després de fer un _commit_ en la branca `beguda`.
 
 ??? example "Exemple: Canvis en la branca `neteja`"
     S'afigen dos productes al fitxer `neteja.txt` en la branca `neteja`.
@@ -213,9 +215,24 @@ Quan es fa un _commit_ en una branca, el punter de la branca actual (`HEAD`) ava
 
     De nou, la branca `neteja` i el `HEAD` han avançat al nou _commit_.
 
-![Estructura de branques després de fer un commit en la branca neteja](img/commit_neteja.light.png#only-light)
-![Estructura de branques després de fer un commit en la branca neteja](img/commit_neteja.dark.png#only-dark)
-/// figure-caption | #figure-commit-neteja : Estructura de branques després de fer un _commit_ en la branca `neteja`.
+/// html | div.dgp-llista[data-diagrama=escena-cc-5 data-base="0"]
+
+1. __Canvi a la branca menjar.__
+    `git checkout menjar` fa que `HEAD` apunte ara a `menjar`: els _commits_ nous s'afegiran a aquesta branca.
+2. __Un commit nou a menjar.__
+    Amb `git commit`, la branca `menjar` avança fins al _commit_ nou. Les altres branques continuen on estaven.
+3. __Canvi a la branca beguda.__
+    `git checkout beguda` fa que `HEAD` apunte ara a `beguda`. La branca `menjar` conserva el seu _commit_.
+4. __Un commit nou a beguda.__
+    Amb `git commit`, la branca `beguda` avança fins al _commit_ nou, independent de `menjar`.
+5. __Canvi a la branca neteja.__
+    `git checkout neteja` fa que `HEAD` apunte ara a `neteja`. Les branques `menjar` i `beguda` no canvien.
+6. __Un commit nou a neteja.__
+    Amb `git commit`, la branca `neteja` avança fins al seu propi _commit_.
+///
+
+--8<-- "docs/apunts/02_branques/img/escena_cc_5.html"
+/// figure-caption | #figure-commits : Estructura de branques després de fer un _commit_ en les branques `menjar`, `beguda` i `neteja`.
 
 
 ### Reanomenar una branca
@@ -241,14 +258,14 @@ git branch -m <nou_nom>
 Per a eliminar una branca, s'utilitza l'ordre:
 
 ```bash
-git branch -d [-f | --force] <nom>
-git branch -D <nom>
+git branch -d [-f | --force] <nom_branca>
+git branch -D <nom_branca>
 ```
 
 - `-d` o `--delete`: elimina la branca.
 - `[-f | --force]`: (opcional) força l'eliminació de la branca.
 - `-D`: abreviatura de `--delete --force`.
-- `<nom>`: nom de la branca que es vol eliminar.
+- `<nom_branca>`: nom de la branca que es vol eliminar.
 
 !!! warning "Eliminar una branca pot provocar la pèrdua de _commits_."
     Quan un _commit_ perd totes les referències que permeten accedir a aquest, es diu que és un _commit_ __orfe__,
@@ -267,10 +284,18 @@ git branch -D <nom>
     ```
 
     La branca `neteja` s'ha eliminat i, per tant, el _commit_ __Productes de neteja__
-    s'ha convertit en un _commit_ orfe que el recol·lector de fem de Git eliminarà.
+    s'ha convertit en un _commit_ orfe que el recol·lector de fem de Git eliminarà,
+    tal com mostra la [@figure-delete-neteja].
 
-![Estructura de branques després d'eliminar la branca neteja](img/delete_neteja.light.png#only-light)
-![Estructura de branques després d'eliminar la branca neteja](img/delete_neteja.dark.png#only-dark)
+/// html | div.dgp-llista[data-diagrama=escena-del-1 data-base="0"]
+
+1. __Canvi a la branca main.__
+    `git checkout main` fa que `HEAD` torne a `main`: no es pot eliminar la branca en la qual s'està.
+2. __S'elimina la branca neteja.__
+    `git branch -D neteja` esborra el punter. El _commit_ queda __orfe__: cap branca hi apunta.
+///
+
+--8<-- "docs/apunts/02_branques/img/escena_del_1.html"
 /// figure-caption | #figure-delete-neteja : Estructura de branques després d'eliminar la branca `neteja`.
 
 
@@ -279,9 +304,11 @@ La __fusió de branques__ (_merge_) és el procés de combinar els canvis d'una 
 Aquest procés es fa amb l'ordre:
 
 ```bash
-git merge <branca>
+git merge [--ff-only | --no-ff] <branca>
 ```
 
+- `[--ff-only]`: (opcional) només fa la fusió si pot ser una [fusió directa](#fusio-directa).
+- `[--no-ff]`: (opcional) crea sempre un _commit_ de fusió, encara que la fusió puga ser directa.
 - `<branca>`: nom de la branca que es vol fusionar amb la __branca actual__.
 
 !!! important "La __fusió de branques__ sempre incorpora els canvis de la branca indicada sobre la __branca actual__ (on es troba el `HEAD`)."
@@ -296,26 +323,29 @@ o amb un [__commit de fusió__](#fusio-de-branques-divergents) (_merge commit_).
 
 
 ### Fusió directa
-La __fusió directa__ (_fast-forward_) es produeix quan la branca actual (`HEAD`) no té cap _commit_ nou
-des que es va crear la branca que es vol fusionar. És a dir, la branca actual està __darrere__
-de la branca que es vol fusionar i la història és __lineal__.
+La __fusió directa__ (_fast-forward_) es produeix quan la branca actual no té cap _commit_ que
+no estiga també en la branca que es vol fusionar. És a dir, només està __endarrerida__ i la història
+és __lineal__.
 
-![Estructura de branques abans de la fusió directa](img/before_ff.light.png#only-light)
-![Estructura de branques abans de la fusió directa](img/before_ff.dark.png#only-dark)
-/// figure-caption | #figure-before-ff : Estructura de branques abans de la fusió directa.
+En aquest cas, Git no ha de combinar res: n'hi ha prou amb avançar el punter de la branca actual
+fins al _commit_ de l'altra branca, sense crear cap _commit_ nou.
 
-Aquesta fusió consisteix a avançar el punter de la branca actual (`HEAD`)
-fins on es troba la branca que es vol fusionar.
+/// html | div.dgp-llista[data-diagrama=escena-ff-1 data-base="0"]
 
-![Estructura de branques després de la fusió directa](img/after_ff.light.png#only-light)
-![Estructura de branques després de la fusió directa](img/after_ff.dark.png#only-dark)
-/// figure-caption | #figure-after-ff : Estructura de branques després de la fusió directa de la branca `menjar` en la branca `main`.
+1. __Abans de la fusió.__
+    La branca `main` està un _commit_ per darrere de `menjar`: la història és lineal.
+2. __Després de la fusió directa.__
+    `main` avança fins al _commit_ de `menjar`. No es crea cap _commit_ nou.
+///
+
+--8<-- "docs/apunts/02_branques/img/escena_ff_1.html"
+/// figure-caption | #figure-ff : Estructura de branques abans i després de la fusió directa de la branca `menjar` en la branca `main`.
 
 !!! important "La __fusió directa__ és la manera més senzilla i neta de fusionar branques, ja que no crea cap _commit_ addicional i manté una __història lineal__ i fàcil de seguir."
 
-!!! info "Per a assegurar que la fusió és directa, es pot utilitzar l'opció `--ff-only`."
+!!! info "Per a assegurar que la fusió és directa, es pot utilitzar `git merge --ff-only <branca>`."
     Si la fusió no pot ser directa, Git mostra un error i no la fa.
-    També es pot configurar Git perquè només faça fusions directes:
+    També es pot configurar Git perquè, per defecte, només faça fusions directes:
 
     ```bash
     git config --global merge.ff only
@@ -323,15 +353,15 @@ fins on es troba la branca que es vol fusionar.
 
 
 ??? example "Exemple: Fusió directa de la branca `menjar` en la branca `main`"
-    Partint de la situació de la [@figure-before-ff], on la branca `menjar` té un _commit_ més
-    que la branca `main`, la fusió de `menjar` en `main` és una fusió directa.
+    La branca `menjar` té un _commit_ més que la branca `main` (pas 1 de la [@figure-ff]),
+    de manera que la fusió de `menjar` en `main` és una fusió directa.
 
     ```shellconsole
     --8<-- "docs/files/branques/stdout/branques/before_ff.txt"
     ```
 
-    En aquest cas, la fusió avança el punter de la branca `main` fins on es troba la branca `menjar`,
-    tal com mostra la [@figure-after-ff].
+    La fusió avança el punter de la branca `main` fins on es troba la branca `menjar`
+    (pas 2 de la [@figure-ff]).
 
     ```shellconsole
     --8<-- "docs/files/branques/stdout/branques/after_ff.txt"
@@ -344,16 +374,20 @@ No sempre és possible fer una [__fusió directa__ (_fast-forward_)](#fusio-dire
 Pot ocórrer que les dues branques hagen __divergit__, és a dir, que cada branca tinga canvis
 que no estan presents en l'altra.
 
-![Història abans de la fusió de branques divergents](img/before_divergent.light.png#only-light)
-![Història abans de la fusió de branques divergents](img/before_divergent.dark.png#only-dark)
-/// figure-caption | #figure-before-no-ff : Estructura de branques abans de la fusió de branques divergents.
-
 En aquest cas, la fusió es fa amb un __commit de fusió__ (_merge commit_),
 un _commit_ que té dos pares, un per cada branca que es fusiona, i que incorpora els canvis de totes dues.
 
-![Història després de la fusió de branques divergents](img/after_divergent.light.png#only-light)
-![Història després de la fusió de branques divergents](img/after_divergent.dark.png#only-dark)
-/// figure-caption | #figure-after-no-ff : Estructura de branques després de la fusió de la branca divergent `beguda` en la branca `main`.
+/// html | div.dgp-llista[data-diagrama=escena-dv-1 data-base="0"]
+
+1. __Branques divergents.__
+    `main` i `beguda` tenen cadascuna un _commit_ que l'altra no té. L'avantpassat comú és el _commit_
+    inicial.
+2. __Fusió amb un commit de fusió.__
+    Git crea un _commit_ de fusió amb dos pares, un per branca. `main` avança fins a ell.
+///
+
+--8<-- "docs/apunts/02_branques/img/escena_dv_1.html"
+/// figure-caption | #figure-no-ff : Estructura de branques abans i després de la fusió de la branca divergent `beguda` en la branca `main`.
 
 Com qualsevol altre _commit_, el _commit_ de fusió necessita un missatge, que es pot indicar amb l'opció `-m`.
 Si no se n'especifica cap, s'obri l'editor de text configurat per defecte
@@ -361,33 +395,34 @@ Si no se n'especifica cap, s'obri l'editor de text configurat per defecte
 
 !!! warning "Aquest tipus de fusió no és tan neta com la __fusió directa__ (_fast-forward_), ja que la història del projecte es torna més complexa i __no lineal__."
 
-!!! info "Per a forçar que la fusió es faça amb un __commit de fusió__, es pot utilitzar l'opció `--no-ff`."
-    També es pot configurar Git perquè sempre utilitze aquesta opció:
+!!! info "Per a forçar que la fusió es faça amb un __commit de fusió__, es pot utilitzar `git merge --no-ff <branca>`."
+    També es pot configurar Git perquè, per defecte, sempre cree un _commit_ de fusió:
 
     ```bash
     git config --global merge.ff no
     ```
 
 ??? example "Exemple: Fusió de la branca divergent `beguda` en la branca `main`"
-    Es parteix de la situació de la [@figure-before-no-ff], on la branca `beguda`
-    ha divergit de la branca `main`.
+    La branca `beguda` ha divergit de la branca `main` (pas 1 de la [@figure-no-ff]).
 
     ```shellconsole
     --8<-- "docs/files/branques/stdout/branques/before_no_ff.txt"
     ```
 
-    A continuació, es fusiona la branca `beguda` en la branca `main`.
+    A continuació, es fusiona la branca `beguda` en la branca `main`. Primer s'intenta amb l'opció
+    `--ff-only`, per a veure què passa quan la fusió directa no és possible.
 
     ```shellconsole
     --8<-- "docs/files/branques/stdout/branques/after_no_ff.txt"
     ```
 
-    1. L'opció `-m` permet indicar el missatge del _commit_ de fusió.
+    1. Les branques han divergit, de manera que Git mostra un error i no fa la fusió.
+    2. L'opció `-m` permet indicar el missatge del _commit_ de fusió.
         Si no s'especifica, s'obri l'editor de text per a escriure'l.
-    2. Igual que abans, s'han incorporat els canvis de la branca `beguda` en la branca `main`.
+    3. Igual que abans, s'han incorporat els canvis de la branca `beguda` en la branca `main`.
 
-    El repositori queda en la situació de la [@figure-after-no-ff],
-    amb un __commit de fusió__ que incorpora els canvis de la branca `beguda` en la branca `main`.
+    El repositori queda amb un __commit de fusió__ que incorpora els canvis de la branca `beguda`
+    en la branca `main` (pas 2 de la [@figure-no-ff]).
 
 
 ### Resolució de conflictes
@@ -489,7 +524,7 @@ git rebase <nova_base> [<branca>]
 
 - `<nova_base>`: nom de la branca que es vol utilitzar com a nova base.
 - `[<branca>]`: (opcional) nom de la branca a la qual es vol canviar la base.
-    Si no s'especifica, es canvia la base de la branca actual (`HEAD`).
+    Si no s'especifica, es canvia la base de la branca actual.
     Si s'especifica, l'operació fa automàticament un `git checkout <branca>` abans de començar.
 
 !!! docs "Documentació oficial de :simple-git: Git"
@@ -499,26 +534,12 @@ git rebase <nova_base> [<branca>]
 
 
 Per exemple, per a canviar la base de la branca `paella` a la branca `main`,
-es pot executar qualsevol de les ordres següents des de la branca `paella`:
+es pot executar qualsevol de les ordres següents:
 
 ```bash
-git rebase main
+git checkout paella && git rebase main
 git rebase main paella
 ```
-
-![Història abans del canvi de base](img/before_rebase.light.png#only-light)
-![Història abans del canvi de base](img/before_rebase.dark.png#only-dark)
-/// figure-caption | #figure-before-rebase : Història abans del canvi de base.
-
-En primer lloc, el canvi de base identifica tots els _commits_ de la `branca` que no estan presents
-en la `nova_base`, és a dir, tots els posteriors a l'__avantpassat comú__.
-
-Després, el `HEAD` es mou a la `nova_base` (`main` en aquest cas) i s'apliquen els _commits_
-de la `branca` en ordre seqüencial.
-
-![Història després del canvi de base](img/after_rebase.light.png#only-light)
-![Història després del canvi de base](img/after_rebase.dark.png#only-dark)
-/// figure-caption | #figure-after-rebase : Història després del canvi de base.
 
 ??? prep "Preparació de les branques divergents `desdejuni` i `paella`"
     1. Es creen les branques `desdejuni` i `paella` des de la branca `main`.
@@ -564,6 +585,34 @@ de la `branca` en ordre seqüencial.
         ```shellconsole
         --8<-- "docs/files/branques/stdout/branques/rebase_merge_paella.txt"
         ```
+
+El canvi de base consta de __quatre passos__ als quals s'afegeix un cinqué, la fusió final en `main`.
+Es pot seleccionar cada pas de la llista per a veure'l al diagrama:
+
+/// html | div.dgp-llista[data-diagrama=diagrama-rebase]
+
+1. __Identificar els _commits_ a aplicar.__
+    Git busca l'__avantpassat comú__ de `paella` i `main` i selecciona els _commits_ de `paella`
+    posteriors a ell. Aquests són els que s'han d'aplicar sobre la nova base;
+    ací, només `Menjar paella`.
+2. __El `HEAD` es mou a la nova base.__
+    El `HEAD` passa a apuntar directament al _commit_ de `main`. Durant el canvi de base
+    el repositori queda en estat `REBASING` i `HEAD` ja no apunta a la branca `paella`.
+3. __S'apliquen els _commits_ sobre la nova base.__
+    Cada _commit_ es copia damunt de la nova base, en ordre. La còpia té el __mateix contingut__
+    però un __identificador diferent__ (`9e07b3d` en lloc de `c41e8f6`),
+    perquè el seu pare ha canviat.
+4. __La branca s'actualitza.__
+    La branca `paella` passa a apuntar a l'últim _commit_ aplicat i `HEAD` torna a apuntar
+    a la branca. Els _commits_ originals queden __orfes__: la història de `paella` ha canviat.
+5. __S'integra la branca en `main`.__
+    Amb `git checkout main` i `git merge --ff-only paella`, la branca pot ser
+    __fusionada directament__ (_fast-forward_): `main` avança fins al _commit_ de `paella`
+    i la història queda __lineal__.
+///
+
+--8<-- "docs/apunts/02_branques/img/rebase.html"
+/// figure-caption | #figure-rebase : Canvi de base de la branca `paella` sobre `main` i posterior fusió directa.
 
 
 ### Resolució de conflictes en un canvi de base

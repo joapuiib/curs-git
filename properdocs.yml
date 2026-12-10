@@ -20,6 +20,11 @@ extra:
 
 extra_css:
   - stylesheets/extra.css
+  - stylesheets/diagrama.css
+  - stylesheets/diagrama_escenes.css
+
+extra_javascript:
+  - javascripts/diagrama_pas.js
 
 draft_docs: |
   *_unpublished.md

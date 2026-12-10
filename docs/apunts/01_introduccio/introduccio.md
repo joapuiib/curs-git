@@ -172,8 +172,7 @@ rm -rf .git
 Aquesta introducció se centra en el funcionament __local__ dels repositoris de Git,
 sense connectar encara cap repositori __remot__. Abans que res, cal conéixer l'estructura d'un repositori.
 
-![Components d'un repositori de Git](img/components.light.png#only-light)
-![Components d'un repositori de Git](img/components.dark.png#only-dark)
+--8<-- "docs/apunts/01_introduccio/img/escena_i1c.html"
 /// figure-caption | #figure-components : Components d'un repositori de Git.
 
 En la [@figure-components] es distingeix l'__Entorn de desenvolupament__ (_Development Environment_).
@@ -207,8 +206,7 @@ amb l'ordre `git add`, que canvia l'estat dels fitxers a __Staged__ (de color ve
 Finalment, tots els canvis de l'__Àrea de preparació__ es confirmen i es fan efectius
 en el __Repositori local__ amb l'ordre `git commit`.
 
-![Flux de treball en un repositori de Git](img/flux_treball.light.png#only-light)
-![Flux de treball en un repositori de Git](img/flux_treball.dark.png#only-dark)
+--8<-- "docs/apunts/01_introduccio/img/escena_i1f.html"
 /// figure-caption | #figure-flux-treball : Flux de treball en un repositori de Git.
 
 !!! info "L'ordre `git restore` es presenta en l'apartat [Descartar canvis](#descartar-canvis-git-restore)."
@@ -253,8 +251,7 @@ Untracked files:
 Nothing added to commit but untracked files present (use "git add" to track)
 ```
 
-![Fitxer sense seguiment (untracked)](img/untracked_readme.light.png#only-light)
-![Fitxer sense seguiment (untracked)](img/untracked_readme.dark.png#only-dark)
+--8<-- "docs/apunts/01_introduccio/img/escena_i1u.html"
 /// figure-caption | #figure-untracked : Fitxer sense seguiment (_untracked_).
 
 El pas següent és afegir els canvis a l'_Àrea de preparació_ amb l'ordre `git add`,
@@ -283,8 +280,15 @@ Changes to be committed:
 
 El fitxer `README.md` ha passat a l'estat __Staged__ i ja està preparat per a ser confirmat.
 
-![Fitxer a l'Àrea de preparació (staged)](img/staged_readme.light.png#only-light)
-![Fitxer a l'Àrea de preparació (staged)](img/staged_readme.dark.png#only-dark)
+/// html | div.dgp-llista[data-diagrama=escena-i1a-1 data-base="0"]
+
+1. __Fitxer sense seguiment.__
+    `README.md` només està en el __Directori de treball__, en estat _untracked_.
+2. __`git add README.md`.__
+    El fitxer s'afig a l'__Àrea de preparació__ i passa a l'estat _staged_.
+///
+
+--8<-- "docs/apunts/01_introduccio/img/escena_i1a_1.html"
 /// figure-caption | #figure-staged : Fitxer a l'Àrea de preparació (_staged_).
 
 
@@ -308,10 +312,6 @@ git commit [-a] [-m "<message>"]
     ```bash
     git config --global core.editor <editor>
     ```
-
-![Estat del repositori de Git abans de fer un commit](img/before_commit_readme.light.png#only-light)
-![Estat del repositori de Git abans de fer un commit](img/before_commit_readme.dark.png#only-dark)
-/// figure-caption | #figure-before-commit : Estat del repositori de Git abans de fer un _commit_.
 
 Un __commit__ és una instantània de l'estat dels fitxers del repositori en un moment concret,
 que conté tota la informació relativa als canvis realitzats. Cada _commit_ conté la informació següent:
@@ -361,8 +361,15 @@ nothing to commit, working tree clean
 L'estat del repositori ha canviat i ja no hi ha canvis pendents de confirmar.
 A més, s'ha creat el primer _commit_, amb el missatge `Added README.md` i l'identificador `8e70293`.
 
-![Estat del repositori de Git després de fer un commit](img/after_commit_readme.light.png#only-light)
-![Estat del repositori de Git després de fer un commit](img/after_commit_readme.dark.png#only-dark)
+/// html | div.dgp-llista[data-diagrama=escena-i1k-1 data-base="0"]
+
+1. __Canvis preparats.__
+    `README.md` està en l'__Àrea de preparació__, pendent de confirmar.
+2. __`git commit`.__
+    Els canvis preparats es guarden en un _commit_ nou del __Repositori local__.
+///
+
+--8<-- "docs/apunts/01_introduccio/img/escena_i1k_1.html"
 /// figure-caption | #figure-after-commit : Estat del repositori de Git després de fer un _commit_.
 
 La informació del _commit_ nou es pot consultar amb l'ordre `git show`:
@@ -377,7 +384,7 @@ Date:   Fri Oct 13 16:06:59 2023 +0200
 
 diff --git a/README.md b/README.md
 new file mode 100644
-index 0000000..6d747b3
+index 0000000..b6cdb9e
 --- /dev/null
 +++ b/README.md
 @@ -0,0 +1,2 @@
@@ -386,31 +393,52 @@ index 0000000..6d747b3
 ```
 
 ## Diferències entre versions (`git diff`)
-L'ordre `git diff` permet comparar els canvis del __Directori de treball__ o de l'__Àrea de preparació__
-respecte del __Repositori local__. És molt útil per revisar què s'ha modificat abans de confirmar-ho.
+Mentre es treballa, d'un mateix fitxer poden existir __tres versions diferents__:
+
+- La de l'__últim _commit___ del __Repositori local__, que Git anomena `HEAD`.
+- La de l'__Àrea de preparació__, que és la que s'inclourà en el pròxim _commit_.
+- La del __Directori de treball__, que és la que s'està editant.
+
+L'ordre `git diff` compara __dues__ d'aquestes versions i mostra les línies que canvien d'una a l'altra.
+És molt útil per revisar què s'ha modificat abans de preparar-ho o de confirmar-ho.
 
 La sintaxi amb les opcions bàsiques és:
 
 ```bash
-git diff [--staged] [<path>]
+git diff [--staged | <ref>] [<path>]
 ```
 
-- `[--staged]`: (opcional) mostra les diferències entre l'__Àrea de preparació__ i el __Repositori local__.
-    Si no s'indica, compara el __Directori de treball__ amb el __Repositori local__.
+- `[--staged]`: (opcional) compara l'__últim _commit___ amb l'__Àrea de preparació__.
+- `[<ref>]`: (opcional) compara el _commit_ indicat amb el __Directori de treball__. La referència
+    pot ser el _hash_ d'un _commit_ o un nom que hi apunte, com `HEAD`.
 - `[<path>]`: (opcional) fitxer o directori del qual es volen comparar les diferències.
     Si no s'indica, es mostren totes les diferències.
 
-!!! docs "Documentació oficial: [:lucide-external-link: `git diff`](https://git-scm.com/docs/git-diff) – :simple-git: Git"
+Sense `--staged` ni `<ref>`, es compara l'__Àrea de preparació__ amb el __Directori de treball__.
+La figura següent resumeix quines versions compara cada forma de l'ordre.
 
-![Resum de git diff](img/resum_diff.light.png#only-light)
-![Resum de git diff](img/resum_diff.dark.png#only-dark)
-/// figure-caption | #figure-resum-diff : Resum de `git diff`.
+--8<-- "docs/apunts/01_introduccio/img/escena_i1d.html"
+/// figure-caption | #figure-resum-diff : Versions que compara cada forma de `git diff`.
+
+Per tant, cada forma de l'ordre mostra uns canvis diferents:
+
+| Ordre               | Canvis que mostra                                         |
+|---------------------|-----------------------------------------------------------|
+| `git diff`          | Els que encara __no s'han afegit__ a l'__Àrea de preparació__.                     |
+| `git diff --staged` | Els __preparats__, que s'inclouran en el pròxim _commit_. |
+| `git diff HEAD`     | Tots els fets des de l'__últim _commit___, preparats o no. |
+| `git diff <ref>`   | Tots els fets des del _commit_ __indicat__.                |
+/// table-caption | #table-git-diff : Canvis que mostra cada forma de `git diff`.
+
+!!! warning "L'ordre `git diff` no mostra els fitxers _untracked_, ja que Git encara no en fa el seguiment."
+
+!!! docs "Documentació oficial: [:lucide-external-link: `git diff`](https://git-scm.com/docs/git-diff) – :simple-git: Git"
 
 ??? info "Interpretació de l'eixida de `git diff`"
     ```shellconsole
     jpuigcerver@fp:~/git_introduccio (main) $ git diff
     diff --git a/README.md b/README.md
-    index 6d747b3..f3b3b3e 100644
+    index b6cdb9e..b9ed828 100644
     --- a/README.md
     +++ b/README.md
     @@ -1,2 +1,3 @@
@@ -422,24 +450,24 @@ git diff [--staged] [<path>]
     El format d'un `diff` és el següent:
 
     - __`diff --git a/README.md b/README.md`__: fitxers comparats.
-        - __`a/README.md`__: fitxer original.
-        - __`b/README.md`__: fitxer modificat.
-    - __`index 6d747b3..f3b3b3e 100644`__: _hash_ dels fitxers comparats i permisos.
-    - __`--- a/README.md`__: ruta del fitxer original.
-    - __`+++ b/README.md`__: ruta del fitxer modificat.
+        - __`a/README.md`__: versió de partida.
+        - __`b/README.md`__: versió amb la qual es compara.
+    - __`index b6cdb9e..b9ed828 100644`__: _hash_ de les dues versions i permisos del fitxer.
+    - __`--- a/README.md`__: ruta de la versió de partida.
+    - __`+++ b/README.md`__: ruta de la versió amb la qual es compara.
     - __`@@ -1,2 +1,3 @@`__: posició de les línies modificades.
-        - __`-1,2`__: en el fitxer original, els canvis comencen en la línia 1 i afecten 2 línies.
-        - __`+1,3`__: en el fitxer modificat, els canvis comencen en la línia 1 i afecten 3 línies.
+        - __`-1,2`__: en la versió de partida, el fragment comença en la línia 1 i té 2 línies.
+        - __`+1,3`__: en l'altra versió, el fragment comença en la línia 1 i té 3 línies.
 
-    A continuació, es mostren les línies modificades, precedides d'un símbol:
+    A continuació, es mostren les línies del fragment. Les que han canviat van precedides d'un símbol:
 
     - __`-`__: línia eliminada.
     - __`+`__: línia afegida.
 
     En aquest cas, s'ha afegit la línia `Aquesta és una línia nova` al fitxer `README.md`.
 
-??? example "Exemple: Diferències entre el Directori de treball i el Repositori local"
-    S'afig una línia al fitxer `README.md` i es comparen el __Directori de treball__ i el __Repositori local__.
+??? example "Exemple: Canvis pendents de preparar (`git diff`)"
+    S'afig una línia al fitxer `README.md`, sense preparar-la.
 
     ```shellconsole
     jpuigcerver@fp:~/git_introduccio (main) $ echo "Aquesta és una línia nova" >> README.md
@@ -454,7 +482,7 @@ git diff [--staged] [<path>]
     no changes added to commit (use "git add" and/or "git commit -a")
     jpuigcerver@fp:~/git_introduccio (main) $ git diff
     diff --git a/README.md b/README.md
-    index 6d747b3..f3b3b3e 100644
+    index b6cdb9e..b9ed828 100644
     --- a/README.md
     +++ b/README.md
     @@ -1,2 +1,3 @@
@@ -465,8 +493,8 @@ git diff [--staged] [<path>]
 
     La línia afegida apareix marcada amb el símbol `+`.
 
-??? example "Exemple: Diferències entre l'Àrea de preparació i el Repositori local"
-    S'afig el fitxer `README.md` a l'_Àrea de preparació_ i es compara amb el __Repositori local__.
+??? example "Exemple: Canvis preparats (`git diff --staged`)"
+    Continuant amb l'exemple anterior, s'afig el fitxer `README.md` a l'_Àrea de preparació_.
 
     ```shellconsole
     jpuigcerver@fp:~/git_introduccio (main) $ git add README.md
@@ -477,9 +505,10 @@ git diff [--staged] [<path>]
       (use "git restore --staged <file>..." to unstage)
             modified:   README.md
 
+    jpuigcerver@fp:~/git_introduccio (main) $ git diff
     jpuigcerver@fp:~/git_introduccio (main) $ git diff --staged
     diff --git a/README.md b/README.md
-    index 6d747b3..f3b3b3e 100644
+    index b6cdb9e..b9ed828 100644
     --- a/README.md
     +++ b/README.md
     @@ -1,2 +1,3 @@
@@ -488,7 +517,60 @@ git diff [--staged] [<path>]
     +Aquesta és una línia nova
     ```
 
-    Com que els canvis ja són en l'_Àrea de preparació_, cal utilitzar l'opció `--staged` per a vore'ls.
+    Ara `git diff` no mostra res, perquè el __Directori de treball__ i l'__Àrea de preparació__
+    són iguals. La línia apareix en comparar amb l'últim _commit_ amb `--staged`.
+
+??? example "Exemple: Les tres versions són diferents"
+    S'afig una segona línia, que es queda només en el __Directori de treball__.
+
+    ```shellconsole
+    jpuigcerver@fp:~/git_introduccio (main) $ echo "Aquesta és una segona línia" >> README.md
+    jpuigcerver@fp:~/git_introduccio (main) $ git status
+    On branch main
+
+    Changes to be committed:
+      (use "git restore --staged <file>..." to unstage)
+            modified:   README.md
+
+    Changes not staged for commit:
+      (use "git add <file>..." to update what will be committed)
+      (use "git restore <file>..." to discard changes in working directory)
+            modified:   README.md
+
+    jpuigcerver@fp:~/git_introduccio (main) $ git diff
+    diff --git a/README.md b/README.md
+    index b9ed828..6cf8a08 100644
+    --- a/README.md
+    +++ b/README.md
+    @@ -1,3 +1,4 @@
+     # 01 - Introducció a Git
+     Estem aprenent a utilitzar Git!
+     Aquesta és una línia nova
+    +Aquesta és una segona línia
+    jpuigcerver@fp:~/git_introduccio (main) $ git diff --staged
+    diff --git a/README.md b/README.md
+    index b6cdb9e..b9ed828 100644
+    --- a/README.md
+    +++ b/README.md
+    @@ -1,2 +1,3 @@
+     # 01 - Introducció a Git
+     Estem aprenent a utilitzar Git!
+    +Aquesta és una línia nova
+    jpuigcerver@fp:~/git_introduccio (main) $ git diff HEAD
+    diff --git a/README.md b/README.md
+    index b6cdb9e..6cf8a08 100644
+    --- a/README.md
+    +++ b/README.md
+    @@ -1,2 +1,4 @@
+     # 01 - Introducció a Git
+     Estem aprenent a utilitzar Git!
+    +Aquesta és una línia nova
+    +Aquesta és una segona línia
+    ```
+
+    El fitxer apareix dues vegades en `git status`, perquè té canvis preparats i canvis sense preparar.
+    Cada ordre mostra una cosa diferent: `git diff`, la línia pendent de preparar;
+    `git diff --staged`, la línia preparada; i `git diff HEAD`, les dues.
 
 
 ## Descartar canvis (`git restore`)
@@ -522,32 +604,12 @@ La [@figure-flux-treball] resumeix el comportament de `git restore`.
       (use "git restore --staged <file>..." to unstage)
             modified:   README.md
 
-    jpuigcerver@fp:~/git_introduccio (main) $ git diff --staged
-    diff --git a/README.md b/README.md
-    index 6d747b3..f3b3b3e 100644
-    --- a/README.md
-    +++ b/README.md
-    @@ -1,2 +1,3 @@
-     # 01 - Introducció a Git
-     Estem aprenent a utilitzar Git!
-    +Aquesta és una línia nova
-    jpuigcerver@fp:~/git_introduccio (main) $ git restore --staged README.md
-    jpuigcerver@fp:~/git_introduccio (main) $ git status
-    On branch main
-
     Changes not staged for commit:
       (use "git add <file>..." to update what will be committed)
       (use "git restore <file>..." to discard changes in working directory)
             modified:   README.md
-    ```
 
-    El fitxer continua modificat, però ara els canvis només són en el __Directori de treball__.
-
-??? example "Exemple: Descartar canvis en el Directori de treball"
-    Es descarten els canvis realitzats en el fitxer `README.md` del __Directori de treball__.
-    Aquesta ordre descarta els canvis definitivament.
-
-    ```shellconsole
+    jpuigcerver@fp:~/git_introduccio (main) $ git restore --staged README.md
     jpuigcerver@fp:~/git_introduccio (main) $ git status
     On branch main
 
@@ -557,15 +619,25 @@ La [@figure-flux-treball] resumeix el comportament de `git restore`.
             modified:   README.md
 
     no changes added to commit (use "git add" and/or "git commit -a")
+    ```
+
+    El fitxer continua modificat, però ara els canvis només són en el __Directori de treball__.
+
+??? example "Exemple: Descartar canvis en el Directori de treball"
+    Es descarten els canvis realitzats en el fitxer `README.md` del __Directori de treball__.
+    Aquesta ordre descarta els canvis definitivament.
+
+    ```shellconsole
     jpuigcerver@fp:~/git_introduccio (main) $ git diff
     diff --git a/README.md b/README.md
-    index 6d747b3..f3b3b3e 100644
+    index b6cdb9e..6cf8a08 100644
     --- a/README.md
     +++ b/README.md
-    @@ -1,2 +1,3 @@
+    @@ -1,2 +1,4 @@
      # 01 - Introducció a Git
      Estem aprenent a utilitzar Git!
     +Aquesta és una línia nova
+    +Aquesta és una segona línia
     jpuigcerver@fp:~/git_introduccio (main) $ git restore README.md
     jpuigcerver@fp:~/git_introduccio (main) $ git status
     On branch main
@@ -573,7 +645,7 @@ La [@figure-flux-treball] resumeix el comportament de `git restore`.
     nothing to commit, working tree clean
     ```
 
-    El repositori torna a estar net: la línia afegida s'ha perdut.
+    El repositori torna a estar net: les dues línies afegides s'han perdut.
 
 
 ## Històric de canvis (`git log`)

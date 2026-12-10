@@ -19,8 +19,15 @@ i els del _commit_ anterior, i el _commit_ nou substitueix l'anterior.
     Si el _commit_ original ja s'ha publicat en el repositori remot o té altres referències,
     aquestes referències no es modifiquen, i això pot provocar problemes en el repositori.
 
-![Funcionament de git commit --amend](img/amend/amend.light.png#only-light)
-![Funcionament de git commit --amend](img/amend/amend.dark.png#only-dark)
+/// html | div.dgp-llista[data-diagrama=escena-aam-1 data-base="0"]
+
+1. __Estat inicial.__
+    L'últim _commit_ de `main` té el missatge __Canvi C__, que no és correcte.
+2. __`git commit --amend`.__
+    Es crea un _commit_ nou que substitueix l'anterior. L'original queda __orfe__.
+///
+
+--8<-- "docs/apunts/04_avancat/img/amend/escena_aam_1.html"
 /// figure-caption | #figure-amend : Funcionament de `git commit --amend`.
 
 

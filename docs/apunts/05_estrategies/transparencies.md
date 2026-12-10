@@ -3,6 +3,7 @@ template: slides.html
 title: "Transparències: Estratègies de ramificació"
 icon: lucide/presentation
 alias: estrategies-slides
+transition: fade
 ---
 
 <div class="slide-header-logos">
@@ -53,54 +54,54 @@ alias: estrategies-slides
 
 ## Branca principal i de desenvolupament
 
-![Branques main i develop](img/main-develop.light.png){ .r-stretch }
+--8<-- "docs/apunts/05_estrategies/img/escena_emd_diapo.html"
 
 ---
 
 ## Branques de funcionalitat
 
-![Branques de funcionalitat](img/feature.light.png){ .r-stretch }
+--8<-- "docs/apunts/05_estrategies/img/escena_eft_diapo.html"
 
 ---
 
 ## `merge --no-ff`
 
-![Integració amb merge --no-ff](img/merge_no_ff.light.png){ .r-stretch }
+--8<-- "docs/apunts/05_estrategies/img/escena_enf_diapo.html"
 
 ---
 
 ## `rebase + merge --ff-only`
 
-![Integració amb rebase i merge --ff-only](img/rebase_merge_ff.light.png){ .r-stretch }
+--8<-- "docs/apunts/05_estrategies/img/escena_ir_diapo.html"
 
 ---
 
 ## `rebase + merge --no-ff`
 
-![Integració amb rebase i merge --no-ff](img/rebase_merge_no_ff.light.png){ .r-stretch }
+--8<-- "docs/apunts/05_estrategies/img/escena_in_diapo.html"
 
 ---
 
 <!-- .slide: data-transition="fade-out" -->
 ## `merge --squash`
 
-![Integració amb merge --squash](img/merge_squash.light.png){ .r-stretch }
+--8<-- "docs/apunts/05_estrategies/img/escena_is_diapo.html"
 
 --
 
 <!-- .slide: data-transition="fade" -->
 ## `merge --no-ff + merge --squash`
 
-![Integració amb merge --no-ff i merge --squash](img/merge_no_ff_squash.light.png){ .r-stretch }
+--8<-- "docs/apunts/05_estrategies/img/escena_im_diapo.html"
 
 ---
 
 ## Branques de llançament
 
-![Branques de llançament](img/release.light.png){ .r-stretch }
+--8<-- "docs/apunts/05_estrategies/img/escena_rel_diapo.html"
 
 ---
 
 ## Branques de correcció
 
-![Branques de correcció](img/hotfix.light.png){ .r-stretch }
+--8<-- "docs/apunts/05_estrategies/img/escena_hot_diapo.html"

@@ -1,11 +1,22 @@
 jpuigcerver@fp:~/git_branques (main) $ git checkout main
 Already on 'main'
-jpuigcerver@fp:~/git_branques (main) $ git merge beguda --no-ff -m "Merge branch 'beguda' into 'main'" # (1)!
+jpuigcerver@fp:~/git_branques (main) $ git merge --ff-only beguda # (1)!
+hint: Diverging branches can't be fast-forwarded, you need to either:
+hint:
+hint: 	git merge --no-ff
+hint:
+hint: or:
+hint:
+hint: 	git rebase
+hint:
+hint: Disable this message with "git config set advice.diverging false"
+fatal: Not possible to fast-forward, aborting.
+jpuigcerver@fp:~/git_branques (main) $ git merge beguda --no-ff -m "Merge branch 'beguda' into 'main'" # (2)!
 Merge made by the 'ort' strategy.
  beguda.txt | 2 ++
  1 file changed, 2 insertions(+)
  create mode 100644 beguda.txt
-jpuigcerver@fp:~/git_branques (main) $ ls # (2)!
+jpuigcerver@fp:~/git_branques (main) $ ls # (3)!
 beguda.txt
 menjar.txt
 README.md

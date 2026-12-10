@@ -70,15 +70,29 @@ Els canvis s'emmagatzemen temporalment en una __pila__, de manera que:
     Així, els canvis més recents es troben en la part superior de la pila i són més fàcils d'accedir,
     ja que la majoria d'ordres `stash` treballen per defecte amb `stash@{0}`.
 
-    ![Reserva de canvis amb una única entrada](img/stash/single_stash.light.png#only-light)
-    ![Reserva de canvis amb una única entrada](img/stash/single_stash.dark.png#only-dark)
-    /// figure-caption | #figure-single-stash : Reserva de canvis amb una única entrada.
-
 - L'índex dels canvis que ja hi havia en la pila s'incrementa en 1.
 
-    ![Reserva de canvis amb entrades existents](img/stash/stash.light.png#only-light)
-    ![Reserva de canvis amb entrades existents](img/stash/stash.dark.png#only-dark)
-    /// figure-caption | #figure-stash : Reserva de canvis amb entrades existents.
+/// html | div.dgp-llista[data-diagrama=escena-ast-1 data-base="0"]
+
+1. __Canvis pendents.__
+    El fitxer `README.md` té canvis i la pila de reserves està buida.
+2. __`git stash`.__
+    Els canvis es guarden en `stash@{0}` i el __Directori de treball__ queda net.
+///
+
+--8<-- "docs/apunts/04_avancat/img/stash/escena_ast_1.html"
+/// figure-caption | #figure-single-stash : Reserva de canvis amb una única entrada.
+
+/// html | div.dgp-llista[data-diagrama=escena-asm-1 data-base="0"]
+
+1. __Reserves existents.__
+    La pila ja té dues reserves i hi ha canvis nous.
+2. __`git stash`.__
+    La reserva nova ocupa `stash@{0}` i l'índex de les anteriors s'incrementa.
+///
+
+--8<-- "docs/apunts/04_avancat/img/stash/escena_asm_1.html"
+/// figure-caption | #figure-stash : Reserva de canvis amb entrades existents.
 
 
 ??? example "Exemple: Crear una reserva de canvis"
@@ -158,8 +172,15 @@ git stash apply [<index>]
 
 - `[<index>]`: (opcional) índex de la reserva que es vol aplicar. Per defecte, `stash@{0}`.
 
-![Recuperar canvis amb stash apply](img/stash/apply.light.png#only-light)
-![Recuperar canvis amb stash apply](img/stash/apply.dark.png#only-dark)
+/// html | div.dgp-llista[data-diagrama=escena-asa-1 data-base="0"]
+
+1. __Estat inicial.__
+    El __Directori de treball__ està net i la pila té tres reserves.
+2. __`git stash apply`.__
+    S'apliquen els canvis de `stash@{0}`, que continua en la pila.
+///
+
+--8<-- "docs/apunts/04_avancat/img/stash/escena_asa_1.html"
 /// figure-caption | #figure-apply : Recuperar canvis amb `stash apply`.
 
 ??? example "Exemple: Recuperar els canvis amb `apply`"
@@ -178,8 +199,15 @@ git stash pop [<index>]
 
 - `[<index>]`: (opcional) índex de la reserva que es vol aplicar i esborrar. Per defecte, `stash@{0}`.
 
-![Recuperar canvis i esborrar la reserva amb stash pop](img/stash/pop.light.png#only-light)
-![Recuperar canvis i esborrar la reserva amb stash pop](img/stash/pop.dark.png#only-dark)
+/// html | div.dgp-llista[data-diagrama=escena-asp-1 data-base="0"]
+
+1. __Estat inicial.__
+    El __Directori de treball__ està net i la pila té tres reserves.
+2. __`git stash pop`.__
+    S'apliquen els canvis de `stash@{0}` i la reserva s'esborra de la pila.
+///
+
+--8<-- "docs/apunts/04_avancat/img/stash/escena_asp_1.html"
 /// figure-caption | #figure-pop : Recuperar canvis i esborrar la reserva amb `stash pop`.
 
 ??? example "Exemple: Recuperar els canvis amb `pop`"
@@ -199,6 +227,17 @@ git stash drop [<index>]
 ```
 
 - `[<index>]`: (opcional) índex de la reserva que es vol descartar. Per defecte, `stash@{0}`.
+
+/// html | div.dgp-llista[data-diagrama=escena-asd-1 data-base="0"]
+
+1. __Estat inicial.__
+    El __Directori de treball__ està net i la pila té tres reserves.
+2. __`git stash drop`.__
+    La reserva `stash@{0}` s'esborra de la pila __sense aplicar-ne els canvis__. Les reserves que queden es renumeren.
+///
+
+--8<-- "docs/apunts/04_avancat/img/stash/escena_asd_1.html"
+/// figure-caption | #figure-drop : Descartar una reserva amb `stash drop`.
 
 ??? example "Exemple: Descartar els canvis"
     Es descarta la reserva més recent.

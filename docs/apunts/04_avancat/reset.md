@@ -24,8 +24,15 @@ segons les necessitats. Per exemple, permet:
     a la resta de persones que col·laboren en el repositori.
 
 
-![Funcionament de git reset](img/reset/reset.light.png#only-light)
-![Funcionament de git reset](img/reset/reset.dark.png#only-dark)
+/// html | div.dgp-llista[data-diagrama=escena-ars-1 data-base="0"]
+
+1. __Estat inicial.__
+    La branca `main` apunta al _commit_ __Canvi C__.
+2. __`git reset`.__
+    `main` passa a apuntar a __Canvi A__. Els _commits_ __Canvi B__ i __Canvi C__ queden __orfes__.
+///
+
+--8<-- "docs/apunts/04_avancat/img/reset/escena_ars_1.html"
 /// figure-caption | #figure-reset : Funcionament de `git reset`.
 
 En moure la referència d'una branca, es poden deixar enrere _commits_ amb els seus canvis.
@@ -35,8 +42,7 @@ Com es gestionen aquests canvis depén del mode amb què s'executa l'ordre `git 
 - __`--mixed`__: els canvis es conserven en el __Directori de treball__. És el comportament per defecte.
 - __`--hard`__: els canvis es descarten.
 
-![Resum de la ferramenta git reset](img/reset/resum_reset.light.png#only-light)
-![Resum de la ferramenta git reset](img/reset/resum_reset.dark.png#only-dark)
+--8<-- "docs/apunts/04_avancat/img/reset/escena_arr.html"
 /// figure-caption | #figure-resum-reset : Resum de la ferramenta `git reset`.
 
 A més, aquesta ordre pot provocar que alguns _commits_ perden totes les referències i que,

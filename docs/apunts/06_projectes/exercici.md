@@ -104,7 +104,7 @@ La tasca d'aquest bloc consisteix a fer una aportació a aquest repositori. Per 
 
 
 1. Publica la branca amb els canvis en el teu repositori.
-1. Crea una :lucide-git-pull-request: _Pull Request_ per a incorporar els canvis en la branca `main` del repositori original.
+1. Crea una :lucide-git-pull-request: _Pull Request_ per a incorporar els canvis en la branca `main` del repositori principal.
     - Afig un títol amb el format `Llibre/Pel·lícula/Sèrie: Títol de la contribució`.
     - Afig una descripció detallada de la teua aportació.
 ///

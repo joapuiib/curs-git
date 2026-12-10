@@ -32,8 +32,17 @@ git merge --squash <branca>
 
 !!! docs "Documentació oficial: [:lucide-external-link: `git merge --squash`](https://git-scm.com/docs/git-merge#Documentation/git-merge.txt---squash) – :simple-git: Git"
 
-![Funcionament de git merge --squash](img/squash/squash.light.png#only-light)
-![Funcionament de git merge --squash](img/squash/squash.dark.png#only-dark)
+/// html | div.dgp-llista[data-diagrama=escena-asq-2 data-base="0"]
+
+1. __Estat inicial.__
+    La branca `canvis` té tres _commits_ que es volen incorporar en `main`.
+2. __`git merge --squash`.__
+    Els canvis de la branca queden en l'__Àrea de preparació__, sense cap _commit_.
+3. __`git commit`.__
+    Es crea un únic _commit_ en `main`. La branca `canvis` no es modifica.
+///
+
+--8<-- "docs/apunts/04_avancat/img/squash/escena_asq_2.html"
 /// figure-caption | #figure-squash : Funcionament de `git merge --squash`.
 
 ??? prep "Preparació del repositori"

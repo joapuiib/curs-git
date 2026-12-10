@@ -3,6 +3,7 @@ template: slides.html
 title: "Transparències: Mètodes d'autenticació a GitHub"
 icon: lucide/presentation
 alias: auth-slides
+transition: fade
 ---
 
 <div class="slide-header-logos">
@@ -35,13 +36,13 @@ alias: auth-slides
 
 ## Repositori remot
 
-![Estructura d'un repositori local i remot](../01_introduccio/img/components.light.png){ .r-stretch }
+--8<-- "docs/apunts/01_introduccio/img/escena_i1c_diapo.html"
 
 ---
 
 ## Desenvolupament distribuït
 
-![Repositori remot vinculat a diversos repositoris locals](img/multiple_local_repo.light.png){ .r-stretch }
+--8<-- "docs/apunts/03_remots/img/escena_rd_diapo.html"
 
 ---
 

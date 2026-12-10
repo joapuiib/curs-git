@@ -14,34 +14,34 @@ Aquestes ordres permeten consultar, crear, reanomenar i eliminar branques:
 
 - __`git branch`__: mostra les branques locals del _Repositori local_.
 
-- __`git branch <nom> [<ref>]`__: crea una branca local nova a partir de la referència especificada.
+- __`git branch <nom_branca> [<ref>]`__: crea una branca local nova a partir de la referència especificada.
     Si no s'indica cap referència, es crea en la posició actual (`HEAD`).
 
-- __`git branch -m <nom>`__: canvia el nom de la branca actual.
+- __`git branch -m <nom_branca>`__: canvia el nom de la branca actual.
 
-- __`git branch -d <nom>`__: elimina la branca local especificada.
+- __`git branch -d <nom_branca>`__: elimina la branca local especificada.
 
     - __`-D`__: elimina la branca local de manera forçada.
 
 Per a canviar de branca, hi ha dues ordres equivalents:
 
 === "`checkout`"
-    - __`git checkout <nom>`__: canvia a la branca especificada (mou el `HEAD`).
-    - __`git checkout -b <nom>`__: crea una branca nova i canvia a aquesta.
+    - __`git checkout <nom_branca>`__: canvia a la branca especificada (mou el `HEAD`).
+    - __`git checkout -b <nom_branca>`__: crea una branca nova i canvia a aquesta.
 
-        > Equivalent a `git branch <nom>` i `git checkout <nom>`.
+        > Equivalent a `git branch <nom_branca>` i `git checkout <nom_branca>`.
 
 === "`switch`"
-    - __`git switch <nom>`__: canvia a la branca especificada (mou el `HEAD`).
-    - __`git switch -c <nom>`__: crea una branca nova i canvia a aquesta.
+    - __`git switch <nom_branca>`__: canvia a la branca especificada (mou el `HEAD`).
+    - __`git switch -c <nom_branca>`__: crea una branca nova i canvia a aquesta.
 
-        > Equivalent a `git branch <nom>` i `git switch <nom>`.
+        > Equivalent a `git branch <nom_branca>` i `git switch <nom_branca>`.
 
 
 ## Fusió de branques locals
 La fusió incorpora els canvis d'una branca en la branca actual:
 
-- __`git merge <nom>`__: fusiona la branca especificada en la branca actual (`HEAD`).
+- __`git merge <nom_branca>`__: fusiona la branca especificada en la branca actual.
     Per defecte, intenta fer una fusió _fast-forward_ i, si no és possible, crea un _commit_ de fusió.
     Si hi ha conflictes, el repositori entra en l'estat `MERGING` i cal resoldre'ls.
 
@@ -54,7 +54,7 @@ La fusió incorpora els canvis d'una branca en la branca actual:
 ## Canvi de base
 El canvi de base permet integrar canvis de branques divergents mantenint una història lineal:
 
-- __`git rebase <nom>`__: canvia la base de la branca actual (`HEAD`) a la branca especificada.
+- __`git rebase <nom_branca>`__: canvia la base de la branca actual a la branca especificada.
     Si hi ha conflictes, el repositori entra en l'estat `REBASING` i cal resoldre'ls.
 
 - __`git rebase --continue`__: en l'estat `REBASING`, continua el procés de canvi de base
