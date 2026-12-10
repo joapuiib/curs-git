@@ -32,6 +32,8 @@ figure:has(> .dgp-conj) { width: 100%; } .dgp-conj { width: 100%; }
 @media screen { .dgp-conj > .dgp:not(.dgp-interactiu) { max-width: 780px; margin-inline: auto; } }
 .dgp-svg tspan.codi { font-family: var(--mono); font-size: .95em; }
 @media screen { .dgp[data-esc].dgp-interactiu:not(.dgp-diapo):not([data-passos="0"]) .dgp-figura { padding-bottom: 2.8em; } }
+@media print { .md-typeset .tabbed-set:has(.dgp-conj) { flex-wrap: nowrap; } }
+@media print { figure:has(.dgp-conj), .dgp-conj { break-inside: avoid; } .md-typeset .tabbed-set:has(.dgp-conj) > .tabbed-labels > label { break-after: avoid; } .md-typeset .tabbed-set:has(.dgp-conj) > .tabbed-content > .tabbed-block { break-before: avoid; break-inside: avoid; } }
 .dgp-a .band { fill: color-mix(in srgb, var(--c-main) 7%, var(--dg-bg)); stroke: color-mix(in srgb, var(--c-main) 40%, transparent); stroke-width: 1.5; }
 .dgp-a .band-v { fill: none; stroke: color-mix(in srgb, var(--dg-fg) 35%, transparent); stroke-width: 1.5; stroke-dasharray: 5 4; }
 .dgp-a .bt { font-size: 15px; font-weight: 700; text-anchor: start; }

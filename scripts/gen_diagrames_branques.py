@@ -569,6 +569,13 @@ def main():
            ".dg-svg tspan.codi { font-family: var(--mono); font-size: .95em; }",
            # espai per a la barra de passos: les escenes no han de deixar cap marge inferior per a ella
            "@media screen { .dg[data-esc].dg-interactiu:not(.dg-diapo):not([data-passos=\"0\"]) .dg-figura { padding-bottom: 2.8em; } }"]
+    # en imprimir es mostren totes les pestanyes: en columna amb `wrap`, el navegador calcula malament
+    # l'alçària dels diagrames i se superposen
+    css.append("@media print { .md-typeset .tabbed-set:has(.dg-conj) { flex-wrap: nowrap; } }")
+    # cap diagrama es parteix entre dues pàgines, ni se separa de la llegenda o del nom de la pestanya
+    css.append("@media print { figure:has(.dg-conj), .dg-conj { break-inside: avoid; } "
+               ".md-typeset .tabbed-set:has(.dg-conj) > .tabbed-labels > label { break-after: avoid; } "
+               ".md-typeset .tabbed-set:has(.dg-conj) > .tabbed-content > .tabbed-block { break-before: avoid; break-inside: avoid; } }")
     import gen_diagrames_remots as RM
     import gen_diagrames_forks as FK
     import gen_diagrames_intro as IN
