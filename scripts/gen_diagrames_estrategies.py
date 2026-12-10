@@ -83,8 +83,9 @@ def escena_merge_no_ff():
         s.add(edge_h((f[i], YF), (f[i - 1], YF), "b") + nd(f[i], YF, "b"))
     s.add(edge_h((M, YD), (d[3], YD), "m") + nd(M, YD, "m"), vis={1, 2})
     s.add(edge_merge((f[2], YF), (M, YD), "b"), vis={1, 2})
-    etiqueta_de(s, d[3], YD, "develop", "m", mou={1: (M - d[3], 0), 2: (M - d[3], 0)})
-    etiqueta_de(s, f[2], YF, "feature/A", "b", passos={0, 1})
+    fusio = (M, YD, False, 0)
+    rames(s, {"develop": ("m", {0: (d[3], YD, False, 0), 1: fusio, 2: fusio}),
+              "feature/A": ("b", {p: (f[2], YF, False, 0) for p in (0, 1)})}, ["develop"] * 3)
     AV.notes(s, ("Estat inicial", "develop i feature/A han avançat per separat"),
              ("git merge --no-ff feature/A", "Es crea un commit de fusió en develop"),
              ("git branch -D feature/A", "Els commits es conserven en develop"))
@@ -194,8 +195,8 @@ def proces(key, tecnica):
         # la història queda lineal: els commits nous van a continuació de develop i els originals queden de fantasma
         for svg in originals:
             s.add(svg, dim=range(2, 6))
-        s.add(edge_h((F2, ID), (D1, ID), "b") + nd(F2, ID, "b"), vis=range(2, 6), recolor={5: "m"})
-        s.add(edge_h((MF, ID), (F2, ID), "b") + nd(MF, ID, "b"), vis=range(2, 6), recolor={5: "m"})
+        s.add(edge_h((F2, ID), (D1, ID), "b") + nd(F2, ID, "b"), vis=range(2, 6), recolor={3: "m", 4: "m", 5: "m"})
+        s.add(edge_h((MF, ID), (F2, ID), "b") + nd(MF, ID, "b"), vis=range(2, 6), recolor={3: "m", 4: "m", 5: "m"})
     elif rebase:
         for svg in originals:
             s.add(svg, dim=range(2, 6))
@@ -398,7 +399,7 @@ def tecnica_rebase_ff():
     comuns(s, 2)
     originals(s, TF, dim={1, 2, 3})
     for i in (4, 5, 6):
-        s.add(edge_h((TX[i], TD), (TX[i - 1], TD), "b") + nd(TX[i], TD, "b"), vis={1, 2, 3}, recolor={3: "m"})
+        s.add(edge_h((TX[i], TD), (TX[i - 1], TD), "b") + nd(TX[i], TD, "b"), vis={1, 2, 3}, recolor={2: "m", 3: "m"})
     fi = (TX[6], TD)
     etiquetes(s, [(TX[3], TD), (TX[3], TD), fi, fi], [(TX[4], TF), fi, fi, fi],
               ["feature", "feature", "develop", "develop"], borrada={3})
@@ -516,7 +517,7 @@ def escena_llancament():
         lane = "n" if i < 2 else "m"
         s.add((edge_h((RX[i], Y), (RX[i - 1], Y), lane) if i else "") + nd(RX[i], Y, lane),
               recolor={3: "n", 4: "n"} if i >= 2 else None)
-    s.add(edge_h((RX[4], Y), (RX[3], Y), "r") + nd(RX[4], Y, "r"), vis=nou, recolor={3: "n", 4: "n"})
+    s.add(edge_h((RX[4], Y), (RX[3], Y), "r") + nd(RX[4], Y, "r"), vis=nou, recolor={2: "m", 3: "n", 4: "n"})
     s.add(AV.etiqueta(RX[1], Y + 34, "v1.1.0"))
     s.add(AV.etiqueta(RX[4], Y + 34, "v1.2.0"), vis={3, 4})
     d, f = (RX[3], Y, False), (RX[4], Y, False)
@@ -539,7 +540,7 @@ def escena_correccio(key="hot"):
     for i in range(4):
         lane = "n" if i < 2 else "m"
         s.add((edge_h((RX[i], Y), (RX[i - 1], Y), lane) if i else "") + nd(RX[i], Y, lane))
-    s.add(edge_down((RX[2], YH), RX[1], Y + B.HH + B.GAP, "p") + nd(RX[2], YH, "p"), vis={1, 2, 3, 4})
+    s.add(edge_down((RX[2], YH), RX[1], Y + B.HH + B.GAP, "p") + nd(RX[2], YH, "p"), vis={1, 2, 3, 4}, recolor={2: "n", 3: "n", 4: "n"})
     s.add(edge_h((RX[4], Y), (RX[3], Y), "m") + edge_merge((RX[2], YH), (RX[4], Y), "p") + nd(RX[4], Y, "m"), vis={3, 4})
     s.add(AV.etiqueta(RX[1] - 48, Y + 34, "v1.2.0"))
     s.add(AV.etiqueta(RX[2], YH - 34, "v1.2.1"), vis={2, 3, 4})
@@ -653,7 +654,7 @@ def escena_llancament_squash():
     r1, r2, sq = (X[4], YR), (X[5], YR), (X[6], Y)
     for tros in (edge_down(r1, X[3], Y + B.HH + B.GAP, "r") + nd(*r1, "r"), edge_h(r2, r1, "r") + nd(*r2, "r")):
         s.add(tros, vis={1, 2, 3, 4}, dim={4})
-    s.add(edge_h(sq, (X[3], Y), "r") + nd(*sq, "r"), vis={2, 3, 4}, recolor={3: "n", 4: "n"})
+    s.add(edge_h(sq, (X[3], Y), "r") + nd(*sq, "r"), vis={2, 3, 4}, recolor={2: "m", 3: "n", 4: "n"})
     x0, punta = r2[0] + 36, Y + B.HH + 5
     verd = 'style="stroke: var(--c-note)"'
     s.add(f'<rect class="agrupa" {verd} x="{r1[0] - 36}" y="{YR - 20}" width="{x0 - r1[0] + 36}" height="40" rx="20"/>', vis={2, 3})
@@ -681,7 +682,7 @@ def escena_llancament_rebase_ff():
     linia(s, X, Y, "nnmm", recolor={2, 3})
     vell, nou = (X[3], YR), (X[4], Y)
     s.add(edge_down(vell, X[2], Y + B.HH + B.GAP, "r") + nd(*vell, "r"), dim={1, 2, 3, 4})
-    s.add(edge_h(nou, (X[3], Y), "r") + nd(*nou, "r"), vis={1, 2, 3, 4}, recolor={3: "n", 4: "n"})
+    s.add(edge_h(nou, (X[3], Y), "r") + nd(*nou, "r"), vis={1, 2, 3, 4}, recolor={2: "m", 3: "n", 4: "n"})
     s.add(AV.etiqueta(X[1], Y + 34, "v1.1.0"))
     s.add(AV.etiqueta(nou[0], Y + 34, "v1.2.0"), vis={3, 4})
     d0, m0 = (X[3], Y, False, 0), (X[1], Y, False, 0)
@@ -803,7 +804,7 @@ def vista_squash(key="esq"):
     temporal(s, (170, 250), EB, 90, "b", dim=des_de(1))
     # abans d'integrar feature/B cal incorporar-li els canvis de develop
     for tros in (edge_h((420, EB), (250, EB), "b") + nd(420, EB, "b"), edge_down((420, EB), sa, EY + B.HH + B.GAP, "m")):
-        s.add(tros, vis=des_de(1), dim=des_de(2))
+        s.add(tros, vis=des_de(1), dim=des_de(1))
     nom_branca(s, 250, EA, "feature/A", "b", {0})
     nom_branca(s, 250, EB, "feature/B", "b", {0})
     temporal(s, (550,), EA, sb, "r", vis=des_de(2), dim=des_de(3))

@@ -99,6 +99,7 @@ figure:has(> .dgp-conj) { width: 100%; } .dgp-conj { width: 100%; }
 @media screen and (max-width: 44.9375em) { .dgp[data-esc="rmf"]:not(.dgp-diapo):not(:fullscreen) { max-width: 570px; } }
 @media screen { .dgp[data-esc="rml"]:not(.dgp-diapo):not(:fullscreen) { max-width: min(695px, 89.1%); margin-inline: auto; } .dgp[data-esc="rml"]:not(.dgp-diapo):not(:fullscreen) .dgp-figura .dgp-svg { width: 100%; margin-left: 0; } }
 @media screen and (max-width: 44.9375em) { .dgp[data-esc="rml"]:not(.dgp-diapo):not(:fullscreen) { max-width: 570px; } }
+@media screen and (max-width: 44.9375em) { .dgp[data-esc="dv"] .dgp-svg, .dgp[data-esc="asq"] .dgp-svg, .dgp[data-esc="ast"] .dgp-svg, .dgp[data-esc="asm"] .dgp-svg, .dgp[data-esc="asa"] .dgp-svg, .dgp[data-esc="asp"] .dgp-svg, .dgp[data-esc="asd"] .dgp-svg, .dgp[data-esc="eim"] .dgp-svg, .dgp[data-esc="eis"] .dgp-svg, .dgp[data-esc="eir"] .dgp-svg, .dgp[data-esc="ein"] .dgp-svg, .dgp[data-esc="egf"] .dgp-svg, .dgp[data-esc="esq"] .dgp-svg, .dgp[data-esc="erf"] .dgp-svg, .dgp[data-esc="ern"] .dgp-svg, .dgp[data-esc="cgf"] .dgp-svg, .dgp[data-esc="csq"] .dgp-svg, .dgp[data-esc="crf"] .dgp-svg, .dgp[data-esc="crn"] .dgp-svg { width: 100%; margin-left: 0; } }
 @media screen { #diagrama-rebase.dgp-interactiu:not(.dgp-diapo):not(:fullscreen) { max-width: 700px; } }
 .dgp[data-esc="ini"][data-pas="0"] .br0 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="ini"][data-pas="0"] .br0 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
@@ -2023,33 +2024,36 @@ figure:has(> .dgp-conj) { width: 100%; } .dgp-conj { width: 100%; }
 .dgp[data-esc="enf"][data-pas="0"] .enf9 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="enf"][data-pas="1"] .enf9 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); transform: translate(190.0px, 0.0px); }
 .dgp[data-esc="enf"][data-pas="2"] .enf9 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); transform: translate(190.0px, 0.0px); }
-.dgp[data-esc="enf"][data-pas="0"] .enf10 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="enf"][data-pas="1"] .enf10 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="0"] .enf10 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="1"] .enf10 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="enf"][data-pas="2"] .enf10 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="enf"][data-pas="0"] .enf11 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="enf"][data-pas="1"] .enf11 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="enf"][data-pas="2"] .enf11 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="enf"][data-pas="0"] .enf12 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="0"] .enf11 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="1"] .enf11 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); transform: translate(190.0px, 0.0px); }
+.dgp[data-esc="enf"][data-pas="2"] .enf11 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); transform: translate(190.0px, 0.0px); }
+.dgp[data-esc="enf"][data-pas="0"] .enf12 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="enf"][data-pas="1"] .enf12 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="enf"][data-pas="2"] .enf12 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="enf"][data-pas="0"] .enf13 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="enf"][data-pas="1"] .enf13 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="2"] .enf12 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="0"] .enf13 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="1"] .enf13 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="enf"][data-pas="2"] .enf13 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="enf"][data-pas="0"] .enf14 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="enf"][data-pas="1"] .enf14 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="enf"][data-pas="2"] .enf14 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="0"] .enf14 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="1"] .enf14 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="2"] .enf14 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="enf"][data-pas="0"] .enf15 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="enf"][data-pas="1"] .enf15 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="enf"][data-pas="2"] .enf15 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="2"] .enf15 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="enf"][data-pas="0"] .enf16 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="enf"][data-pas="1"] .enf16 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="1"] .enf16 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="enf"][data-pas="2"] .enf16 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="enf"][data-pas="0"] .enf17 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="enf"][data-pas="1"] .enf17 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="0"] .enf17 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="1"] .enf17 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="enf"][data-pas="2"] .enf17 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="enf"][data-pas="0"] .enf18 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="enf"][data-pas="1"] .enf18 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="enf"][data-pas="2"] .enf18 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="1"] .enf18 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="2"] .enf18 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="0"] .enf19 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="1"] .enf19 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="enf"][data-pas="2"] .enf19 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="eis"][data-pas="0"] .eis0 { opacity: 1; transition: opacity .35s ease .6s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="eis"][data-pas="1"] .eis0 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="eis"][data-pas="2"] .eis0 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
@@ -2773,9 +2777,11 @@ figure:has(> .dgp-conj) { width: 100%; } .dgp-conj { width: 100%; }
 .dgp[data-esc="eir"][data-pas="3"] .eir11 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="eir"][data-pas="3"] .eir11 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
 .dgp[data-esc="eir"][data-pas="3"] .eir11 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="eir"][data-pas="3"] .eir11 .nd { fill: var(--c-main); } .dgp[data-esc="eir"][data-pas="3"] .eir11 .edge { stroke: var(--c-main); } .dgp[data-esc="eir"][data-pas="3"] .eir11 .tg { fill: var(--c-main-t); }
 .dgp[data-esc="eir"][data-pas="4"] .eir11 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="eir"][data-pas="4"] .eir11 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
 .dgp[data-esc="eir"][data-pas="4"] .eir11 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="eir"][data-pas="4"] .eir11 .nd { fill: var(--c-main); } .dgp[data-esc="eir"][data-pas="4"] .eir11 .edge { stroke: var(--c-main); } .dgp[data-esc="eir"][data-pas="4"] .eir11 .tg { fill: var(--c-main-t); }
 .dgp[data-esc="eir"][data-pas="5"] .eir11 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="eir"][data-pas="5"] .eir11 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
 .dgp[data-esc="eir"][data-pas="5"] .eir11 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
@@ -2792,9 +2798,11 @@ figure:has(> .dgp-conj) { width: 100%; } .dgp-conj { width: 100%; }
 .dgp[data-esc="eir"][data-pas="3"] .eir12 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="eir"][data-pas="3"] .eir12 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
 .dgp[data-esc="eir"][data-pas="3"] .eir12 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="eir"][data-pas="3"] .eir12 .nd { fill: var(--c-main); } .dgp[data-esc="eir"][data-pas="3"] .eir12 .edge { stroke: var(--c-main); } .dgp[data-esc="eir"][data-pas="3"] .eir12 .tg { fill: var(--c-main-t); }
 .dgp[data-esc="eir"][data-pas="4"] .eir12 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="eir"][data-pas="4"] .eir12 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
 .dgp[data-esc="eir"][data-pas="4"] .eir12 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="eir"][data-pas="4"] .eir12 .nd { fill: var(--c-main); } .dgp[data-esc="eir"][data-pas="4"] .eir12 .edge { stroke: var(--c-main); } .dgp[data-esc="eir"][data-pas="4"] .eir12 .tg { fill: var(--c-main-t); }
 .dgp[data-esc="eir"][data-pas="5"] .eir12 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="eir"][data-pas="5"] .eir12 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
 .dgp[data-esc="eir"][data-pas="5"] .eir12 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
@@ -3685,6 +3693,7 @@ figure:has(> .dgp-conj) { width: 100%; } .dgp-conj { width: 100%; }
 .dgp[data-esc="ir"][data-pas="2"] .ir11 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="ir"][data-pas="2"] .ir11 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
 .dgp[data-esc="ir"][data-pas="2"] .ir11 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="ir"][data-pas="2"] .ir11 .nd { fill: var(--c-main); } .dgp[data-esc="ir"][data-pas="2"] .ir11 .edge { stroke: var(--c-main); } .dgp[data-esc="ir"][data-pas="2"] .ir11 .tg { fill: var(--c-main-t); }
 .dgp[data-esc="ir"][data-pas="3"] .ir11 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="ir"][data-pas="3"] .ir11 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
 .dgp[data-esc="ir"][data-pas="3"] .ir11 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
@@ -3698,6 +3707,7 @@ figure:has(> .dgp-conj) { width: 100%; } .dgp-conj { width: 100%; }
 .dgp[data-esc="ir"][data-pas="2"] .ir12 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="ir"][data-pas="2"] .ir12 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
 .dgp[data-esc="ir"][data-pas="2"] .ir12 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="ir"][data-pas="2"] .ir12 .nd { fill: var(--c-main); } .dgp[data-esc="ir"][data-pas="2"] .ir12 .edge { stroke: var(--c-main); } .dgp[data-esc="ir"][data-pas="2"] .ir12 .tg { fill: var(--c-main-t); }
 .dgp[data-esc="ir"][data-pas="3"] .ir12 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="ir"][data-pas="3"] .ir12 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
 .dgp[data-esc="ir"][data-pas="3"] .ir12 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
@@ -3711,6 +3721,7 @@ figure:has(> .dgp-conj) { width: 100%; } .dgp-conj { width: 100%; }
 .dgp[data-esc="ir"][data-pas="2"] .ir13 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="ir"][data-pas="2"] .ir13 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
 .dgp[data-esc="ir"][data-pas="2"] .ir13 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="ir"][data-pas="2"] .ir13 .nd { fill: var(--c-main); } .dgp[data-esc="ir"][data-pas="2"] .ir13 .edge { stroke: var(--c-main); } .dgp[data-esc="ir"][data-pas="2"] .ir13 .tg { fill: var(--c-main-t); }
 .dgp[data-esc="ir"][data-pas="3"] .ir13 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="ir"][data-pas="3"] .ir13 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
 .dgp[data-esc="ir"][data-pas="3"] .ir13 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
@@ -4322,6 +4333,7 @@ figure:has(> .dgp-conj) { width: 100%; } .dgp-conj { width: 100%; }
 .dgp[data-esc="rel"][data-pas="2"] .rel4 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rel"][data-pas="2"] .rel4 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
 .dgp[data-esc="rel"][data-pas="2"] .rel4 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="rel"][data-pas="2"] .rel4 .nd { fill: var(--c-main); } .dgp[data-esc="rel"][data-pas="2"] .rel4 .edge { stroke: var(--c-main); } .dgp[data-esc="rel"][data-pas="2"] .rel4 .tg { fill: var(--c-main-t); }
 .dgp[data-esc="rel"][data-pas="3"] .rel4 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rel"][data-pas="3"] .rel4 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
 .dgp[data-esc="rel"][data-pas="3"] .rel4 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
@@ -4484,12 +4496,15 @@ figure:has(> .dgp-conj) { width: 100%; } .dgp-conj { width: 100%; }
 .dgp[data-esc="hot"][data-pas="2"] .hot4 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="hot"][data-pas="2"] .hot4 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
 .dgp[data-esc="hot"][data-pas="2"] .hot4 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="hot"][data-pas="2"] .hot4 .nd { fill: var(--c-n); } .dgp[data-esc="hot"][data-pas="2"] .hot4 .edge { stroke: var(--c-n); }
 .dgp[data-esc="hot"][data-pas="3"] .hot4 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="hot"][data-pas="3"] .hot4 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
 .dgp[data-esc="hot"][data-pas="3"] .hot4 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="hot"][data-pas="3"] .hot4 .nd { fill: var(--c-n); } .dgp[data-esc="hot"][data-pas="3"] .hot4 .edge { stroke: var(--c-n); }
 .dgp[data-esc="hot"][data-pas="4"] .hot4 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="hot"][data-pas="4"] .hot4 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
 .dgp[data-esc="hot"][data-pas="4"] .hot4 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="hot"][data-pas="4"] .hot4 .nd { fill: var(--c-n); } .dgp[data-esc="hot"][data-pas="4"] .hot4 .edge { stroke: var(--c-n); }
 .dgp[data-esc="hot"][data-pas="0"] .hot5 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="hot"][data-pas="0"] .hot5 .edge { stroke-dashoffset: 100; transition: stroke-dashoffset 0s .2s, stroke .5s; }
 .dgp[data-esc="hot"][data-pas="0"] .hot5 .nd { transform: scale(.3); transition: transform 0s .2s, fill .5s; }
@@ -5135,6 +5150,7 @@ figure:has(> .dgp-conj) { width: 100%; } .dgp-conj { width: 100%; }
 .dgp[data-esc="rsq"][data-pas="2"] .rsq6 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rsq"][data-pas="2"] .rsq6 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
 .dgp[data-esc="rsq"][data-pas="2"] .rsq6 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="rsq"][data-pas="2"] .rsq6 .nd { fill: var(--c-main); } .dgp[data-esc="rsq"][data-pas="2"] .rsq6 .edge { stroke: var(--c-main); } .dgp[data-esc="rsq"][data-pas="2"] .rsq6 .tg { fill: var(--c-main-t); }
 .dgp[data-esc="rsq"][data-pas="3"] .rsq6 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rsq"][data-pas="3"] .rsq6 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
 .dgp[data-esc="rsq"][data-pas="3"] .rsq6 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
@@ -5312,12 +5328,15 @@ figure:has(> .dgp-conj) { width: 100%; } .dgp-conj { width: 100%; }
 .dgp[data-esc="hsq"][data-pas="2"] .hsq4 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="hsq"][data-pas="2"] .hsq4 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
 .dgp[data-esc="hsq"][data-pas="2"] .hsq4 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="hsq"][data-pas="2"] .hsq4 .nd { fill: var(--c-n); } .dgp[data-esc="hsq"][data-pas="2"] .hsq4 .edge { stroke: var(--c-n); }
 .dgp[data-esc="hsq"][data-pas="3"] .hsq4 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="hsq"][data-pas="3"] .hsq4 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
 .dgp[data-esc="hsq"][data-pas="3"] .hsq4 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="hsq"][data-pas="3"] .hsq4 .nd { fill: var(--c-n); } .dgp[data-esc="hsq"][data-pas="3"] .hsq4 .edge { stroke: var(--c-n); }
 .dgp[data-esc="hsq"][data-pas="4"] .hsq4 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="hsq"][data-pas="4"] .hsq4 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
 .dgp[data-esc="hsq"][data-pas="4"] .hsq4 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="hsq"][data-pas="4"] .hsq4 .nd { fill: var(--c-n); } .dgp[data-esc="hsq"][data-pas="4"] .hsq4 .edge { stroke: var(--c-n); }
 .dgp[data-esc="hsq"][data-pas="0"] .hsq5 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="hsq"][data-pas="0"] .hsq5 .edge { stroke-dashoffset: 100; transition: stroke-dashoffset 0s .2s, stroke .5s; }
 .dgp[data-esc="hsq"][data-pas="0"] .hsq5 .nd { transform: scale(.3); transition: transform 0s .2s, fill .5s; }
@@ -5492,12 +5511,15 @@ figure:has(> .dgp-conj) { width: 100%; } .dgp-conj { width: 100%; }
 .dgp[data-esc="hrf"][data-pas="2"] .hrf4 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="hrf"][data-pas="2"] .hrf4 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
 .dgp[data-esc="hrf"][data-pas="2"] .hrf4 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="hrf"][data-pas="2"] .hrf4 .nd { fill: var(--c-n); } .dgp[data-esc="hrf"][data-pas="2"] .hrf4 .edge { stroke: var(--c-n); }
 .dgp[data-esc="hrf"][data-pas="3"] .hrf4 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="hrf"][data-pas="3"] .hrf4 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
 .dgp[data-esc="hrf"][data-pas="3"] .hrf4 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="hrf"][data-pas="3"] .hrf4 .nd { fill: var(--c-n); } .dgp[data-esc="hrf"][data-pas="3"] .hrf4 .edge { stroke: var(--c-n); }
 .dgp[data-esc="hrf"][data-pas="4"] .hrf4 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="hrf"][data-pas="4"] .hrf4 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
 .dgp[data-esc="hrf"][data-pas="4"] .hrf4 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="hrf"][data-pas="4"] .hrf4 .nd { fill: var(--c-n); } .dgp[data-esc="hrf"][data-pas="4"] .hrf4 .edge { stroke: var(--c-n); }
 .dgp[data-esc="hrf"][data-pas="0"] .hrf5 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="hrf"][data-pas="0"] .hrf5 .edge { stroke-dashoffset: 100; transition: stroke-dashoffset 0s .2s, stroke .5s; }
 .dgp[data-esc="hrf"][data-pas="0"] .hrf5 .nd { transform: scale(.3); transition: transform 0s .2s, fill .5s; }
@@ -5672,12 +5694,15 @@ figure:has(> .dgp-conj) { width: 100%; } .dgp-conj { width: 100%; }
 .dgp[data-esc="hrn"][data-pas="2"] .hrn4 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="hrn"][data-pas="2"] .hrn4 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
 .dgp[data-esc="hrn"][data-pas="2"] .hrn4 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="hrn"][data-pas="2"] .hrn4 .nd { fill: var(--c-n); } .dgp[data-esc="hrn"][data-pas="2"] .hrn4 .edge { stroke: var(--c-n); }
 .dgp[data-esc="hrn"][data-pas="3"] .hrn4 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="hrn"][data-pas="3"] .hrn4 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
 .dgp[data-esc="hrn"][data-pas="3"] .hrn4 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="hrn"][data-pas="3"] .hrn4 .nd { fill: var(--c-n); } .dgp[data-esc="hrn"][data-pas="3"] .hrn4 .edge { stroke: var(--c-n); }
 .dgp[data-esc="hrn"][data-pas="4"] .hrn4 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="hrn"][data-pas="4"] .hrn4 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
 .dgp[data-esc="hrn"][data-pas="4"] .hrn4 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="hrn"][data-pas="4"] .hrn4 .nd { fill: var(--c-n); } .dgp[data-esc="hrn"][data-pas="4"] .hrn4 .edge { stroke: var(--c-n); }
 .dgp[data-esc="hrn"][data-pas="0"] .hrn5 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="hrn"][data-pas="0"] .hrn5 .edge { stroke-dashoffset: 100; transition: stroke-dashoffset 0s .2s, stroke .5s; }
 .dgp[data-esc="hrn"][data-pas="0"] .hrn5 .nd { transform: scale(.3); transition: transform 0s .2s, fill .5s; }
@@ -5875,6 +5900,7 @@ figure:has(> .dgp-conj) { width: 100%; } .dgp-conj { width: 100%; }
 .dgp[data-esc="rff"][data-pas="2"] .rff5 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rff"][data-pas="2"] .rff5 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
 .dgp[data-esc="rff"][data-pas="2"] .rff5 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="rff"][data-pas="2"] .rff5 .nd { fill: var(--c-main); } .dgp[data-esc="rff"][data-pas="2"] .rff5 .edge { stroke: var(--c-main); } .dgp[data-esc="rff"][data-pas="2"] .rff5 .tg { fill: var(--c-main-t); }
 .dgp[data-esc="rff"][data-pas="3"] .rff5 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="rff"][data-pas="3"] .rff5 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .5s ease .25s, stroke .5s; }
 .dgp[data-esc="rff"][data-pas="3"] .rff5 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
@@ -6400,11 +6426,12 @@ figure:has(> .dgp-conj) { width: 100%; } .dgp-conj { width: 100%; }
 .dgp[data-esc="esq"][data-pas="5"] .esq12 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
 .dgp[data-esc="esq"][data-pas="5"] .esq12 .edge { stroke-dasharray: 10.784 22.549; stroke-dashoffset: -18.137; }
 .dgp[data-esc="esq"][data-pas="0"] .esq13 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="esq"][data-pas="0"] .esq13 .edge { stroke-dashoffset: 100; transition: stroke-dashoffset 0s .2s, stroke .5s; }
+.dgp[data-esc="esq"][data-pas="0"] .esq13 .edge { stroke-dasharray: 2.955 8.156; stroke-dashoffset: 100; transition: stroke-dashoffset 0s .2s, stroke .5s; }
 .dgp[data-esc="esq"][data-pas="0"] .esq13 .nd { transform: scale(.3); transition: transform 0s .2s, fill .5s; }
-.dgp[data-esc="esq"][data-pas="1"] .esq13 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="esq"][data-pas="1"] .esq13 .edge { stroke-dasharray: 2.955 0; stroke-dashoffset: 0; transition: stroke-dashoffset .35s ease .3s, stroke .5s, stroke-dasharray .35s ease .3s; }
+.dgp[data-esc="esq"][data-pas="1"] .esq13 { opacity: 0.38; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="esq"][data-pas="1"] .esq13 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .35s ease .3s, stroke .5s, stroke-dasharray .35s ease .3s; }
 .dgp[data-esc="esq"][data-pas="1"] .esq13 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="esq"][data-pas="1"] .esq13 .edge { stroke-dasharray: 2.955 8.156; stroke-dashoffset: -6.560; }
 .dgp[data-esc="esq"][data-pas="2"] .esq13 { opacity: 0.38; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="esq"][data-pas="2"] .esq13 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .35s ease .3s, stroke .5s, stroke-dasharray .35s ease .3s; }
 .dgp[data-esc="esq"][data-pas="2"] .esq13 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
@@ -6422,9 +6449,10 @@ figure:has(> .dgp-conj) { width: 100%; } .dgp-conj { width: 100%; }
 .dgp[data-esc="esq"][data-pas="5"] .esq13 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
 .dgp[data-esc="esq"][data-pas="5"] .esq13 .edge { stroke-dasharray: 2.955 8.156; stroke-dashoffset: -6.560; }
 .dgp[data-esc="esq"][data-pas="0"] .esq14 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="esq"][data-pas="0"] .esq14 .edge { stroke-dashoffset: 100; transition: stroke-dashoffset 0s .2s, stroke .5s; }
-.dgp[data-esc="esq"][data-pas="1"] .esq14 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="esq"][data-pas="1"] .esq14 .edge { stroke-dasharray: 2.141 0; stroke-dashoffset: 0; transition: stroke-dashoffset .35s ease .3s, stroke .5s, stroke-dasharray .35s ease .3s; }
+.dgp[data-esc="esq"][data-pas="0"] .esq14 .edge { stroke-dasharray: 2.141 6.192; stroke-dashoffset: 100; transition: stroke-dashoffset 0s .2s, stroke .5s; }
+.dgp[data-esc="esq"][data-pas="1"] .esq14 { opacity: 0.38; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="esq"][data-pas="1"] .esq14 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .35s ease .3s, stroke .5s, stroke-dasharray .35s ease .3s; }
+.dgp[data-esc="esq"][data-pas="1"] .esq14 .edge { stroke-dasharray: 2.141 6.192; stroke-dashoffset: -4.980; }
 .dgp[data-esc="esq"][data-pas="2"] .esq14 { opacity: 0.38; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="esq"][data-pas="2"] .esq14 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .35s ease .3s, stroke .5s, stroke-dasharray .35s ease .3s; }
 .dgp[data-esc="esq"][data-pas="2"] .esq14 .edge { stroke-dasharray: 2.141 6.192; stroke-dashoffset: -4.980; }
@@ -7991,11 +8019,12 @@ figure:has(> .dgp-conj) { width: 100%; } .dgp-conj { width: 100%; }
 .dgp[data-esc="csq"][data-pas="5"] .csq12 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
 .dgp[data-esc="csq"][data-pas="5"] .csq12 .edge { stroke-dasharray: 10.784 22.549; stroke-dashoffset: -18.137; }
 .dgp[data-esc="csq"][data-pas="0"] .csq13 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="csq"][data-pas="0"] .csq13 .edge { stroke-dashoffset: 100; transition: stroke-dashoffset 0s .2s, stroke .5s; }
+.dgp[data-esc="csq"][data-pas="0"] .csq13 .edge { stroke-dasharray: 2.955 8.156; stroke-dashoffset: 100; transition: stroke-dashoffset 0s .2s, stroke .5s; }
 .dgp[data-esc="csq"][data-pas="0"] .csq13 .nd { transform: scale(.3); transition: transform 0s .2s, fill .5s; }
-.dgp[data-esc="csq"][data-pas="1"] .csq13 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="csq"][data-pas="1"] .csq13 .edge { stroke-dasharray: 2.955 0; stroke-dashoffset: 0; transition: stroke-dashoffset .35s ease .3s, stroke .5s, stroke-dasharray .35s ease .3s; }
+.dgp[data-esc="csq"][data-pas="1"] .csq13 { opacity: 0.38; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="csq"][data-pas="1"] .csq13 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .35s ease .3s, stroke .5s, stroke-dasharray .35s ease .3s; }
 .dgp[data-esc="csq"][data-pas="1"] .csq13 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
+.dgp[data-esc="csq"][data-pas="1"] .csq13 .edge { stroke-dasharray: 2.955 8.156; stroke-dashoffset: -6.560; }
 .dgp[data-esc="csq"][data-pas="2"] .csq13 { opacity: 0.38; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="csq"][data-pas="2"] .csq13 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .35s ease .3s, stroke .5s, stroke-dasharray .35s ease .3s; }
 .dgp[data-esc="csq"][data-pas="2"] .csq13 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
@@ -8013,9 +8042,10 @@ figure:has(> .dgp-conj) { width: 100%; } .dgp-conj { width: 100%; }
 .dgp[data-esc="csq"][data-pas="5"] .csq13 .nd { transform: scale(1); transition: transform .45s cubic-bezier(.3, 1.5, .6, 1) .3s, fill .5s; }
 .dgp[data-esc="csq"][data-pas="5"] .csq13 .edge { stroke-dasharray: 2.955 8.156; stroke-dashoffset: -6.560; }
 .dgp[data-esc="csq"][data-pas="0"] .csq14 { opacity: 0; transition: opacity .15s ease, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="csq"][data-pas="0"] .csq14 .edge { stroke-dashoffset: 100; transition: stroke-dashoffset 0s .2s, stroke .5s; }
-.dgp[data-esc="csq"][data-pas="1"] .csq14 { opacity: 1; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
-.dgp[data-esc="csq"][data-pas="1"] .csq14 .edge { stroke-dasharray: 2.141 0; stroke-dashoffset: 0; transition: stroke-dashoffset .35s ease .3s, stroke .5s, stroke-dasharray .35s ease .3s; }
+.dgp[data-esc="csq"][data-pas="0"] .csq14 .edge { stroke-dasharray: 2.141 6.192; stroke-dashoffset: 100; transition: stroke-dashoffset 0s .2s, stroke .5s; }
+.dgp[data-esc="csq"][data-pas="1"] .csq14 { opacity: 0.38; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
+.dgp[data-esc="csq"][data-pas="1"] .csq14 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .35s ease .3s, stroke .5s, stroke-dasharray .35s ease .3s; }
+.dgp[data-esc="csq"][data-pas="1"] .csq14 .edge { stroke-dasharray: 2.141 6.192; stroke-dashoffset: -4.980; }
 .dgp[data-esc="csq"][data-pas="2"] .csq14 { opacity: 0.38; transition: opacity .35s ease .3s, transform .6s cubic-bezier(.4, 0, .2, 1); }
 .dgp[data-esc="csq"][data-pas="2"] .csq14 .edge { stroke-dashoffset: 0; transition: stroke-dashoffset .35s ease .3s, stroke .5s, stroke-dasharray .35s ease .3s; }
 .dgp[data-esc="csq"][data-pas="2"] .csq14 .edge { stroke-dasharray: 2.141 6.192; stroke-dashoffset: -4.980; }

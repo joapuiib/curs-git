@@ -119,6 +119,7 @@
                 const titol = cos.querySelector(":scope > strong");
                 const [capcalera, text] = bloc.querySelectorAll("p");
                 if (titol) {
+                    capcalera.replaceChildren(capcalera.firstElementChild);   // només el número
                     capcalera.insertAdjacentHTML("beforeend", titol.innerHTML.replace(/\.$/, ""));
                     titol.remove();
                 }

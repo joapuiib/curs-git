@@ -210,7 +210,7 @@ def escena_pull_divergent():
     # notes a la dreta i a sota de les etiquetes (no hi ha lloc a dalt, on es mou HEAD)
     nx = 530
     s.note(0, "Les branques han divergit", "No es pot fer una fusió directa", nx, 185)
-    s.note(1, "git pull --no-ff", "S'incorpora amb un commit de fusió", nx + 10, 185)
+    s.note(1, "git pull --no-ff", "S'incorpora amb un\ncommit de fusió", nx + 10, 185)
     s.note(2, "git pull --rebase", "S'incorpora amb un canvi de base", nx, 100)   # a la dreta, per damunt de HEAD i main, que han baixat
     return s
 

@@ -153,6 +153,7 @@ class Scene:
         self.estats = list(range(len(steps)))
         self.cmds = None          # ordres que es mostren en lloc del títol a les transparències
         self.els = []
+        self.textos = {}          # text de les notes de cada pas: omple el panell si no hi ha llista
         self.top = 0              # píxels afegits per damunt del dibuix (p. ex. per a una fletxa corba)
 
     def vista(self, key, estats, h=None, diapo_w=None, lateral=None):
@@ -160,6 +161,7 @@ class Scene:
         v = Scene(key, [self.steps[m] for m in estats], self.w, h or self.h, self.label,
                   diapo_w or self.diapo_w, self.lateral if lateral is None else lateral)
         v.els, v.estats = self.els, list(estats)
+        v.textos = {n: self.textos[m] for n, m in enumerate(estats) if m in self.textos}
         v.crop = self.crop
         if self.cmds:
             v.cmds = [self.cmds[m] for m in estats]
@@ -185,6 +187,8 @@ class Scene:
             e = escape(text, quote=False)
             return f'<tspan class="codi">{e}</tspan>' if text.startswith("git ") else R.amb_codi(e)
 
+        t, d = self.textos.get(step, ("", ""))
+        self.textos[step] = (f"{t} {l1}".strip(), f"{d} {l2}".strip())
         # `\n` separa línies, tant en el títol com en l'explicació
         t1, t2 = (l1.split("\n") if l1 else []), (l2.split("\n") if l2 else [])      # sense títol, només l'explicació
         self.add("".join(f'<text class="n1 n1-2" x="{x}" y="{y + 19 * k}">{linia(t)}</text>' for k, t in enumerate(t1))
@@ -283,10 +287,18 @@ class Scene:
                 c = "".join(f"<code>{escape(x)}</code>" for x in self.cmds[n])
                 return f'<span class="dg-cmds">{c}</span>'
             return escape(t)
+        def contingut(n, t, d):
+            if not buit:
+                return titol(n, t), R.md(d)
+            # el JavaScript ho substitueix per la llista de passos dels apunts, quan n'hi ha
+            if t or n not in self.textos:
+                return "", ""
+            t, d = (escape(x.replace("\n", " "), quote=False) for x in self.textos[n])
+            return (f"<code>{t}</code>" if t.startswith("git ") else t), d
         blocs = "".join(
             f'<div class="dg-text" data-per="{n}" style="--c: var(--dg-f1)"><p class="dg-titol">'
-            f'<span class="dg-num">{n+1}</span>{"" if buit else titol(n, t)}</p><p>{"" if buit else R.md(d)}</p></div>'
-            for n, (t, d) in enumerate(self.steps))
+            f'<span class="dg-num">{n+1}</span>{c[0]}</p><p>{c[1]}</p></div>'
+            for n, (t, d) in enumerate(self.steps) for c in [contingut(n, t, d)])
         return f'<div class="dg-panell" aria-live="polite">{blocs}</div>'
 
     def figura(self, pas):
@@ -294,7 +306,7 @@ class Scene:
         svg = self.svg()
         ident = f"escena-{self.key}-{pas}"
         inter = (f'<div class="dg dg-a dg-interactiu" id="{ident}" data-esc="{self.key}" data-pas="{pas}" data-passos="{self.n}">'
-                 f'<div class="dg-figura">{svg}{R.FS_BTN}{self.nav()}</div>{self.panel(buit=True)}</div>')
+                 f'<div class="dg-figura">{svg}{R.FS_BTN}{self.nav()}</div>{self.panel(buit=True) if self.n else ""}</div>')
         est = (f'<div class="dg-print"><div class="dg dg-a dg-estatic" data-esc="{self.key}" data-pas="{pas}">'
                f'<div class="dg-figura">{svg}</div></div></div>')
         return R.pref(f'<div class="dg-conj">{inter}{est}</div>\n')
@@ -469,7 +481,7 @@ def escena_dv():
     c1, c2 = M1X - 6 - w1 / 2, M1X + 6 + w2 / 2
     top = Y - HH - 2
     s.add(edge_h((M1X, Y), (C0X, Y), "m") + node(M1X, Y, "m", "Menjar", "5e3a1c9", "below"))
-    s.add(node(C0X, Y, "m", "Commit inicial", "8d2f6a4", "left"))
+    s.add(node(C0X, Y, "m", "Commit inicial", "8d2f6a4", "left").replace(f'x="{C0X-17}"', f'x="{C0X-26}"'))
     s.add(edge_down((M1X, Y2), C0X, Y + HH + GAP, "b") + node(M1X, Y2, "b", "Beguda", "b7d4a90", "below"))
     # commit de fusió
     s.add(edge_h((MGX, Y), (M1X, Y), "m") + edge_merge((M1X, Y2), (MGX, Y), "b")
@@ -510,6 +522,11 @@ for _s in SCENES:
     _s.top = 16 if _s.key == "sw" else 0      # lloc per a la fletxa corba de la HEAD
     _s.crop = CROPS[_s.key]
     _s.finestra = FINESTRES.get(_s.key)
+
+
+# en mòbil les escenes s'amplien un 14 % per aprofitar els marges; aquestes no en tenen
+SENSE_ZOOM = ("dv", "asq", "ast", "asm", "asa", "asp", "asd", "eim", "eis", "eir", "ein",
+              "egf", "esq", "erf", "ern", "cgf", "csq", "crf", "crn")
 
 
 def main():
@@ -566,6 +583,8 @@ def main():
                    f"{sel} .dg-figura .dg-svg {{ width: 100%; margin-left: 0; }} }}")
         # en mòbil, tota l'amplada disponible, però sense passar d'escala 1
         css.append(f"@media screen and (max-width: 44.9375em) {{ {sel} {{ max-width: {ample}px; }} }}")
+    sel = ", ".join(f'.dg[data-esc="{k}"] .dg-svg' for k in SENSE_ZOOM)
+    css.append(f"@media screen and (max-width: 44.9375em) {{ {sel} {{ width: 100%; margin-left: 0; }} }}")
     # el diagrama del rebase (574 d'ample) tampoc no s'amplia: mateixa escala que els de 640
     css.append("@media screen { #diagrama-rebase.dg-interactiu:not(.dg-diapo):not(:fullscreen) { max-width: 700px; } }")
     for sc in SCENES + RM.SCENES + FK.SCENES + IN.SCENES + AV.SCENES + ES.SCENES:
