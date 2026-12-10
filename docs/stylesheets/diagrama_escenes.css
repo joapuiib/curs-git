@@ -81,6 +81,7 @@ figure:has(> .dgp-conj) { width: 100%; } .dgp-conj { width: 100%; }
 .dgp-a .res-s { font-size: 11px; font-family: var(--mono); text-anchor: middle; fill: var(--dg-muted); }
 .dgp-a .res-t { font-size: 14px; font-family: var(--mono); font-weight: 700; text-anchor: middle; }
 .dgp-a .n-r { fill: var(--c-note); } .dgp-a .e-r { stroke: var(--c-note); } .dgp-a .t-r { fill: var(--c-note); }
+.dgp-diapo[data-esc="emd"] .dgp-figura, .dgp-diapo[data-esc="eft"] .dgp-figura, .dgp-diapo[data-esc="enf"] .dgp-figura, .dgp-diapo[data-esc="ir"] .dgp-figura, .dgp-diapo[data-esc="in"] .dgp-figura, .dgp-diapo[data-esc="is"] .dgp-figura, .dgp-diapo[data-esc="im"] .dgp-figura, .dgp-diapo[data-esc="rel"] .dgp-figura, .dgp-diapo[data-esc="hot"] .dgp-figura { padding-bottom: 2em; }
 @media screen { .dgp[data-esc="ini"]:not(.dgp-diapo):not(:fullscreen) { max-width: min(366px, 46.9%); margin-inline: auto; } .dgp[data-esc="ini"]:not(.dgp-diapo):not(:fullscreen) .dgp-figura .dgp-svg { width: 100%; margin-left: 0; } }
 @media screen and (max-width: 44.9375em) { .dgp[data-esc="ini"]:not(.dgp-diapo):not(:fullscreen) { max-width: 300px; } }
 @media screen { .dgp[data-esc="cr"]:not(.dgp-diapo):not(:fullscreen) { max-width: min(490px, 62.8%); margin-inline: auto; } .dgp[data-esc="cr"]:not(.dgp-diapo):not(:fullscreen) .dgp-figura .dgp-svg { width: 100%; margin-left: 0; } }

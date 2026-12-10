@@ -893,9 +893,19 @@ SCENES = [escena_main_develop(), escena_feature(), escena_merge_no_ff()] + SENSE
 PAS_PER_DEFECTE = {"hrf": 3, "hrn": 3, "rsq": 3, "hsq": 3, "rff": 3, "rnf": 3, "rgf": 3, "hgf": 3, "rel": 3, "hot": 3, "enf": 1, "ir": 2, "in": 2, "im": 2, "is": 1}      # abans d'eliminar la branca
 
 
+# diagrames que també es mostren a les transparències
+DIAPOS = ("emd", "eft", "enf", "ir", "in", "is", "im", "rel", "hot")
+
+# a les transparències, la barra de passos va davall del dibuix perquè no el tape
+EXTRA_CSS.append(", ".join(f'.dg-diapo[data-esc="{k}"] .dg-figura' for k in DIAPOS) + " { padding-bottom: 2em; }")
+
+
 def write():
     IMG.mkdir(parents=True, exist_ok=True)
     for s in SCENES:
         # els processos comencen en l'estat inicial; la resta, en l'últim, excepte on interessa mostrar la fusió
         pas = 0 if s in PROCES else PAS_PER_DEFECTE.get(s.key, s.n)
         (IMG / f"escena_{s.key}_{pas}.html").write_text(s.figura(pas).replace("*", "&#42;"), encoding="utf-8")
+        if s.key in DIAPOS:
+            s.diapo_w = 76
+            (IMG / f"escena_{s.key}_diapo.html").write_text(s.diapo().replace("*", "&#42;"), encoding="utf-8")

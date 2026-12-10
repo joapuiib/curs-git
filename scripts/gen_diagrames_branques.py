@@ -316,7 +316,7 @@ class Scene:
         return R.pref(
             f'<div class="dg dg-a dg-interactiu dg-diapo{" dg-lat" if self.lateral else ""}" data-esc="{self.key}" data-pas="0" data-passos="{self.n}" '
             f'style="--dg-w: {self.diapo_w}%"><div class="dg-figura">{self.svg(True)}{self.nav()}</div>'
-            f'{self.panel(True)}{frags}</div>\n')
+            f'{self.panel(True) if any(t or d for t, d in self.steps) else ""}{frags}</div>\n')
 
 
 # ============================================================================ escena: branques
