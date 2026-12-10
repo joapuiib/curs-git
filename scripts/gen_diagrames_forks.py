@@ -118,18 +118,20 @@ def escena_estructura():
               + RM.capcalera(RM.BX + 16, top + 29, titol, sub, "bt"))
     s.add(RM.entorn_local(212))
     s.add(RM.arrow(200, 97, 59, "Pull Request") + RM.arrow(380, 59, 97, "Sync fork"))
-    s.add(RM.arrow(150, 209, 151, "git push") + RM.arrow(290, 151, 209, "git pull"))
+    s.add(RM.arrow(150, 209, 151, "git push") + RM.arrow(290, 151, 209, "git pull origin"))
     s.add(RM.arrow(598, 59, 209, "")
-          + '<text class="al" x="584" y="185" style="text-anchor:end">git pull upstream main</text>')
+          + '<text class="al" x="584" y="185" style="text-anchor:end">git pull upstream</text>')
     return s
 
 
 ESTRUCTURA = escena_estructura()
 _PASSOS = [franges_sync(), franges_term()]
 SCENES = _PASSOS + [ESTRUCTURA]
+PAS_PER_DEFECTE = {"ka": 1}  # pas visible en obrir la pàgina (comptant des de 0)
 
 
 def write():
     (IMG / "escena_kx.html").write_text(RM.estatic(ESTRUCTURA)[0], encoding="utf-8")
     for sc in _PASSOS:
-        (IMG / f"escena_{sc.key}_{sc.n}.html").write_text(sc.figura(sc.n), encoding="utf-8")
+        pas = PAS_PER_DEFECTE.get(sc.key, sc.n)
+        (IMG / f"escena_{sc.key}_{pas}.html").write_text(sc.figura(pas), encoding="utf-8")
