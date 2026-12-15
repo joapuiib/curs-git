@@ -25,7 +25,7 @@ Els apunts d'aquest curs estan dividits en els següents blocs:
 ////
 
 //// html | div.label-card.stacked.titled
-:lucide-folder-git-2: [[remots-index]]
+:lucide-cloud-sync: [[remots-index]]
 
 - Creació d'un repositori remot a GitHub.
 - Configurar un repositori remot.

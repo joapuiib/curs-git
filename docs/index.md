@@ -87,7 +87,7 @@ Professorat de la família professional d'Informàtica i Comunicacions.
 ////
 
 //// html | div.label-card.stacked.titled
-:lucide-folder-git-2: [[remots-index]]
+:lucide-cloud-sync: [[remots-index]]
 
 - Creació d'un repositori remot a GitHub.
 - Configurar un repositori remot.
