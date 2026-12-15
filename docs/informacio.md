@@ -18,35 +18,36 @@ al [__repositori de :simple-github: GitHub__][curs-git]!
 [Discussions]: https://github.com/joapuiib/curs-git/discussions
 [pr]: https://github.com/joapuiib/curs-git/pulls
 
-/// html | div.grid.cards.grid-2
-- :simple-creativecommons:{ .lg .middle } __Llicència__
+/// html | div.grid.grid-2
+//// html | div.label-card.stacked.titled
+:simple-creativecommons: Llicència
 
-    ---
+Material llicenciat baix [__Creative Commons :simple-creativecommons: Reconeixement-NoComercial-CompartirIgual 4.0 Internacional__][license].
+////
 
-    Material llicenciat baix [__Creative Commons :simple-creativecommons: Reconeixement-NoComercial-CompartirIgual 4.0 Internacional__][license].
+//// html | div.label-card.stacked.titled
+:lucide-file-x: Correccions
 
-- :lucide-file-x:{ .lg .middle } __Correccions__
+Comunica errades mitjançant [__:octicons-issue-opened-16: Incidències__][Issues] indicant:
 
-    ---
+1. L'adreça de la pàgina on s'ha trobat l'errada.
+2. La correcció que cal fer.
+////
 
-    Comunica errades mitjançant [__:octicons-issue-opened-16: Incidències__][Issues] indicant:
+//// html | div.label-card.stacked.titled
+:lucide-lightbulb: Suggeriments
 
-    1. L'adreça de la pàgina on s'ha trobat l'errada.
-    2. La correcció que cal fer.
+Proposa millores mitjançant [__:octicons-comment-discussion-16: Debats__][Discussions] al repositori.
+////
 
-- :lucide-lightbulb:{ .lg .middle } __Suggeriments__
+//// html | div.label-card.stacked.titled
+:lucide-git-pull-request: Contribucions
 
-    ---
+Obri una [__:lucide-git-pull-request: Pull Request__][pr] amb els canvis proposats.
 
-    Proposa millores mitjançant [__:octicons-comment-discussion-16: Debats__][Discussions] al repositori.
+Es recomana obrir abans una [__:octicons-issue-opened-16: Incidència__][Issues] o [__:octicons-comment-discussion-16: Debat__][Discussions] per a debatre el canvi.
+////
 
-- :lucide-git-pull-request:{ .lg .middle } __Contribucions__
-
-    ---
-
-    Obri una [__:lucide-git-pull-request: Pull Request__][pr] amb els canvis proposats.
-
-    Es recomana obrir abans una [__:octicons-issue-opened-16: Incidència__][Issues] o [__:octicons-comment-discussion-16: Debat__][Discussions] per a debatre el canvi.
 ///
 
 

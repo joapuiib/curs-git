@@ -11,14 +11,14 @@ que ofereix [__:simple-github: GitHub__][github] per a gestionar el treball d'au
 
 [github]: https://github.com/
 
-/// html | div.timeline
+/// html | div.label-card
 [[education]]: beneficis de :simple-github: GitHub per a l'alumnat i el professorat.
 ///
-/// html | div.timeline.dashed
+/// html | div.label-card
 [[organitzacions]]
 
 [[proposta-treball]]
 ///
-/// html | div.timeline.success.check
+/// html | div.label-card.accent[data-label="Exercici"]
 [[educativa-exercici]]
 ///

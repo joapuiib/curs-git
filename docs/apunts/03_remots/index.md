@@ -11,13 +11,13 @@ com es creen i com s'allotgen en __[:simple-github: GitHub][github]__.
 
 [github]: https://github.com/
 
-/// html | div.timeline
+/// html | div.label-card
 [[auth]]: configuració de l'autenticació a __[:simple-github: GitHub][github]__.
 
 [[auth-slides]]
 ///
 
-/// html | div.timeline
+/// html | div.label-card
 [[remots]]
 
 - Creació i gestió de repositoris remots.
@@ -26,10 +26,10 @@ com es creen i com s'allotgen en __[:simple-github: GitHub][github]__.
 [[remots-slides]]
 ///
 
-/// html | div.timeline.dashed
+/// html | div.label-card[data-label="Resum"]
 [[remots-resum]]
 ///
 
-/// html | div.timeline.success.check
+/// html | div.label-card.accent[data-label="Exercici"]
 [[remots-exercici]]
 ///

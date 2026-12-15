@@ -11,7 +11,7 @@ amb branques de [__:simple-git: Git__][git] d'una manera eficaç i organitzada e
 
 [git]: https://git-scm.com/
 
-/// html | div.timeline.dashed
+/// html | div.label-card
 [[estrategies]]
 
 [[estrategies-slides]]
@@ -23,6 +23,6 @@ amb branques de [__:simple-git: Git__][git] d'una manera eficaç i organitzada e
 [[estrategies-example]]: exemple simulat amb diverses persones col·laboradores.
 ///
 
-/// html | div.timeline.success.check
+/// html | div.label-card.accent[data-label="Exercici"]
 [[estrategies-exercici]]
 ///
