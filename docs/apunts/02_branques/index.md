@@ -9,7 +9,7 @@ hide:
 En aquest bloc s'introdueixen les __:lucide-git-branch: branques__: què són, per a què serveixen
 i com es treballa amb elles.
 
-/// html | div.timeline
+/// html | div.label-card
 [[branques]]
 
 - Creació i gestió de branques.
@@ -20,10 +20,10 @@ i com es treballa amb elles.
 [[branques-slides]]
 ///
 
-/// html | div.timeline.dashed
+/// html | div.label-card[data-label="Resum"]
 [[branques-resum]]
 ///
 
-/// html | div.timeline.success.check
+/// html | div.label-card.accent[data-label="Exercici"]
 [[branques-exercici]]
 ///

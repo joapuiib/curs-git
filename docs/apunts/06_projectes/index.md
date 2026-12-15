@@ -11,7 +11,7 @@ En aquest bloc es presenten les diferents ferramentes i funcionalitats que incor
 
 [github]: https://github.com/
 
-/// html | div.timeline
+/// html | div.label-card
 [[eines-gestio]]
 
 - [:octicons-comment-discussion-16: Debats][discussions]
@@ -21,13 +21,13 @@ En aquest bloc es presenten les diferents ferramentes i funcionalitats que incor
 - [:lucide-package: Llançaments][releases]
 ///
 
-/// html | div.timeline.dashed
+/// html | div.label-card
 [[pull-requests]]: creació i gestió de :lucide-git-pull-request: sol·licituds d'incorporació de canvis (_pull requests_).
 
 [[forks]]: creació i gestió de :lucide-git-fork: bifurcacions (_forks_).
 ///
 
-/// html | div.timeline.success.check
+/// html | div.label-card.accent[data-label="Exercici"]
 [[projectes-exercici]]
 ///
 

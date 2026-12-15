@@ -10,11 +10,11 @@ hide:
 En aquest bloc s'introdueix el concepte d'__integració contínua i desplegament continu (CI/CD)__
 i com es pot implementar utilitzant :octicons-play-16: GitHub Actions.
 
-/// html | div.timeline.dashed
+/// html | div.label-card
 [[actions]]: automatització de processos amb :octicons-play-16: GitHub Actions.
 
 [[actions-exemples]]: exemples pràctics d'automatitzacions en projectes de diferents característiques.
 ///
-/// html | div.timeline.success.check
+/// html | div.label-card.accent[data-label="Exercici"]
 [[actions-exercici]]
 ///

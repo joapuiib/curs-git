@@ -12,17 +12,17 @@ de [__:simple-git: Git__][git] i com configurar-lo localment.
 [git]: https://git-scm.com/
 
 
-/// html | div.timeline
+/// html | div.label-card
 [[preparacio]]: configuració inicial de l'entorn de treball.
 ///
-/// html | div.timeline
+/// html | div.label-card
 [[introduccio]]: introducció i conceptes bàsics.
 
 [[introduccio-slides]]
 ///
-/// html | div.timeline.dashed
+/// html | div.label-card[data-label="Resum"]
 [[introduccio-resum]]
 ///
-/// html | div.timeline.success.check
+/// html | div.label-card.accent[data-label="Exercici"]
 [[introduccio-exercici]]
 ///

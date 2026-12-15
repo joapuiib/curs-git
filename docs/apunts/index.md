@@ -1,81 +1,81 @@
 # Apunts
 Els apunts d'aquest curs estan dividits en els següents blocs:
 
-/// html | div.grid.cards
-- :simple-git:{ .lg .middle } __[[introduccio-index]]__
+/// html | div.grid
+//// html | div.label-card.stacked.titled
+:simple-git: [[introduccio-index]]
 
-    ---
+- Instal·lació.
+- Configuració.
+- Estructura d'un repositori.
+- Flux de treball.
+- Inicialització d'un repositori.
+- Realització de canvis: `add` i `commit`.
+////
 
-    - Instal·lació.
-    - Configuració.
-    - Estructura d'un repositori.
-    - Flux de treball.
-    - Inicialització d'un repositori.
-    - Realització de canvis: `add` i `commit`.
+//// html | div.label-card.stacked.titled
+:lucide-git-branch: [[branques-index]]
 
-- :lucide-git-branch:{ .lg .middle } __[[branques-index]]__
+- Creació de branques.
+- Navegar entre branques.
+- Sincronització de branques.
+- Fusió de branques: `merge`.
+- Canvi de base: `rebase`.
+- Resolució de conflictes.
+////
 
-    ---
+//// html | div.label-card.stacked.titled
+:lucide-cloud-sync: [[remots-index]]
 
-    - Creació de branques.
-    - Navegar entre branques.
-    - Sincronització de branques.
-    - Fusió de branques: `merge`.
-    - Canvi de base: `rebase`.
-    - Resolució de conflictes.
+- Creació d'un repositori remot a GitHub.
+- Configurar un repositori remot.
+- Mètodes d'autenticació.
+- Clonació d'un repositori remot.
+- Associació entre branques locals i remotes.
+- Publicació i incorporació de canvis.
+////
 
-- :lucide-folder-git-2:{ .lg .middle } __[[remots-index]]__
+//// html | div.label-card.stacked.titled
+:lucide-wrench: [[avancat-index]]
 
-    ---
+- Etiquetes: `tags`.
+- Reserva de canvis: `stash`.
+- Eliminació de canvis: `reset` i `revert`.
+- Còpia de canvis: `cherry-pick`.
+- Fusió de canvis en un sol _commit_: `squash`.
+////
 
-    - Creació d'un repositori remot a GitHub.
-    - Configurar un repositori remot.
-    - Mètodes d'autenticació.
-    - Clonació d'un repositori remot.
-    - Associació entre branques locals i remotes.
-    - Publicació i incorporació de canvis.
+//// html | div.label-card.stacked.titled
+:lucide-network: [[estrategies-index]]
 
-- :lucide-wrench:{ .lg .middle } __[[avancat-index]]__
+- Flux de treball col·laboratiu.
+- Branques de propòsit únic.
+- Tècniques d'integració de branques de funcionalitat.
+////
 
-    ---
+//// html | div.label-card.stacked.titled
+:lucide-kanban: [[projectes-index]]
 
-    - Etiquetes: `tags`.
-    - Reserva de canvis: `stash`.
-    - Eliminació de canvis: `reset` i `revert`.
-    - Còpia de canvis: `cherry-pick`.
-    - Fusió de canvis en un sol _commit_: `squash`.
+- Debats (_discussions_).
+- Incidències (_issues_).
+- Fites (_milestones_).
+- GitHub Projects.
+- Forks.
+- Pull Requests.
+////
 
-- :lucide-network:{ .lg .middle } __[[estrategies-index]]__
+//// html | div.label-card.stacked.titled
+:lucide-school: [[educativa-index]]
 
-    ---
+- Beneficis de GitHub Education.
+- Organitzacions i equips a GitHub.
+- Estratègies per a l'ús de Git i GitHub a l'aula.
+////
 
-    - Flux de treball col·laboratiu.
-    - Branques de propòsit únic.
-    - Tècniques d'integració de branques de funcionalitat.
+//// html | div.label-card.stacked.titled
+:lucide-circle-play: [[actions-index]]
 
-- :lucide-kanban:{ .lg .middle } __[[projectes-index]]__
-
-    ---
-
-    - Debats (_discussions_).
-    - Incidències (_issues_).
-    - Fites (_milestones_).
-    - GitHub Projects.
-    - Forks.
-    - Pull Requests.
-
-- :lucide-school:{ .lg .middle } __[[educativa-index]]__
-
-    ---
-
-    - Beneficis de GitHub Education.
-    - Organitzacions i equips a GitHub.
-    - Estratègies per a l'ús de Git i GitHub a l'aula.
-
-- :lucide-circle-play:{ .lg .middle } __[[actions-index]]__
-
-    ---
-
-    - Automatització de tasques amb GitHub Actions.
-    - GitHub Pages.
+- Automatització de tasques amb GitHub Actions.
+- GitHub Pages.
+////
 ///
